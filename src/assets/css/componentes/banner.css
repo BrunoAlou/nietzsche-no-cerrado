@@ -1,0 +1,19 @@
+.carrossel { position: relative; }
+.banner { color: var(--cor-ipe-vivo); }
+.banner--vermelho { background: var(--cor-vermelho); }
+.banner--verde { background: var(--cor-verde); }
+.banner--terracota { background: var(--cor-terracota); }
+.banner__inner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; padding-top: 1rem; }
+.banner__titulo { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 900; line-height: .95; letter-spacing: -.04em; margin: 0 0 1.5rem; }
+.banner__descricao { color: var(--cor-papel); font-size: 1.2rem; max-width: 34rem; margin: 0 0 2rem; }
+.banner__imagem { margin: 0; align-self: end; }
+.banner__imagem img { width: 100%; aspect-ratio: 510 / 620; object-fit: cover; object-position: top; }
+@media (min-width: 860px) {
+  .banner__inner { grid-template-columns: 1.15fr 1fr; }
+  .banner__texto { padding-bottom: 3rem; }
+}
+.carrossel__controles { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-block: .75rem; position: absolute; bottom: 0; left: 0; right: 0; }
+.carrossel__seta, .carrossel__ponto { border: 0; cursor: pointer; background: transparent; color: var(--cor-papel); font-size: 1.6rem; }
+.carrossel__pontos { display: flex; gap: .5rem; }
+.carrossel__ponto { width: .75rem; height: .75rem; padding: 0; border-radius: 50%; background: rgba(250, 248, 242, .5); }
+.carrossel__ponto[aria-current="true"] { background: var(--cor-ipe-vivo); }

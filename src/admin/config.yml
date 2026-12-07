@@ -1,0 +1,53 @@
+# Painel administrativo (Decap CMS) — acessível em /admin
+# O backend (login) será definido junto com a hospedagem.
+# Para testar localmente: `npx decap-server` e descomente local_backend.
+backend:
+  name: github
+  repo: BrunoAlou/nietzsche-no-cerrado
+  branch: main
+
+# local_backend: true
+locale: pt
+media_folder: src/assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+  # --- Banners da home (implementado) -------------------------------------
+  - name: banners
+    label: Banners da home
+    files:
+      - name: banners
+        label: Banners
+        file: src/_data/banners.json
+        fields:
+          - name: itens
+            label: Banners
+            label_singular: Banner
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: id, label: Identificador, widget: string }
+              - { name: fixo, label: "Banner fixo (aparece sempre primeiro)", widget: boolean, default: false }
+              - { name: ativo, label: Ativo, widget: boolean, default: true }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text, required: false }
+              - { name: botao_texto, label: Texto do botão, widget: string, required: false }
+              - { name: botao_link, label: Link do botão, widget: string, required: false }
+              - { name: imagem, label: Imagem, widget: image, required: false }
+              - { name: imagem_alt, label: "Descrição da imagem (acessibilidade)", widget: string, required: false }
+              - name: tema
+                label: Cor de fundo
+                widget: select
+                default: vermelho
+                options:
+                  - { label: Vermelho, value: vermelho }
+                  - { label: Terracota, value: terracota }
+                  - { label: Verde, value: verde }
+
+  # --- A FAZER ------------------------------------------------------------
+  # novidades   -> src/novidades/   (data, título, texto, link)
+  # membros     -> src/membros/     (nome, foto, vínculo, bio, Lattes, publicações)
+  # agenda      -> src/agenda/      (data, obra/trecho, local/link, leitura)
+  # coloquio    -> src/coloquio/edicoes/ (edição, ano, cartaz, programação, anais, gravações)
+  # publicacoes -> src/publicacoes/ (autor, ano, tipo, referência, link)
+  # paginas     -> src/o-grupo/     (texto institucional)

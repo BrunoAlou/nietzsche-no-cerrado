@@ -1,0 +1,12 @@
+<header class="cabecalho">
+  <div class="container cabecalho__inner">
+    <a class="cabecalho__marca" href="/">{{ site.nome }}</a>
+    <nav aria-label="Principal">
+      <ul class="cabecalho__menu">
+        {% for item in navegacao %}
+        <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

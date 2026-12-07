@@ -1,0 +1,16 @@
+{
+  "itens": [
+    {
+      "id": "banner-atual",
+      "fixo": true,
+      "ativo": true,
+      "titulo": "Nietzsche no Cerrado",
+      "texto": "Grupo de estudos da Faculdade de Filosofia da UFG. Desde 2016, lendo Nietzsche, seus interlocutores e sua recepção.",
+      "botao_texto": "Participe dos encontros",
+      "botao_link": "/agenda/",
+      "imagem": "/assets/img/banners/banner-atual.jpg",
+      "imagem_alt": "Silhueta de Nietzsche em amarelo com galhos do cerrado brotando da cabeça, sobre fundo vermelho (arte do III Colóquio, 2019).",
+      "tema": "vermelho"
+    }
+  ]
+}

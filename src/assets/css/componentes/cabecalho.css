@@ -1,0 +1,6 @@
+.cabecalho { background: var(--cor-vermelho); color: var(--cor-papel); }
+.cabecalho__inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding-block: 1.5rem; }
+.cabecalho__marca { color: var(--cor-ipe-vivo); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; text-decoration: none; }
+.cabecalho__menu { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0; padding: 0; }
+.cabecalho__menu a { font-weight: 600; text-decoration: none; }
+.cabecalho__menu a:hover, .cabecalho__menu a[aria-current="page"] { color: var(--cor-ipe-vivo); }

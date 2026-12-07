@@ -1,0 +1,23 @@
+{#
+  Banner individual. Recebe a variável `banner` (um item de _data/banners.json).
+  Campos: titulo, texto, botao_texto, botao_link, imagem, imagem_alt, tema.
+#}
+<div class="banner banner--{{ banner.tema or 'vermelho' }}"
+     role="group" aria-roledescription="slide" aria-label="{{ loop.index if loop else 1 }} de {{ total or 1 }}"
+     data-banner{% if not primeiro %} hidden{% endif %}>
+  <div class="container banner__inner">
+    <div class="banner__texto">
+      {% if primeiro %}<h1 class="banner__titulo">{{ banner.titulo }}</h1>
+      {% else %}<h2 class="banner__titulo">{{ banner.titulo }}</h2>{% endif %}
+      {% if banner.texto %}<p class="banner__descricao">{{ banner.texto }}</p>{% endif %}
+      {% if banner.botao_texto and banner.botao_link %}
+      <a class="botao" href="{{ banner.botao_link }}">{{ banner.botao_texto }}</a>
+      {% endif %}
+    </div>
+    {% if banner.imagem %}
+    <figure class="banner__imagem">
+      <img src="{{ banner.imagem }}" alt="{{ banner.imagem_alt }}" width="510" height="640"{% if not primeiro %} loading="lazy"{% endif %}>
+    </figure>
+    {% endif %}
+  </div>
+</div>

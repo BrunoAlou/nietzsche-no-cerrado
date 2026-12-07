@@ -1,0 +1,7 @@
+[
+  { "titulo": "O grupo", "url": "/o-grupo/" },
+  { "titulo": "Membros", "url": "/membros/" },
+  { "titulo": "Agenda", "url": "/agenda/" },
+  { "titulo": "Colóquio", "url": "/coloquio/" },
+  { "titulo": "Publicações", "url": "/publicacoes/" }
+]

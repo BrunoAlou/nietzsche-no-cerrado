@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+{#
+  Home montada por módulos. Cada seção é um componente em _includes/componentes/.
+  Ordem definida no protótipo C "Cerrado Pop".
+#}
+
+{% include "componentes/banner/carrossel.njk" %}
+
+{# A FAZER: cards de acesso rápido (Agenda, Colóquio, Membros, Publicações)
+   -> componentes/cards-home/cards-home.njk #}
+
+{# A FAZER: lista de Novidades (coleção src/novidades/)
+   -> componentes/novidades/novidades.njk #}

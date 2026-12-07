@@ -1,0 +1,26 @@
+{#
+  Carrossel de banners da home.
+  - O banner marcado como "fixo" aparece sempre primeiro.
+  - Banners extras (ativo: true) entram em seguida, na ordem do arquivo.
+  - Com um só banner, os controles não aparecem.
+  Dados: src/_data/banners.json (editável pelo painel /admin).
+#}
+{% set lista = banners.itens | bannersOrdenados %}
+{% set total = lista | length %}
+<section class="carrossel" aria-roledescription="carrossel" aria-label="Destaques" data-carrossel>
+  {% for banner in lista %}
+    {% set primeiro = loop.first %}
+    {% include "componentes/banner/banner.njk" %}
+  {% endfor %}
+  {% if total > 1 %}
+  <div class="carrossel__controles container">
+    <button type="button" class="carrossel__seta" data-anterior aria-label="Banner anterior">‹</button>
+    <div class="carrossel__pontos">
+      {% for banner in lista %}
+      <button type="button" class="carrossel__ponto" data-ponto="{{ loop.index0 }}" aria-label="Ir para o banner {{ loop.index }}"{% if loop.first %} aria-current="true"{% endif %}></button>
+      {% endfor %}
+    </div>
+    <button type="button" class="carrossel__seta" data-proximo aria-label="Próximo banner">›</button>
+  </div>
+  {% endif %}
+</section>

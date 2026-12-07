@@ -1,0 +1,15 @@
+/* Identidade visual: cores dos cartazes dos colóquios */
+:root {
+  --cor-vermelho: #A3110E;      /* fundo do banner (arte 2019) */
+  --cor-terracota: #923521;
+  --cor-verde: #4B5D3F;
+  --cor-ipe: #E8B521;
+  --cor-ipe-vivo: #F5C518;
+  --cor-creme: #F3F0E6;
+  --cor-papel: #FAF8F2;
+  --cor-tinta: #1C1512;
+
+  --fonte: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --largura-max: 1200px;
+  --respiro: clamp(1.25rem, 3vw, 2.5rem);
+}
