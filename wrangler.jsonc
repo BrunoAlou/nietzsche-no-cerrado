@@ -1,0 +1,9 @@
+// Publicação no Cloudflare (Workers com arquivos estáticos).
+// O build gera o site em _site/ e o Cloudflare serve essa pasta.
+{
+  "name": "nietzsche-no-cerrado",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site"
+  }
+}
