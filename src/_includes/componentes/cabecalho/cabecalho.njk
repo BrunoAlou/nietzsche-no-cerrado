@@ -4,7 +4,7 @@
     <nav aria-label="Principal">
       <ul class="cabecalho__menu">
         {% for item in navegacao %}
-        <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
+        <li><a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
         {% endfor %}
       </ul>
     </nav>

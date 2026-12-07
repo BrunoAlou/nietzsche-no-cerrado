@@ -1,0 +1,15 @@
+{# Um encontro/evento da agenda. Variável: item #}
+{% set d = item.data %}
+<li class="item-agenda" data-quando="{{ d.quando | iso }}">
+  <time class="item-agenda__data" datetime="{{ d.quando | iso }}">
+    <span class="item-agenda__dia">{{ d.quando | dataCurta }}</span>
+    {% if d.quando | hora %}<span class="item-agenda__hora">{{ d.quando | hora }}</span>{% endif %}
+  </time>
+  <div class="item-agenda__corpo">
+    {% if d.tipo and d.tipo != "encontro" %}<p class="item-agenda__tipo">{{ d.tipo }}</p>{% endif %}
+    <h3 class="item-agenda__titulo">{{ d.title }}</h3>
+    {% if d.leitura %}<p class="item-agenda__leitura">Leitura: {{ d.leitura }}</p>{% endif %}
+    <p class="item-agenda__local">{{ d.local or "On-line" }}{% if d.link %} · <a href="{{ d.link }}">acessar</a>{% endif %}</p>
+    {% if item.content | striptags | trim %}<div class="item-agenda__descricao">{{ item.content | safe }}</div>{% endif %}
+  </div>
+</li>

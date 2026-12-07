@@ -1,0 +1,20 @@
+{# Programação de uma edição. Variável: programacao (lista de dias com sessões) #}
+<div class="programacao">
+  {% for dia in programacao %}
+  <section class="programacao__dia">
+    <h3 class="programacao__titulo-dia">{{ dia.dia }}</h3>
+    <ol class="programacao__sessoes">
+      {% for s in dia.sessoes %}
+      <li class="sessao{% if s.destaque %} sessao--destaque{% endif %}{% if s.intervalo %} sessao--intervalo{% endif %}">
+        <span class="sessao__horario">{{ s.horario }}</span>
+        <div>
+          {% if s.tipo %}<p class="sessao__tipo">{{ s.tipo }}</p>{% endif %}
+          {% if s.autor %}<p class="sessao__autor">{{ s.autor }}</p>{% endif %}
+          <p class="sessao__titulo">{{ s.titulo }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>

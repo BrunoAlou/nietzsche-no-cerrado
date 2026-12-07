@@ -1,61 +1,59 @@
 # Estrutura do projeto
 
-Cada seção do site tem três partes independentes: **conteúdo** (pasta em `src/<seção>/`),
-**componente** (em `src/_includes/componentes/<seção>/`) e, quando necessário, **estilo**
-(`src/assets/css/componentes/<seção>.css`). Assim cada módulo pode ser criado, trocado ou
-removido sem mexer nos outros.
+Cada seção tem partes independentes: **conteúdo** (`src/<seção>/`), **página** (`src/paginas/`),
+**componentes** (`src/_includes/componentes/<seção>/`) e **estilo** (`src/assets/css/componentes/<seção>.css`).
+Assim um módulo pode ser criado, trocado ou removido sem mexer nos outros.
 
 ```
 .
-├── eleventy.config.js          configuração, filtros e prefixo de caminho
-├── package.json
-├── docs/                       documentação do projeto
+├── eleventy.config.js          configuração, coleções e filtros
+├── wrangler.jsonc              publicação no Cloudflare (Worker + arquivos estáticos)
+├── worker/
+│   ├── index.js                Worker: serve o site, subdomínios e login do painel
+│   ├── rotas.js                regras de subdomínio por membro
+│   └── auth.js                 login do painel com GitHub
+├── tests/                      testes (npm test)
+├── docs/
+│   ├── ESTRUTURA.md            este arquivo
+│   ├── PAINEL.md               painel de edição e ativação do login
+│   ├── SUBDOMINIOS.md          subdomínio por membro
+│   └── modelos/                modelos de arquivo para cada tipo de conteúdo
 └── src/
-    ├── index.njk               home: monta os módulos na ordem do protótipo
+    ├── index.njk               home: banner + cards + novidades
+    ├── paginas/                o-grupo, membros, agenda, coloquio, publicacoes, novidades, 404
+    ├── _config/filtros.js      filtros dos templates (datas, ordenação, subdomínio…)
     ├── _data/
-    │   ├── site.json           nome, descrição, contato, URL
-    │   ├── navegacao.json      itens do menu
+    │   ├── site.json           nome, contato, domínio, encontros
+    │   ├── navegacao.json      menu
     │   └── banners.json        banners da home (fixo + extras)
     ├── _includes/
-    │   ├── layouts/
-    │   │   ├── base.njk        HTML comum a todas as páginas
-    │   │   └── pagina.njk      página de texto simples
+    │   ├── layouts/            base, pagina, membro (perfil), edicao (colóquio)
     │   └── componentes/
-    │       ├── cabecalho/      ✔ menu principal
-    │       ├── rodape/         ✔ endereço e contato
-    │       ├── banner/         ✔ banner individual + carrossel
-    │       ├── cards-home/     ○ cards Agenda / Colóquio / Membros / Publicações
-    │       ├── novidades/      ○ lista de novidades da home
-    │       ├── membros/        ○ card e perfil de membro
-    │       ├── agenda/         ○ item de encontro / evento
-    │       ├── coloquio/       ○ edição do colóquio, programação
-    │       └── publicacoes/    ○ referência de publicação
-    ├── o-grupo/                ○ história, proposta, coordenação, como participar
-    ├── membros/                ○ um arquivo .md por membro (foto, bio, Lattes, publicações)
-    ├── agenda/                 ○ um arquivo .md por encontro ou evento
-    ├── coloquio/
-    │   └── edicoes/            ○ um arquivo .md por edição (I a V…), com anais e gravações
-    ├── publicacoes/            ○ produção dos membros, por ano
-    ├── novidades/              ○ um arquivo .md por novidade (aparece na home)
-    ├── admin/                  ✔ painel Decap CMS (banners configurados; demais a fazer)
+    │       ├── cabecalho/ rodape/ cabecalho-pagina/
+    │       ├── banner/         banner + carrossel
+    │       ├── cards-home/     4 cards da home
+    │       ├── novidades/      lista de novidades
+    │       ├── membros/        card de membro
+    │       ├── agenda/         item da agenda
+    │       ├── coloquio/       card de edição + programação
+    │       ├── publicacoes/    item de publicação
+    │       └── vazio/          estado vazio (seção sem conteúdo)
+    ├── membros/                um .md por membro       -> /membros/<nome>/ e <nome>.dominio
+    ├── agenda/                 um .md por encontro     -> lista em /agenda/ e card da home
+    ├── coloquio/edicoes/       um .md por edição       -> /coloquio/<edição>/
+    ├── publicacoes/            um .md por publicação   -> /publicacoes/ e perfis
+    ├── novidades/              um .md por novidade     -> /novidades/<novidade>/ e home
+    ├── admin/                  painel Decap CMS (config.yml)
     └── assets/
-        ├── css/                tokens.css (cores, fontes), base.css, componentes/
-        ├── js/                 banner.js
-        ├── img/
-        │   ├── banners/        ✔ banner-atual.jpg
-        │   ├── coloquios/      cartaz e programação do V Colóquio (2026)
-        │   ├── membros/        fotos dos membros
-        │   └── identidade/     logotipo, favicon
-        └── docs/
-            ├── anais/          PDFs dos anais dos colóquios
-            └── programacoes/   PDFs das programações
+        ├── css/                tokens, base e componentes; juntos em /assets/css/site.css
+        ├── js/                 banner.js (carrossel), agenda.js
+        ├── img/                banners, membros, coloquios, identidade
+        └── docs/anais/         PDFs dos anais
 ```
 
-✔ pronto · ○ pasta criada, sem código ainda
+## Conteúdo inicial
 
-## Próximos módulos sugeridos
-
-1. Cards da home e Novidades (completam a home do protótipo).
-2. Membros, alimentado pelo formulário de coleta (foto, currículo, publicações).
-3. Agenda e Colóquio, com as edições I a V.
-4. Coleções correspondentes no painel `/admin`.
+- Membros: só o coordenador, com os dados já públicos. Os demais entram pelo painel ou pelo formulário de coleta.
+- Colóquio: edições I a V. A V tem a programação completa; I e IV estão marcadas "a confirmar".
+- Novidades: as duas do protótipo (conferir as datas).
+- Agenda e Publicações: vazias, com estado vazio.

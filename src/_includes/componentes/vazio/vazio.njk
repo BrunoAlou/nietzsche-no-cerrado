@@ -1,0 +1,13 @@
+{#
+  Estado vazio padrão: aparece quando uma seção ainda não tem conteúdo.
+  Uso:
+    {% from "componentes/vazio/vazio.njk" import vazio %}
+    {{ vazio("Título", "Texto explicativo", "/admin/#/collections/membros", "Adicionar") }}
+#}
+{% macro vazio(titulo, texto, link = "", rotulo = "") %}
+<div class="vazio" data-vazio>
+  <p class="vazio__titulo">{{ titulo }}</p>
+  {% if texto %}<p class="vazio__texto">{{ texto }}</p>{% endif %}
+  {% if link and rotulo %}<a class="vazio__link" href="{{ link }}">{{ rotulo }}</a>{% endif %}
+</div>
+{% endmacro %}

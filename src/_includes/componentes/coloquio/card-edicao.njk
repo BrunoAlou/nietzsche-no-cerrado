@@ -1,0 +1,13 @@
+{# Card de uma edição do Colóquio na listagem. Variável: edicao #}
+{% set d = edicao.data %}
+<li class="card-edicao">
+  <a href="{{ edicao.url }}">
+    {% if d.cartaz %}
+    <img class="card-edicao__cartaz" src="{{ d.cartaz }}" alt="" width="300" height="400" loading="lazy">
+    {% else %}
+    <span class="card-edicao__cartaz card-edicao__cartaz--vazio" aria-hidden="true">{{ d.numero | romano }}</span>
+    {% endif %}
+    <span class="card-edicao__titulo">{{ d.numero | romano }} Colóquio</span>
+  </a>
+  <span class="card-edicao__data">{{ d.datas or d.ano or "Data a confirmar" }}</span>
+</li>

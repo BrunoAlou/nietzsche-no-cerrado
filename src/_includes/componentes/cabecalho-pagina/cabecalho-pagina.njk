@@ -1,0 +1,8 @@
+{# Faixa de título das páginas internas. Variáveis: title, intro (opcional), rotulo (opcional) #}
+<header class="cabecalho-pagina">
+  <div class="container">
+    {% if rotulo %}<p class="cabecalho-pagina__rotulo">{{ rotulo }}</p>{% endif %}
+    <h1 class="cabecalho-pagina__titulo">{{ title }}</h1>
+    {% if intro %}<p class="cabecalho-pagina__intro">{{ intro }}</p>{% endif %}
+  </div>
+</header>

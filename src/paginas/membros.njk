@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+title: Membros
+intro: Professores, pesquisadores e estudantes que fazem parte do grupo.
+permalink: /membros/
+---
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+<div class="container">
+  {% if collections.membros | length %}
+  <ul class="grade-membros">
+    {% for membro in collections.membros %}{% include "componentes/membros/card-membro.njk" %}{% endfor %}
+  </ul>
+  {% else %}
+    {{ vazio("Nenhum membro cadastrado ainda.") }}
+  {% endif %}
+  {% if collections.membros | length < 2 %}
+    {{ vazio("Os perfis dos demais membros estão sendo preparados.", "Cada membro terá foto, apresentação, Lattes e publicações.") }}
+  {% endif %}
+</div>

@@ -11,26 +11,36 @@ Layout de referência: protótipo C "Cerrado Pop".
 ```bash
 npm install
 npm run dev      # servidor local em http://localhost:8080
+npm test         # testes (filtros, Worker e site gerado)
 npm run build    # gera o site em _site/
 ```
 
-Para publicar em um subcaminho (ex.: futura hospedagem na UFG):
+Para publicar em um subcaminho (ex.: futura hospedagem na UFG): `npm run build:ufg`.
 
-```bash
-npm run build:ufg   # gera com prefixo /nietzsche/ (ajuste em package.json)
-```
+## Publicação
 
-## Estado atual
+Cloudflare Workers, com build `npm run build` e deploy `npx wrangler deploy` (ver `wrangler.jsonc`).
+Para só publicar se os testes passarem, use `npm test && npm run build` como build command.
 
-| Módulo | Situação |
-|---|---|
-| Cabeçalho, rodapé, layout base | pronto |
-| Carrossel de banners (banner atual fixo + extras) | pronto, editável em `/admin` |
-| Cards da home | estrutura criada |
-| Novidades | estrutura criada |
-| O grupo, Membros, Agenda, Colóquio, Publicações | estrutura criada |
+## Páginas
 
-A organização das pastas está explicada em [docs/ESTRUTURA.md](docs/ESTRUTURA.md).
+| Página | Endereço | Conteúdo em |
+|---|---|---|
+| Início | `/` | banners, cards, novidades |
+| O grupo | `/o-grupo/` | `src/paginas/o-grupo.md` |
+| Membros | `/membros/` e `/membros/<nome>/` | `src/membros/` |
+| Agenda | `/agenda/` | `src/agenda/` |
+| Colóquio | `/coloquio/` e `/coloquio/<edição>/` | `src/coloquio/edicoes/` |
+| Publicações | `/publicacoes/` | `src/publicacoes/` |
+| Novidades | `/novidades/` | `src/novidades/` |
+| Painel | `/admin/` | `src/admin/config.yml` |
+
+Seções sem conteúdo mostram um aviso ("estado vazio") em vez de ficarem em branco.
+
+- Organização das pastas: [docs/ESTRUTURA.md](docs/ESTRUTURA.md)
+- Painel de edição e login: [docs/PAINEL.md](docs/PAINEL.md)
+- Subdomínio por membro: [docs/SUBDOMINIOS.md](docs/SUBDOMINIOS.md)
+- Modelos de conteúdo: [docs/modelos/](docs/modelos/)
 
 ## Banners
 

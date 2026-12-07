@@ -1,0 +1,8 @@
+---
+layout: layouts/base.njk
+title: Novidades
+permalink: /novidades/
+---
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+{% set itens = collections.novidades %}
+{% include "componentes/novidades/lista-novidades.njk" %}

@@ -1,9 +1,22 @@
-// Publicação no Cloudflare (Workers com arquivos estáticos).
-// O build gera o site em _site/ e o Cloudflare serve essa pasta.
+// Publicação no Cloudflare: Worker + arquivos estáticos gerados em _site/.
 {
   "name": "nietzsche-no-cerrado",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./_site"
+    "directory": "./_site",
+    "binding": "ASSETS",
+    // O Worker vê todas as requisições (necessário para os subdomínios de membros)
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    // Domínio principal. Subdomínios <slug>.<DOMINIO_BASE> abrem o perfil do membro.
+    "DOMINIO_BASE": "nietzschenocerrado.com.br"
   }
+  // Quando o domínio existir, adicionar as rotas:
+  // "routes": [
+  //   { "pattern": "nietzschenocerrado.com.br", "custom_domain": true },
+  //   { "pattern": "*.nietzschenocerrado.com.br/*", "zone_name": "nietzschenocerrado.com.br" }
+  // ]
 }

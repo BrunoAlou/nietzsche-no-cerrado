@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+---
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% set rotulo = "Colóquio" %}
+{% set intro = datas or ("Data a confirmar" if a_confirmar else "") %}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+
+<div class="container edicao">
+  <div class="edicao__info">
+    {% if a_confirmar %}
+      {{ vazio("Informações desta edição em levantamento.", "Se você tem cartaz, programação ou fotos desta edição, envie para a coordenação.") }}
+    {% endif %}
+    {% if content | striptags | trim %}<div class="texto">{{ content | safe }}</div>{% endif %}
+    <dl class="ficha">
+      {% if datas %}<dt>Datas</dt><dd>{{ datas }}</dd>{% endif %}
+      {% if local %}<dt>Local</dt><dd>{{ local }}</dd>{% endif %}
+      {% if parceria %}<dt>Parceria</dt><dd>{{ parceria }}</dd>{% endif %}
+    </dl>
+
+    <section aria-labelledby="t-prog">
+      <h2 id="t-prog" class="secao__titulo">Programação</h2>
+      {% if programacao and programacao | length %}
+        {% include "componentes/coloquio/programacao.njk" %}
+      {% else %}
+        {{ vazio("Programação não disponível.") }}
+      {% endif %}
+      {% if programacao_arquivo %}<p><a class="link-seta" href="{{ programacao_arquivo }}">Programação em imagem</a></p>{% endif %}
+    </section>
+
+    <section aria-labelledby="t-anais">
+      <h2 id="t-anais" class="secao__titulo">Anais e gravações</h2>
+      {% if anais or (gravacoes and gravacoes | length) %}
+      <ul class="lista-links">
+        {% if anais %}<li><a href="{{ anais }}">Anais (PDF)</a></li>{% endif %}
+        {% for g in gravacoes %}<li><a href="{{ g.url }}">{{ g.titulo }}</a></li>{% endfor %}
+      </ul>
+      {% else %}
+        {{ vazio("Anais e gravações ainda não publicados.") }}
+      {% endif %}
+    </section>
+  </div>
+
+  {% if cartaz %}
+  <figure class="edicao__cartaz">
+    <img src="{{ cartaz }}" alt="{{ cartaz_alt or ('Cartaz do ' + title) }}" width="600" height="800">
+  </figure>
+  {% endif %}
+</div>
+<p class="container"><a class="link-seta link-seta--voltar" href="/coloquio/">Todas as edições</a></p>

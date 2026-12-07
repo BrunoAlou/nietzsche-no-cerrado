@@ -1,6 +1,12 @@
 <footer class="rodape">
   <div class="container rodape__inner">
-    <p>{{ site.contato.endereco }}</p>
-    <a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a>
+    <div>
+      <p><strong>{{ site.nome }}</strong></p>
+      <p>{{ site.contato.endereco }}</p>
+    </div>
+    <div class="rodape__links">
+      <a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a>
+      <a href="{{ site.pagina_ufg }}">Página na UFG</a>
+    </div>
   </div>
 </footer>

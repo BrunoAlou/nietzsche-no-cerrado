@@ -1,31 +1,46 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import * as filtros from "./src/_config/filtros.js";
 
 /**
  * Configuração do Eleventy.
- * - Os arquivos de src/assets são copiados como estão.
- * - O HtmlBasePlugin permite publicar o site em um subcaminho
- *   (ex.: migração futura para um servidor da UFG) sem quebrar links:
+ * - src/assets e src/admin são copiados como estão.
+ * - HtmlBasePlugin permite publicar em um subcaminho (migração para a UFG):
  *   npm run build:ufg
+ * - Filtros ficam em src/_config/filtros.js (testados em tests/).
  */
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
-  eleventyConfig.addPassthroughCopy("src/assets");
+  for (const pasta of ["img", "js", "docs"]) eleventyConfig.addPassthroughCopy(`src/assets/${pasta}`);
   eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.addPassthroughCopy({ "src/assets/img/identidade/favicon.svg": "favicon.svg" });
 
-  // Filtros utilitários
-  eleventyConfig.addFilter("ativos", (lista = []) =>
-    lista.filter((item) => item.ativo !== false)
+  for (const [nome, fn] of Object.entries(filtros)) {
+    if (typeof fn === "function") eleventyConfig.addFilter(nome, fn);
+  }
+  eleventyConfig.addFilter("markdown", (texto = "") => md.render(String(texto)));
+
+  // Coleções (cada pasta de conteúdo vira uma coleção)
+  const pasta = (glob) => (api) => api.getFilteredByGlob(glob);
+  eleventyConfig.addCollection("membros", (api) => filtros.ordenarMembros(pasta("src/membros/*.md")(api)));
+  eleventyConfig.addCollection("agenda", (api) =>
+    pasta("src/agenda/*.md")(api).sort((a, b) => new Date(a.data.quando) - new Date(b.data.quando))
   );
-  // Banner fixo primeiro, depois os extras ativos na ordem do arquivo
-  eleventyConfig.addFilter("bannersOrdenados", (lista = []) => {
-    const ativos = lista.filter((b) => b.ativo !== false);
-    return [...ativos.filter((b) => b.fixo), ...ativos.filter((b) => !b.fixo)];
-  });
-  eleventyConfig.addFilter("dataBR", (valor) => {
-    const d = new Date(valor);
-    return isNaN(d) ? valor : d.toLocaleDateString("pt-BR", { timeZone: "UTC" });
-  });
+  eleventyConfig.addCollection("edicoes", (api) =>
+    pasta("src/coloquio/edicoes/*.md")(api).sort((a, b) => b.data.numero - a.data.numero)
+  );
+  eleventyConfig.addCollection("publicacoes", (api) =>
+    pasta("src/publicacoes/*.md")(api).sort((a, b) => (b.data.ano ?? 0) - (a.data.ano ?? 0))
+  );
+  eleventyConfig.addCollection("novidades", (api) =>
+    pasta("src/novidades/*.md")(api).sort((a, b) => b.date - a.date)
+  );
+
+  // Momento do build (usado para separar encontros futuros e passados)
+  eleventyConfig.addGlobalData("agora", () => new Date());
+
+  let md;
+  eleventyConfig.amendLibrary("md", (lib) => (md = lib));
 }
 
 export const config = {

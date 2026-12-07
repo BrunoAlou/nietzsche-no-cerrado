@@ -1,0 +1,32 @@
+/* Listagem de edições */
+.grade-edicoes { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2rem 1.5rem; }
+.card-edicao a { text-decoration: none; display: flex; flex-direction: column; gap: .75rem; }
+.card-edicao__cartaz { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; background: var(--cor-terracota); }
+.card-edicao__cartaz--vazio { display: grid; place-items: center; color: var(--cor-ipe-vivo); font-size: 4.5rem; font-weight: 900; }
+.card-edicao:nth-child(even) .card-edicao__cartaz--vazio { background: var(--cor-verde); }
+.card-edicao__titulo { font-weight: 800; font-size: 1.3rem; }
+.card-edicao a:hover .card-edicao__titulo { text-decoration: underline; }
+.card-edicao__data { color: rgba(28, 21, 18, .75); font-size: .95rem; }
+
+/* Página da edição */
+.edicao { display: grid; gap: 2rem 4rem; grid-template-columns: 1fr; }
+.edicao__cartaz { margin: 1rem 0 0; }
+.edicao__cartaz img { width: 100%; border: 2px solid var(--cor-tinta); }
+@media (min-width: 900px) {
+  .edicao { grid-template-columns: 1fr 340px; }
+  .edicao__cartaz { position: sticky; top: 1.5rem; align-self: start; }
+}
+
+/* Programação */
+.programacao { display: grid; gap: 2rem; }
+.programacao__titulo-dia { margin: 0; padding: .9rem 1.2rem; background: var(--cor-terracota); color: var(--cor-creme); font-size: 1.25rem; }
+.programacao__dia:nth-child(even) .programacao__titulo-dia { background: var(--cor-verde); }
+.programacao__sessoes { list-style: none; padding: 0; margin: 0; }
+.sessao { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(28, 21, 18, .2); }
+.sessao p { margin: 0; }
+.sessao__horario { font-weight: 800; color: var(--cor-terracota); }
+.sessao__tipo { font-size: .85rem; font-weight: 700; color: var(--cor-terracota); }
+.sessao__autor { font-weight: 700; }
+.sessao--destaque { background: #F7E9B0; border-left: 5px solid var(--cor-ipe); }
+.sessao--intervalo { background: rgba(28, 21, 18, .06); color: rgba(28, 21, 18, .7); }
+@media (max-width: 520px) { .sessao { grid-template-columns: 1fr; gap: .25rem; } }

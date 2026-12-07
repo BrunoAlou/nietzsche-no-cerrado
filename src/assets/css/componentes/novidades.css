@@ -1,0 +1,6 @@
+.novidades__lista { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--cor-tinta); }
+.novidades__item { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 2px solid var(--cor-tinta); align-items: baseline; }
+.novidades__data { color: var(--cor-vermelho); font-weight: 800; }
+.novidades__titulo { text-decoration: none; }
+.novidades__titulo:hover { text-decoration: underline; }
+@media (max-width: 520px) { .novidades__item { grid-template-columns: 1fr; gap: .2rem; } }

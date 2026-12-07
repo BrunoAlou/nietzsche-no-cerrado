@@ -1,0 +1,14 @@
+{# Card de membro na listagem. Variável: membro (item da coleção) #}
+{% set d = membro.data %}
+<li class="card-membro">
+  <a href="{{ d.slug | perfilUrl(site) }}">
+    {% if d.foto %}
+    <img class="card-membro__foto" src="{{ d.foto }}" alt="" width="240" height="240" loading="lazy">
+    {% else %}
+    <span class="card-membro__foto card-membro__foto--vazia" aria-hidden="true">{{ d.nome | iniciais }}</span>
+    {% endif %}
+    <span class="card-membro__nome">{{ d.nome }}</span>
+  </a>
+  {% if d.funcao %}<span class="card-membro__funcao">{{ d.funcao | funcao }}</span>{% endif %}
+  {% if d.vinculo %}<span class="card-membro__vinculo">{{ d.vinculo }}</span>{% endif %}
+</li>

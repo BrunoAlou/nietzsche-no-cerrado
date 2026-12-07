@@ -1,0 +1,5 @@
+/* Estado vazio: seção sem conteúdo ainda */
+.vazio { border: 2px dashed rgba(28, 21, 18, .3); padding: 1.5rem 1.75rem; margin: 1rem 0; background: rgba(250, 248, 242, .6); }
+.vazio__titulo { margin: 0; font-weight: 700; }
+.vazio__texto { margin: .35rem 0 0; color: rgba(28, 21, 18, .75); }
+.vazio__link { display: inline-block; margin-top: .75rem; font-weight: 700; color: var(--cor-terracota); }

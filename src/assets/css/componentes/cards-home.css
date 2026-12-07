@@ -1,0 +1,12 @@
+.cards-home { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 3.5rem; }
+.card { display: flex; flex-direction: column; gap: .9rem; padding: 1.75rem; min-height: 14.5rem; text-decoration: none; transition: transform .15s; }
+.card:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+.card__rotulo { font-size: .9rem; font-weight: 700; }
+.card__titulo { font-size: 1.6rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.card__texto { margin-top: auto; font-size: .95rem; }
+.card--ipe { background: var(--cor-ipe-vivo); color: var(--cor-tinta); }
+.card--verde { background: var(--cor-verde); color: var(--cor-creme); }
+.card--tinta { background: var(--cor-tinta); color: var(--cor-creme); }
+.card--tinta .card__titulo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.card--papel { background: var(--cor-papel); color: var(--cor-tinta); border: 2px solid var(--cor-tinta); }

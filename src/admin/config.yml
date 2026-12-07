@@ -1,30 +1,214 @@
-# Painel administrativo (Decap CMS) — acessível em /admin
-# O backend (login) será definido junto com a hospedagem.
-# Para testar localmente: `npx decap-server` e descomente local_backend.
+# Painel de edição (Decap CMS) — https://<site>/admin
+# Cada alteração salva aqui vira um commit no GitHub e o Cloudflare republica o site.
+# Login: GitHub, pelo Worker (worker/auth.js). Configuração em docs/PAINEL.md.
 backend:
   name: github
   repo: BrunoAlou/nietzsche-no-cerrado
   branch: main
+  base_url: https://nietzsche-no-cerrado.bruunieng.workers.dev   # trocar pelo domínio próprio quando existir
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Painel: cria {{collection}} “{{slug}}”"
+    update: "Painel: atualiza {{collection}} “{{slug}}”"
+    delete: "Painel: remove {{collection}} “{{slug}}”"
+    uploadMedia: "Painel: envia {{path}}"
+    deleteMedia: "Painel: remove {{path}}"
 
-# local_backend: true
+# Para testar no computador: `npx decap-server` em outro terminal + `npm run dev`
+local_backend: true
+
 locale: pt
+site_url: https://nietzsche-no-cerrado.bruunieng.workers.dev
+logo_url: /favicon.svg
 media_folder: src/assets/img/uploads
 public_folder: /assets/img/uploads
 
 collections:
-  # --- Banners da home (implementado) -------------------------------------
-  - name: banners
-    label: Banners da home
+  # ---------------------------------------------------------------- Novidades
+  - name: novidades
+    label: Novidades
+    label_singular: Novidade
+    description: Aparecem na home (as 3 mais recentes) e na página Novidades.
+    folder: src/novidades
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date | date('DD/MM/YYYY')}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: date, label: Data, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD }
+      - { name: link, label: "Link (opcional)", widget: string, required: false, hint: "Ex.: /coloquio/v-2026/ ou um endereço externo" }
+      - { name: body, label: Texto, widget: markdown, required: false }
+
+  # ------------------------------------------------------------------ Agenda
+  - name: agenda
+    label: Agenda
+    label_singular: Encontro
+    description: Encontros mensais e outros eventos. O próximo aparece no card amarelo da home.
+    folder: src/agenda
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{quando | date('DD/MM/YYYY HH:mm')}} · {{title}}"
+    sortable_fields: [quando, title]
+    fields:
+      - { name: title, label: "Obra / tema", widget: string, hint: "Ex.: Genealogia da moral, II, §§ 1-7" }
+      - { name: quando, label: Data e hora, widget: datetime, date_format: DD/MM/YYYY, time_format: HH:mm, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - name: tipo
+        label: Tipo
+        widget: select
+        default: encontro
+        options:
+          - { label: Encontro mensal, value: encontro }
+          - { label: Palestra, value: Palestra }
+          - { label: Minicurso, value: Minicurso }
+          - { label: Defesa, value: Defesa }
+          - { label: Outro evento, value: Evento }
+      - { name: leitura, label: "Leitura indicada (opcional)", widget: string, required: false }
+      - { name: local, label: Local, widget: string, default: On-line }
+      - { name: link, label: "Link da sala ou inscrição (opcional)", widget: string, required: false }
+      - { name: body, label: "Descrição (opcional)", widget: markdown, required: false }
+
+  # ----------------------------------------------------------------- Membros
+  - name: membros
+    label: Membros
+    label_singular: Membro
+    description: "Cada membro tem um perfil próprio (/membros/nome/ e, com o domínio, nome.nietzschenocerrado.com.br)."
+    folder: src/membros
+    create: true
+    identifier_field: nome
+    slug: "{{slug}}"
+    summary: "{{nome}} · {{funcao}}"
+    media_folder: /src/assets/img/membros
+    public_folder: /assets/img/membros
+    sortable_fields: [nome, ordem]
+    fields:
+      - { name: nome, label: Nome completo, widget: string }
+      - { name: titulacao, label: "Titulação (opcional)", widget: string, required: false, hint: "Ex.: Prof. Dr., Ma., Me." }
+      - name: funcao
+        label: Função no grupo
+        widget: select
+        options:
+          - { label: Coordenação, value: coordenacao }
+          - { label: Docente, value: docente }
+          - { label: Pesquisador(a), value: pesquisador }
+          - { label: Pós-graduação, value: pos-graduacao }
+          - { label: Graduação, value: graduacao }
+          - { label: Egresso(a), value: egresso }
+      - { name: vinculo, label: Vínculo, widget: string, required: false, hint: "Ex.: Mestrando PPGFIL/UFG" }
+      - { name: foto, label: Foto, widget: image, required: false, hint: "Quadrada, de preferência 600×600" }
+      - { name: interesses, label: Temas de pesquisa, widget: list, required: false, hint: "Separe por vírgulas" }
+      - { name: email, label: E-mail, widget: string, required: false }
+      - { name: lattes, label: Link do Lattes, widget: string, required: false }
+      - { name: orcid, label: Link do ORCID, widget: string, required: false }
+      - { name: site_pessoal, label: Site pessoal, widget: string, required: false }
+      - { name: ordem, label: "Ordem (opcional)", widget: number, required: false, value_type: int, hint: "Menor aparece antes, dentro da mesma função" }
+      - { name: ativo, label: Exibir no site, widget: boolean, default: true }
+      - { name: body, label: Apresentação, widget: markdown, required: false }
+
+  # ------------------------------------------------------------- Publicações
+  - name: publicacoes
+    label: Publicações
+    label_singular: Publicação
+    folder: src/publicacoes
+    create: true
+    slug: "{{fields.ano}}-{{slug}}"
+    summary: "{{ano}} · {{title}}"
+    sortable_fields: [ano, title]
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: ano, label: Ano, widget: number, value_type: int }
+      - name: tipo
+        label: Tipo
+        widget: select
+        options:
+          - { label: Artigo, value: artigo }
+          - { label: Livro, value: livro }
+          - { label: Capítulo de livro, value: capitulo }
+          - { label: Anais, value: anais }
+          - { label: Tradução, value: traducao }
+          - { label: Dissertação, value: dissertacao }
+          - { label: Tese, value: tese }
+          - { label: Outro, value: outro }
+      - { name: referencia, label: "Referência completa (ABNT)", widget: text }
+      - { name: link, label: "Link (opcional)", widget: string, required: false }
+      - name: membros
+        label: Membros autores
+        widget: relation
+        collection: membros
+        search_fields: [nome]
+        value_field: "{{slug}}"
+        display_fields: [nome]
+        multiple: true
+        required: false
+        hint: Liga a publicação ao perfil de cada membro
+
+  # ---------------------------------------------------------------- Colóquio
+  - name: coloquio
+    label: Colóquio
+    label_singular: Edição
+    folder: src/coloquio/edicoes
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{numero}} · {{title}}"
+    media_folder: /src/assets/img/coloquios
+    public_folder: /assets/img/coloquios
+    sortable_fields: [numero]
+    fields:
+      - { name: numero, label: Número da edição, widget: number, value_type: int }
+      - { name: title, label: Título, widget: string }
+      - { name: ano, label: Ano, widget: string, required: false }
+      - { name: datas, label: "Datas (por extenso)", widget: string, required: false, hint: "Ex.: 5 e 6 de novembro de 2026" }
+      - { name: local, label: Local, widget: string, required: false }
+      - { name: parceria, label: "Parceria (opcional)", widget: string, required: false }
+      - { name: cartaz, label: Cartaz, widget: image, required: false }
+      - { name: cartaz_alt, label: Descrição do cartaz, widget: string, required: false }
+      - { name: programacao_arquivo, label: "Programação em arquivo (imagem/PDF)", widget: file, required: false }
+      - { name: anais, label: "Anais (PDF ou link)", widget: file, required: false }
+      - name: gravacoes
+        label: Gravações
+        widget: list
+        required: false
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: url, label: Link, widget: string }
+      - name: programacao
+        label: Programação
+        widget: list
+        required: false
+        summary: "{{dia}}"
+        fields:
+          - { name: dia, label: Dia, widget: string, hint: "Ex.: Quinta-feira, 05/11/2026" }
+          - name: sessoes
+            label: Sessões
+            widget: list
+            summary: "{{horario}} · {{titulo}}"
+            fields:
+              - { name: horario, label: Horário, widget: string }
+              - { name: tipo, label: "Tipo (opcional)", widget: string, required: false, hint: "Ex.: Conferência de Abertura" }
+              - { name: autor, label: Autor(a), widget: string, required: false }
+              - { name: titulo, label: Título, widget: string }
+              - { name: destaque, label: Destacar, widget: boolean, default: false }
+              - { name: intervalo, label: É intervalo, widget: boolean, default: false }
+      - { name: a_confirmar, label: Informações a confirmar, widget: boolean, default: false }
+      - { name: body, label: Apresentação, widget: markdown, required: false }
+
+  # ------------------------------------------------- Páginas e configurações
+  - name: configuracoes
+    label: Páginas e configurações
     files:
       - name: banners
-        label: Banners
+        label: Banners da home
         file: src/_data/banners.json
+        media_folder: /src/assets/img/banners
+        public_folder: /assets/img/banners
         fields:
           - name: itens
             label: Banners
             label_singular: Banner
             widget: list
             summary: "{{fields.titulo}}"
+            hint: O banner marcado como fixo aparece sempre primeiro.
             fields:
               - { name: id, label: Identificador, widget: string }
               - { name: fixo, label: "Banner fixo (aparece sempre primeiro)", widget: boolean, default: false }
@@ -43,11 +227,36 @@ collections:
                   - { label: Vermelho, value: vermelho }
                   - { label: Terracota, value: terracota }
                   - { label: Verde, value: verde }
-
-  # --- A FAZER ------------------------------------------------------------
-  # novidades   -> src/novidades/   (data, título, texto, link)
-  # membros     -> src/membros/     (nome, foto, vínculo, bio, Lattes, publicações)
-  # agenda      -> src/agenda/      (data, obra/trecho, local/link, leitura)
-  # coloquio    -> src/coloquio/edicoes/ (edição, ano, cartaz, programação, anais, gravações)
-  # publicacoes -> src/publicacoes/ (autor, ano, tipo, referência, link)
-  # paginas     -> src/o-grupo/     (texto institucional)
+      - name: o-grupo
+        label: Página “O grupo”
+        file: src/paginas/o-grupo.md
+        fields:
+          - { name: layout, widget: hidden, default: layouts/pagina.njk }
+          - { name: permalink, widget: hidden, default: /o-grupo/ }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Introdução, widget: text }
+          - { name: body, label: Texto, widget: markdown }
+      - name: site
+        label: Dados do site
+        file: src/_data/site.json
+        fields:
+          - { name: nome, label: Nome, widget: string }
+          - { name: descricao, label: Descrição, widget: text }
+          - { name: idioma, widget: hidden, default: pt-BR }
+          - { name: url, label: Endereço do site, widget: string }
+          - { name: dominio, label: Domínio próprio, widget: string }
+          - { name: subdominios_membros, label: "Usar subdomínios nos perfis (só com o domínio ativo)", widget: boolean }
+          - name: contato
+            label: Contato
+            widget: object
+            fields:
+              - { name: email, label: E-mail, widget: string }
+              - { name: endereco, label: Endereço, widget: string }
+          - name: encontros
+            label: Encontros
+            widget: object
+            fields:
+              - { name: periodicidade, label: Periodicidade, widget: string }
+              - { name: modalidade, label: Modalidade, widget: string }
+              - { name: link_meet, label: Link fixo do Meet, widget: string, required: false }
+          - { name: pagina_ufg, label: Página na UFG, widget: string }

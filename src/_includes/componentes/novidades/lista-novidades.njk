@@ -1,0 +1,21 @@
+{#
+  Lista de novidades. Variáveis: itens (coleção), limite (opcional), titulo_secao (opcional)
+#}
+{% from "componentes/vazio/vazio.njk" import vazio %}
+<section class="novidades container" aria-labelledby="titulo-novidades">
+  {% if titulo_secao %}<h2 id="titulo-novidades" class="secao__titulo">{{ titulo_secao }}</h2>{% endif %}
+  {% set lista = itens | limitar(limite) %}
+  {% if lista | length %}
+  <ul class="novidades__lista">
+    {% for n in lista %}
+    <li class="novidades__item">
+      <time class="novidades__data" datetime="{{ n.date | iso }}">{{ n.date | dataBR }}</time>
+      <a class="novidades__titulo" href="{{ n.url }}">{{ n.data.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if limite and itens | length > limite %}<p><a class="link-seta" href="/novidades/">Todas as novidades</a></p>{% endif %}
+  {% else %}
+    {{ vazio("Nenhuma novidade publicada ainda.", "Anúncios de encontros, colóquios e publicações aparecem aqui.") }}
+  {% endif %}
+</section>

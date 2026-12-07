@@ -1,0 +1,7 @@
+{# Uma publicação. Variável: pub #}
+{% set d = pub.data %}
+<li class="item-publicacao">
+  <span class="item-publicacao__tipo">{{ d.tipo | tipoPublicacao }}</span>
+  <p class="item-publicacao__referencia">{{ d.referencia or d.title }}</p>
+  {% if d.link %}<a class="item-publicacao__link" href="{{ d.link }}">Acessar</a>{% endif %}
+</li>

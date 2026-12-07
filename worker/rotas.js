@@ -1,0 +1,52 @@
+/**
+ * Regras de roteamento do site (funções puras, testadas em tests/worker.test.js).
+ *
+ * Subdomínio por membro:
+ *   https://<slug>.<dominio>/            -> conteúdo de /membros/<slug>/
+ *   https://<slug>.<dominio>/assets/...  -> arquivos estáticos normais
+ *   https://<slug>.<dominio>/<outro>     -> redireciona para https://<dominio>/<outro>
+ */
+
+/** Subdomínios que nunca são tratados como membros */
+export const RESERVADOS = new Set(["www", "admin", "api", "painel", "mail", "email"]);
+
+const SLUG_VALIDO = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+/** Devolve o slug do membro a partir do host, ou null. */
+export function slugDoSubdominio(host, dominio) {
+  if (!host || !dominio) return null;
+  const h = host.toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
+  const d = dominio.toLowerCase();
+  if (!h.endsWith(`.${d}`)) return null;
+  const sub = h.slice(0, -(d.length + 1));
+  if (sub.includes(".") || RESERVADOS.has(sub) || !SLUG_VALIDO.test(sub)) return null;
+  return sub;
+}
+
+/**
+ * Decide o que fazer com uma requisição.
+ * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "callback" }
+ */
+export function resolverRota(urlTexto, dominio) {
+  const url = new URL(urlTexto);
+  const h = url.hostname.toLowerCase();
+
+  if (url.pathname === "/api/auth") return { tipo: "auth" };
+  if (url.pathname === "/api/callback") return { tipo: "callback" };
+
+  // www -> domínio principal
+  if (dominio && h === `www.${dominio}`) {
+    return { tipo: "redirecionar", url: `https://${dominio}${url.pathname}${url.search}`, status: 301 };
+  }
+
+  const slug = slugDoSubdominio(h, dominio);
+  if (!slug) return { tipo: "assets", caminho: url.pathname + url.search };
+
+  if (url.pathname.startsWith("/assets/") || url.pathname === "/favicon.svg") {
+    return { tipo: "assets", caminho: url.pathname + url.search };
+  }
+  if (url.pathname === "/" || url.pathname === "/index.html") {
+    return { tipo: "assets", caminho: `/membros/${slug}/`, membro: slug };
+  }
+  return { tipo: "redirecionar", url: `https://${dominio}${url.pathname}${url.search}`, status: 302 };
+}

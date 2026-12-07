@@ -1,0 +1,11 @@
+.lista-agenda { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--cor-tinta); }
+.item-agenda { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(28, 21, 18, .25); }
+.item-agenda__data { display: flex; flex-direction: column; }
+.item-agenda__dia { font-weight: 800; color: var(--cor-vermelho); font-size: 1.2rem; }
+.item-agenda__hora { font-weight: 600; }
+.item-agenda__tipo { margin: 0 0 .25rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--cor-verde); }
+.item-agenda__titulo { margin: 0; font-size: 1.3rem; }
+.item-agenda__leitura, .item-agenda__local { margin: .35rem 0 0; }
+.item-agenda__local a { color: var(--cor-terracota); font-weight: 700; }
+.lista-agenda--passados .item-agenda { opacity: .7; }
+@media (max-width: 520px) { .item-agenda { grid-template-columns: 1fr; gap: .4rem; } }

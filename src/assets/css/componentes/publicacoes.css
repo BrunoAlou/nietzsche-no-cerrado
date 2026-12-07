@@ -1,0 +1,5 @@
+.lista-publicacoes { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--cor-tinta); }
+.item-publicacao { padding: 1.1rem 0; border-bottom: 1px solid rgba(28, 21, 18, .25); }
+.item-publicacao__tipo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--cor-verde); }
+.item-publicacao__referencia { margin: .3rem 0; }
+.item-publicacao__link { font-weight: 700; color: var(--cor-terracota); }

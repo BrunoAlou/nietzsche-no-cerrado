@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Publicações
+intro: Artigos, livros, capítulos e anais produzidos pelos membros do grupo.
+permalink: /publicacoes/
+---
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+<div class="container">
+  {% if collections.publicacoes | length %}
+    {% for grupo in collections.publicacoes | agruparPor("data.ano") %}
+    <section class="publicacoes__ano" aria-labelledby="ano-{{ grupo.chave | slugify }}">
+      <h2 id="ano-{{ grupo.chave | slugify }}" class="secao__titulo">{{ grupo.chave }}</h2>
+      <ul class="lista-publicacoes">
+        {% for pub in grupo.itens %}{% include "componentes/publicacoes/item-publicacao.njk" %}{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  {% else %}
+    {{ vazio("Nenhuma publicação cadastrada ainda.", "A produção dos membros será organizada aqui por ano, com links para os textos.") }}
+  {% endif %}
+</div>

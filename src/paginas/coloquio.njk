@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Colóquio Nietzsche no Cerrado
+intro: Evento bienal do grupo, com conferências e comunicações de pesquisadores da UFG e de outras instituições.
+permalink: /coloquio/
+---
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+<div class="container">
+  {% if collections.edicoes | length %}
+  <ul class="grade-edicoes">
+    {% for edicao in collections.edicoes %}{% include "componentes/coloquio/card-edicao.njk" %}{% endfor %}
+  </ul>
+  {% else %}
+    {{ vazio("Nenhuma edição cadastrada.") }}
+  {% endif %}
+</div>

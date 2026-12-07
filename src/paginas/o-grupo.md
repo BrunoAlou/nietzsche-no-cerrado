@@ -1,0 +1,21 @@
+---
+layout: layouts/pagina.njk
+title: O grupo
+intro: Grupo de estudos da Faculdade de Filosofia da UFG dedicado à obra de Friedrich Nietzsche, seus interlocutores e sua recepção.
+permalink: /o-grupo/
+---
+## Apresentação
+
+O **Nietzsche no Cerrado** reúne, desde 2016, professores, pesquisadores e estudantes interessados na filosofia de Nietzsche. O grupo é coordenado pelo Prof. Dr. Ricardo Bazilio Dalla Vecchia, da Faculdade de Filosofia da Universidade Federal de Goiás.
+
+## Encontros
+
+Os encontros são mensais e acontecem on-line, pelo Google Meet. A cada encontro o grupo lê e discute uma obra ou um trecho previamente combinado. As próximas datas ficam na [Agenda](/agenda/).
+
+## Colóquio
+
+A cada dois anos o grupo organiza o [Colóquio Nietzsche no Cerrado](/coloquio/), que reúne pesquisadores da UFG e de outras instituições.
+
+## Como participar
+
+Os encontros são abertos. Para receber o link e as leituras, escreva para a coordenação pelo e-mail [ricardovecchia@ufg.br](mailto:ricardovecchia@ufg.br).

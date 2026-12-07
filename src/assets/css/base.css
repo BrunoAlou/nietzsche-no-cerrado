@@ -1,17 +1,27 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   font-family: var(--fonte);
+  font-size: 1.0625rem;
   color: var(--cor-tinta);
   background: var(--cor-creme);
-  line-height: 1.55;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
+main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--cor-ipe); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.15; }
+[hidden] { display: none !important; }
 .container { width: min(100% - 2 * var(--respiro), var(--largura-max)); margin-inline: auto; }
 .pular-conteudo { position: absolute; left: -9999px; }
 .pular-conteudo:focus { left: 1rem; top: 1rem; background: var(--cor-ipe); padding: .5rem 1rem; z-index: 10; }
+
 .botao {
   display: inline-block;
   background: var(--cor-ipe-vivo);
@@ -19,6 +29,35 @@ a { color: inherit; }
   font-weight: 800;
   text-decoration: none;
   padding: 1rem 1.5rem;
+  transition: background .15s;
 }
 .botao:hover, .botao:focus-visible { background: var(--cor-papel); }
-.pagina { padding-block: 3rem; }
+
+.link-seta { font-weight: 700; color: var(--cor-terracota); text-decoration: none; }
+.link-seta::after { content: " →"; }
+.link-seta--voltar::after { content: ""; }
+.link-seta--voltar::before { content: "← "; }
+.link-seta:hover { text-decoration: underline; }
+
+.secao__titulo { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; margin: 3rem 0 1.25rem; letter-spacing: -.01em; }
+.meta { color: var(--cor-terracota); font-weight: 700; }
+
+/* Texto corrido (Markdown) */
+.conteudo-pagina { padding-block: 1rem 2rem; }
+.texto { max-width: 44rem; }
+.texto h2 { font-size: 1.6rem; font-weight: 800; margin: 2.5rem 0 .75rem; }
+.texto h3 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+.texto a { color: var(--cor-terracota); font-weight: 600; }
+.texto blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 4px solid var(--cor-ipe); font-style: italic; }
+
+/* Listas de links e etiquetas */
+.lista-links { list-style: none; padding: 0; margin: 0; }
+.lista-links li { padding: .55rem 0; border-bottom: 1px solid rgba(28, 21, 18, .15); }
+.lista-links a { color: var(--cor-terracota); font-weight: 600; word-break: break-word; }
+.etiquetas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.etiquetas li { background: var(--cor-papel); border: 1.5px solid var(--cor-tinta); padding: .2rem .7rem; font-size: .9rem; font-weight: 600; }
+
+/* Ficha de dados (dl) */
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; margin: 1.5rem 0; }
+.ficha dt { font-weight: 800; }
+.ficha dd { margin: 0; }

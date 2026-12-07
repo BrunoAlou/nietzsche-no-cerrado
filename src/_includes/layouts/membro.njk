@@ -1,0 +1,66 @@
+---
+layout: layouts/base.njk
+---
+{#
+  Perfil de membro. Funciona em /membros/<slug>/ e, com o domínio próprio,
+  em https://<slug>.nietzschenocerrado.com.br/ (ver worker/rotas.js).
+#}
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% set pubs = collections.publicacoes | doMembro(slug) %}
+<header class="cabecalho-pagina cabecalho-pagina--perfil">
+  <div class="container perfil__topo">
+    {% if foto %}
+    <img class="perfil__foto" src="{{ foto }}" alt="Foto de {{ nome }}" width="220" height="220">
+    {% else %}
+    <span class="perfil__foto perfil__foto--vazia" aria-hidden="true">{{ nome | iniciais }}</span>
+    {% endif %}
+    <div>
+      <p class="cabecalho-pagina__rotulo">{{ funcao | funcao or "Membro" }}</p>
+      <h1 class="cabecalho-pagina__titulo">{% if titulacao %}<span class="perfil__titulacao">{{ titulacao }}</span> {% endif %}{{ nome }}</h1>
+      {% if vinculo %}<p class="cabecalho-pagina__intro">{{ vinculo }}</p>{% endif %}
+    </div>
+  </div>
+</header>
+
+<div class="container perfil">
+  <section class="perfil__bio" aria-labelledby="t-bio">
+    <h2 id="t-bio" class="secao__titulo">Apresentação</h2>
+    {% if content | striptags | trim %}
+      <div class="texto">{{ content | safe }}</div>
+    {% else %}
+      {{ vazio("Apresentação ainda não enviada.", "A biografia e os temas de pesquisa aparecem aqui assim que forem preenchidos.") }}
+    {% endif %}
+
+    {% if interesses and interesses | length %}
+    <h3 class="perfil__subtitulo">Temas de pesquisa</h3>
+    <ul class="etiquetas">{% for t in interesses %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <aside class="perfil__contato" aria-label="Contato e currículo">
+    <h2 class="secao__titulo">Contato</h2>
+    {% if email or lattes or orcid or site_pessoal %}
+    <ul class="lista-links">
+      {% if email %}<li><a href="mailto:{{ email }}">{{ email }}</a></li>{% endif %}
+      {% if lattes %}<li><a href="{{ lattes }}">Currículo Lattes</a></li>{% endif %}
+      {% if orcid %}<li><a href="{{ orcid }}">ORCID</a></li>{% endif %}
+      {% if site_pessoal %}<li><a href="{{ site_pessoal }}">Site pessoal</a></li>{% endif %}
+    </ul>
+    {% else %}
+      {{ vazio("Sem contatos cadastrados.") }}
+    {% endif %}
+  </aside>
+
+  <section class="perfil__publicacoes" aria-labelledby="t-pubs">
+    <h2 id="t-pubs" class="secao__titulo">Publicações</h2>
+    {% if pubs | length %}
+    <ul class="lista-publicacoes">
+      {% for pub in pubs %}{% include "componentes/publicacoes/item-publicacao.njk" %}{% endfor %}
+    </ul>
+    {% else %}
+      {{ vazio("Nenhuma publicação cadastrada.", "Artigos, livros e capítulos ligados a este perfil aparecem aqui.") }}
+    {% endif %}
+  </section>
+
+  <p class="perfil__voltar"><a class="link-seta link-seta--voltar" href="{{ '/membros/' | absolutoSite(site) }}">Todos os membros</a></p>
+</div>
