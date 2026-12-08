@@ -1,9 +1,13 @@
-.carrossel { position: relative; }
+.carrossel { position: relative; display: grid; }
+/* Todos os banners ocupam a mesma célula: a altura não "pula" ao trocar */
+.carrossel > .banner { grid-area: 1 / 1; transition: opacity .35s ease; }
+.carrossel > .banner[hidden] { display: block !important; visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .carrossel > .banner { transition: none; } }
 .banner { color: var(--cor-ipe-vivo); }
 .banner--vermelho { background: var(--cor-vermelho); }
 .banner--verde { background: var(--cor-verde); }
 .banner--terracota { background: var(--cor-terracota); }
-.banner__inner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; padding-top: 1rem; }
+.banner__inner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; padding-top: 1.5rem; }
 .banner__titulo { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 900; line-height: .95; letter-spacing: -.04em; margin: 0 0 1.5rem; }
 .banner__descricao { color: var(--cor-papel); font-size: 1.2rem; max-width: 34rem; margin: 0 0 2rem; }
 .banner__imagem { margin: 0; align-self: end; }
@@ -12,9 +16,22 @@
 @media (min-width: 860px) {
   .banner__inner { grid-template-columns: 1.15fr 1fr; }
   .banner__texto { padding-bottom: 3rem; }
+  .carrossel:has(.carrossel__controles) .banner__texto { padding-bottom: 5rem; }
 }
-.carrossel__controles { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-block: .75rem; position: absolute; bottom: 0; left: 0; right: 0; }
+.carrossel__controles { display: flex; align-items: center; justify-content: flex-start; gap: .75rem; padding-block: 1rem; position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+.carrossel__controles > * { pointer-events: auto; }
+
 .carrossel__seta, .carrossel__ponto { border: 0; cursor: pointer; background: transparent; color: var(--cor-papel); font-size: 1.6rem; }
+.carrossel__seta { width: 2.5rem; height: 2.5rem; line-height: 1; background: rgba(28, 21, 18, .35); }
+.carrossel__seta:hover { background: rgba(28, 21, 18, .6); }
 .carrossel__pontos { display: flex; gap: .5rem; }
 .carrossel__ponto { width: .75rem; height: .75rem; padding: 0; border-radius: 50%; background: rgba(250, 248, 242, .5); }
 .carrossel__ponto[aria-current="true"] { background: var(--cor-ipe-vivo); }
+/* Celular: controles abaixo do banner, sobre fundo claro */
+@media (max-width: 859px) {
+  .carrossel { padding-bottom: 4rem; }
+  .carrossel__controles { justify-content: center; }
+  .carrossel__ponto { background: rgba(28, 21, 18, .3); }
+  .carrossel__ponto[aria-current="true"] { background: var(--cor-vermelho); }
+  .carrossel:has(.carrossel__controles) + .cards-home { margin-top: 1rem; }
+}

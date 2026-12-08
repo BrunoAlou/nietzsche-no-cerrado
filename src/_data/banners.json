@@ -11,6 +11,18 @@
       "imagem": "/assets/img/banners/banner-atual.jpg",
       "imagem_alt": "Silhueta de Nietzsche em amarelo com galhos do cerrado brotando da cabeça, sobre fundo vermelho (arte do III Colóquio, 2019).",
       "tema": "vermelho"
+    },
+    {
+      "id": "v-coloquio-2026",
+      "fixo": false,
+      "ativo": true,
+      "titulo": "V Colóquio Nietzsche no Cerrado",
+      "texto": "5 e 6 de novembro de 2026, no Auditório Marielle Franco (UFG). Dez anos do grupo, com conferências e comunicações sobre Nietzsche e o cerrado.",
+      "botao_texto": "Ver programação",
+      "botao_link": "/coloquio/v-2026/",
+      "imagem": "/assets/img/coloquios/v-coloquio-2026-cartaz.png",
+      "imagem_alt": "Cartaz do V Colóquio, com silhuetas de Nietzsche e plantas do cerrado em cores vivas, estilo pop.",
+      "tema": "verde"
     }
   ]
 }
