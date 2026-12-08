@@ -16,6 +16,13 @@
     // Mudar para "sim" quando o domínio próprio estiver no ar (ver docs/BUSCA.md):
     // o endereço *.workers.dev passa a redirecionar (301) para o domínio.
     "REDIRECIONAR_WORKERS_DEV": "nao"
+  },
+  // Prévias de branches (npx wrangler preview, usado nos PRs) pedem as variáveis aqui.
+  "previews": {
+    "vars": {
+      "DOMINIO_BASE": "nietzschenocerrado.com.br",
+      "REDIRECIONAR_WORKERS_DEV": "nao"
+    }
   }
   // Quando o domínio existir, adicionar as rotas:
   // "routes": [
