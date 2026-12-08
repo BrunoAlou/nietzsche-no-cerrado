@@ -11,10 +11,8 @@ permalink: /membros/
   <ul class="grade-membros">
     {% for membro in collections.membros %}{% include "componentes/membros/card-membro.njk" %}{% endfor %}
   </ul>
-  {% else %}
-    {{ vazio("Nenhum membro cadastrado ainda.") }}
   {% endif %}
   {% if collections.membros | length < 2 %}
-    {{ vazio("Os perfis dos demais membros estão sendo preparados.", "Cada membro terá foto, apresentação, Lattes e publicações.") }}
+    {{ vazio("Os perfis dos demais membros estão sendo preparados.") }}
   {% endif %}
 </div>

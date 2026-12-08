@@ -1,8 +1,9 @@
-{# Programação de uma edição. Variável: programacao (lista de dias com sessões) #}
+{# Programação de uma edição. Variável: programacao (lista de dias com sessões).
+   Cada dia recolhe (só o primeiro vem aberto) para não obrigar a rolar tudo. #}
 <div class="programacao">
   {% for dia in programacao %}
-  <section class="programacao__dia">
-    <h3 class="programacao__titulo-dia">{{ dia.dia }}</h3>
+  <details class="programacao__dia"{% if loop.first %} open{% endif %}>
+    <summary class="programacao__titulo-dia"><h3>{{ dia.dia }}</h3><span class="programacao__qtd">{{ dia.sessoes | length }} sessões</span></summary>
     <ol class="programacao__sessoes">
       {% for s in dia.sessoes %}
       <li class="sessao{% if s.destaque %} sessao--destaque{% endif %}{% if s.intervalo %} sessao--intervalo{% endif %}">
@@ -15,6 +16,6 @@
       </li>
       {% endfor %}
     </ol>
-  </section>
+  </details>
   {% endfor %}
 </div>

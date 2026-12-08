@@ -1,22 +1,26 @@
 /* Listagem */
-.grade-membros { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem 1.5rem; }
+.grade-membros { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1.5rem 1rem; }
+@media (min-width: 720px) { .grade-membros { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2rem 1.5rem; } }
 .card-membro { display: flex; flex-direction: column; gap: .2rem; }
 .card-membro a { text-decoration: none; display: flex; flex-direction: column; gap: .75rem; }
 .card-membro__foto { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--cor-verde); }
-.card-membro__foto--vazia, .perfil__foto--vazia { display: grid; place-items: center; color: var(--cor-ipe-vivo); font-weight: 900; font-size: 3.5rem; letter-spacing: -.04em; }
-.card-membro__nome { font-weight: 800; font-size: 1.15rem; line-height: 1.25; }
+.card-membro__foto--vazia, .perfil__foto--vazia { display: grid; place-items: center; color: var(--cor-ipe-vivo); font-weight: 900; font-size: clamp(2rem, 8vw, 3.5rem); letter-spacing: -.04em; }
+.card-membro__nome { font-weight: 800; font-size: 1rem; line-height: 1.25; }
 .card-membro a:hover .card-membro__nome { text-decoration: underline; }
 .card-membro__funcao { color: var(--cor-terracota); font-weight: 700; font-size: .9rem; }
 .card-membro__vinculo { font-size: .9rem; color: rgba(28, 21, 18, .75); }
 
 /* Perfil */
-.perfil__topo { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
-.perfil__foto { width: 180px; height: 180px; object-fit: cover; background: var(--cor-verde); border: 4px solid var(--cor-ipe-vivo); flex-shrink: 0; }
-.perfil__titulacao { font-size: .45em; display: block; letter-spacing: 0; margin-bottom: .3rem; }
+.perfil__topo { display: flex; gap: 1rem; align-items: center; }
+@media (min-width: 720px) { .perfil__topo { gap: 2rem; } }
+.perfil__foto { width: 88px; height: 88px; font-size: 2rem !important; object-fit: cover; background: var(--cor-verde); border: 4px solid var(--cor-ipe-vivo); flex-shrink: 0; }
+@media (min-width: 720px) { .perfil__foto { width: 160px; height: 160px; font-size: 3rem !important; } }
+.cabecalho-pagina--perfil .cabecalho-pagina__titulo { font-size: clamp(1.6rem, 6vw, 3.25rem); }
+.perfil__titulacao { font-size: .5em; display: block; letter-spacing: 0; margin-bottom: .3rem; }
 .perfil { display: grid; gap: 0 4rem; grid-template-columns: 1fr; }
 @media (min-width: 860px) {
   .perfil { grid-template-columns: 2fr 1fr; }
   .perfil__publicacoes, .perfil__voltar { grid-column: 1 / -1; }
 }
 .perfil__subtitulo { font-size: 1.15rem; margin: 2rem 0 .75rem; }
-.perfil__voltar { margin-top: 3rem; }
+.perfil__voltar { margin-top: 2rem; }
