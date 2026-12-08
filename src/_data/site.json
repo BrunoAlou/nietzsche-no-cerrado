@@ -1,6 +1,25 @@
 {
   "nome": "Nietzsche no Cerrado",
+  "titulo_home": "Nietzsche no Cerrado · Grupo de estudos sobre Nietzsche da Filosofia UFG",
+  "nomes_alternativos": [
+    "Grupo Nietzsche no Cerrado",
+    "Grupo de Estudos Nietzsche no Cerrado",
+    "Grupo de estudos de Nietzsche da UFG"
+  ],
   "descricao": "Grupo de estudos da Faculdade de Filosofia da UFG. Desde 2016, lendo Nietzsche, seus interlocutores e sua recepção.",
+  "fundacao": "2016",
+  "temas": [
+    "Friedrich Nietzsche",
+    "Filosofia",
+    "Filosofia alemã",
+    "Filosofia contemporânea",
+    "Ética",
+    "Genealogia da moral",
+    "Perspectivismo"
+  ],
+  "imagem_padrao": "/assets/img/banners/banner-atual.jpg",
+  "verificacao_google": "",
+  "perfis": [],
   "idioma": "pt-BR",
   "url": "https://nietzsche-no-cerrado.bruunieng.workers.dev",
   "dominio": "nietzschenocerrado.com.br",

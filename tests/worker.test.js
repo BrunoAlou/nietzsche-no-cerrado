@@ -76,3 +76,12 @@ test("página de resposta segue o protocolo do Decap", async () => {
   assert.match(html, /authorization:github:success:\{\\"token\\":\\"t\\"/);
   assert.match(html, /authorizing:github/);
 });
+
+test("resolverRota: workers.dev só redireciona para o domínio quando ligado", () => {
+  const W = "https://nietzsche-no-cerrado.bruunieng.workers.dev/coloquio/v-2026/?a=1";
+  assert.equal(resolverRota(W, D).tipo, "assets");
+  assert.deepEqual(resolverRota(W, D, { redirecionarWorkersDev: true }), {
+    tipo: "redirecionar", url: `https://${D}/coloquio/v-2026/?a=1`, status: 301,
+  });
+  assert.equal(resolverRota(`https://${D}/agenda/`, D, { redirecionarWorkersDev: true }).tipo, "assets");
+});

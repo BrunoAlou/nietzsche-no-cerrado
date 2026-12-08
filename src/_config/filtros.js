@@ -161,3 +161,64 @@ export function absolutoSite(caminho, site = {}) {
   if (site.subdominios_membros && site.dominio) return `https://${site.dominio}${caminho}`;
   return caminho;
 }
+
+/* ---------- Busca (Google) e IAs ---------- */
+
+/**
+ * Endereço canônico absoluto de uma página.
+ * Perfis de membro usam o subdomínio quando ele estiver ativo.
+ */
+export function urlCanonica(caminho = "/", site = {}) {
+  const membro = /^\/membros\/([^/]+)\/$/.exec(caminho);
+  if (membro && site.subdominios_membros && site.dominio) return perfilUrl(membro[1], site);
+  if (/^https?:\/\//.test(caminho)) return caminho;
+  return `${String(site.url ?? "").replace(/\/$/, "")}${caminho}`;
+}
+
+/** Data para dados estruturados: "2026-11-05" quando não há horário, ISO completo quando há */
+export function isoData(valor) {
+  const d = paraData(valor);
+  if (isNaN(d)) return "";
+  return fusoPara(d) === "UTC" ? d.toISOString().slice(0, 10) : d.toISOString();
+}
+
+/** Remove chaves vazias ("", null, undefined, [] ) de um objeto, recursivamente */
+function limpar(valor) {
+  if (Array.isArray(valor)) {
+    const lista = valor.map(limpar).filter((v) => v !== undefined);
+    return lista.length ? lista : undefined;
+  }
+  if (valor && typeof valor === "object" && !(valor instanceof Date)) {
+    const obj = {};
+    for (const [k, v] of Object.entries(valor)) {
+      const limpo = limpar(v);
+      if (limpo !== undefined) obj[k] = limpo;
+    }
+    return Object.keys(obj).length ? obj : undefined;
+  }
+  if (valor === "" || valor === null || valor === undefined) return undefined;
+  return valor;
+}
+
+/** JSON-LD seguro para <script type="application/ld+json"> (sem campos vazios, sem "</script>") */
+export function jsonLd(obj) {
+  return JSON.stringify(limpar(obj) ?? {})
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+}
+
+/** Texto curto para meta description: sem HTML, espaços normalizados, até `max` caracteres */
+export function resumo(texto = "", max = 160) {
+  const limpo = String(texto)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\{[{%#][\s\S]*?[}%#]\}/g, " ") // Nunjucks
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // links e imagens em Markdown
+    .replace(/^#+\s+.*$/gm, " ") // títulos
+    .replace(/[*_`>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (limpo.length <= max) return limpo;
+  const corte = limpo.slice(0, max - 1);
+  return `${corte.slice(0, corte.lastIndexOf(" ") > 40 ? corte.lastIndexOf(" ") : corte.length)}…`;
+}

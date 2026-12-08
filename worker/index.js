@@ -9,7 +9,9 @@ import { iniciarLogin, concluirLogin } from "./auth.js";
 
 export default {
   async fetch(request, env) {
-    const rota = resolverRota(request.url, env.DOMINIO_BASE);
+    const rota = resolverRota(request.url, env.DOMINIO_BASE, {
+      redirecionarWorkersDev: env.REDIRECIONAR_WORKERS_DEV === "sim",
+    });
 
     if (rota.tipo === "auth") return iniciarLogin(request, env);
     if (rota.tipo === "callback") return concluirLogin(request, env);
