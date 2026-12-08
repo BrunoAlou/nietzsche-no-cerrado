@@ -1,12 +1,19 @@
-// Menu recolhível no celular. Sem JavaScript o menu continua visível (CSS).
-document.documentElement.classList.add("js");
-const botao = document.querySelector("[data-menu-botao]");
-const menu = document.querySelector("[data-menu]");
-if (botao && menu) {
-  const alternar = (abrir) => {
-    botao.setAttribute("aria-expanded", String(abrir));
-    menu.classList.toggle("aberto", abrir);
+// Menu do celular: faixa horizontal que desliza.
+// - Centraliza o item da página atual na faixa.
+// - Mostra um degradê nas bordas só quando há mais itens daquele lado.
+const menu = document.querySelector("[data-menu] .cabecalho__menu");
+if (menu) {
+  const nav = menu.parentElement;
+  const atualizar = () => {
+    const max = menu.scrollWidth - menu.clientWidth;
+    nav.classList.toggle("mais-esquerda", menu.scrollLeft > 4);
+    nav.classList.toggle("mais-direita", menu.scrollLeft < max - 4);
   };
-  botao.addEventListener("click", () => alternar(botao.getAttribute("aria-expanded") !== "true"));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && alternar(false));
+  const atual = menu.querySelector('[aria-current="page"]');
+  if (atual && menu.scrollWidth > menu.clientWidth) {
+    menu.scrollLeft = atual.offsetLeft - (menu.clientWidth - atual.offsetWidth) / 2;
+  }
+  menu.addEventListener("scroll", atualizar, { passive: true });
+  window.addEventListener("resize", atualizar);
+  atualizar();
 }

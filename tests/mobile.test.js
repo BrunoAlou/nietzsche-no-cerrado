@@ -54,7 +54,7 @@ test("botões e links de navegação têm área de toque de 44px", { skip: pular
   for (const u of PAGINAS) {
     await p.goto(base + u);
     const pequenos = await p.evaluate(() =>
-      [...document.querySelectorAll("button, .botao, .card, .cabecalho__marca, .link-seta, .lista-links a, .rodape a")]
+      [...document.querySelectorAll("button, .botao, .card, .cabecalho__marca, .cabecalho__menu a, .link-seta, .lista-links a, .rodape a")]
         .filter((e) => e.offsetParent !== null)
         .filter((e) => e.getBoundingClientRect().height < 40)
         .map((e) => (e.textContent || e.getAttribute("aria-label")).trim().slice(0, 30))
@@ -64,15 +64,19 @@ test("botões e links de navegação têm área de toque de 44px", { skip: pular
   await p.close();
 });
 
-test("menu recolhe e abre no celular", { skip: pular }, async () => {
+test("menu no celular: título centralizado e faixa deslizante com o item atual visível", { skip: pular }, async () => {
   const p = await pagina();
-  await p.goto(base + "/agenda/");
-  assert.equal(await p.isVisible(".cabecalho__menu"), false);
-  await p.click("[data-menu-botao]");
-  assert.equal(await p.isVisible(".cabecalho__menu"), true);
-  assert.equal(await p.getAttribute("[data-menu-botao]", "aria-expanded"), "true");
-  await p.keyboard.press("Escape");
-  assert.equal(await p.isVisible(".cabecalho__menu"), false);
+  await p.goto(base + "/publicacoes/");
+  const r = await p.evaluate(() => {
+    const marca = document.querySelector(".cabecalho__marca").getBoundingClientRect();
+    const menu = document.querySelector(".cabecalho__menu");
+    const atual = menu.querySelector('[aria-current="page"]').getBoundingClientRect();
+    return { centro: marca.left + marca.width / 2, desliza: getComputedStyle(menu).overflowX, atualDentro: atual.left >= 0 && atual.right <= innerWidth, altura: document.querySelector(".cabecalho").offsetHeight };
+  });
+  assert.ok(Math.abs(r.centro - 180) < 4, `título fora do centro (${r.centro})`);
+  assert.equal(r.desliza, "auto");
+  assert.ok(r.atualDentro, "item da página atual fora da tela");
+  assert.ok(r.altura < 130, `cabeçalho alto demais (${r.altura}px)`);
   await p.close();
 });
 
