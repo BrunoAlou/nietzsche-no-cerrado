@@ -1,7 +1,12 @@
 <header class="cabecalho">
   <div class="container cabecalho__inner">
     <a class="cabecalho__marca" href="/">{{ site.nome }}</a>
-    <nav aria-label="Principal">
+    {# No celular o menu recolhe atrás deste botão (assets/js/menu.js). Sem JS, o menu fica sempre visível. #}
+    <button class="cabecalho__botao" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao>
+      <span class="cabecalho__icone" aria-hidden="true"></span>
+      <span class="cabecalho__botao-texto">Menu</span>
+    </button>
+    <nav id="menu-principal" class="cabecalho__nav" aria-label="Principal" data-menu>
       <ul class="cabecalho__menu">
         {% for item in navegacao %}
         <li><a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>

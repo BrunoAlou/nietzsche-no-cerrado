@@ -11,7 +11,7 @@ Layout de referência: protótipo C "Cerrado Pop".
 ```bash
 npm install
 npm run dev      # servidor local em http://localhost:8080
-npm test         # testes (filtros, Worker e site gerado)
+npm test         # testes (filtros, Worker, site gerado; layout no celular se o Playwright estiver instalado)
 npm run build    # gera o site em _site/
 ```
 

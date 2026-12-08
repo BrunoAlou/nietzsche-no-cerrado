@@ -1,5 +1,6 @@
-.rodape { background: var(--cor-tinta); color: var(--cor-creme); margin-top: 5rem; font-size: .95rem; }
-.rodape__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 2.5rem; }
+.rodape { background: var(--cor-tinta); color: var(--cor-creme); margin-top: 3rem; font-size: .95rem; }
+.rodape__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem; }
 .rodape p { margin: 0; }
 .rodape a { color: var(--cor-ipe); }
-.rodape__links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.rodape__links a { display: inline-block; padding-block: .6rem; }

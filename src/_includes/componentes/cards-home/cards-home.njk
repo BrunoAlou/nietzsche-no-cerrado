@@ -18,11 +18,12 @@
   <a class="card card--verde" href="{{ ultimaEdicao.url if ultimaEdicao else '/coloquio/' }}">
     <span class="card__rotulo">Colóquio</span>
     {% if ultimaEdicao %}
-      <span class="card__titulo">{{ ultimaEdicao.data.numero | romano }} Colóquio{% if ultimaEdicao.data.datas %}, {{ ultimaEdicao.data.datas }}{% endif %}</span>
+      <span class="card__titulo">{{ ultimaEdicao.data.numero | romano }} Colóquio{% if ultimaEdicao.data.ano %} · {{ ultimaEdicao.data.ano }}{% endif %}</span>
+      <span class="card__texto">{{ ultimaEdicao.data.datas or "Programação e edições anteriores" }}</span>
     {% else %}
       <span class="card__titulo">Colóquio bienal</span>
+      <span class="card__texto">Programação e edições anteriores</span>
     {% endif %}
-    <span class="card__texto">Programação e edições anteriores</span>
   </a>
   <a class="card card--tinta" href="/membros/">
     <span class="card__rotulo">Membros</span>
