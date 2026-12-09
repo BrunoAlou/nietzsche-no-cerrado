@@ -14,6 +14,8 @@ export default function (eleventyConfig) {
   for (const pasta of ["img", "js", "docs"]) eleventyConfig.addPassthroughCopy(`src/assets/${pasta}`);
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy({ "src/assets/img/identidade/favicon.svg": "favicon.svg" });
+  // Arquivos de verificação de buscadores (Bing Webmaster Tools etc.), servidos na raiz
+  eleventyConfig.addPassthroughCopy({ "src/assets/verificacao/*": "/" });
 
   for (const [nome, fn] of Object.entries(filtros)) {
     if (typeof fn === "function") eleventyConfig.addFilter(nome, fn);

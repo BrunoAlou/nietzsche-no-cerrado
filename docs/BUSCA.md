@@ -27,6 +27,7 @@ Tudo vem de `src/_data/site.json` e do conteúdo das páginas. Campos de busca e
 - `titulo_home`: título da página inicial no Google
 - `nomes_alternativos`, `temas`, `fundacao`: ajudam buscadores e IAs a entender o grupo
 - `verificacao_google`: código do Search Console (opção "tag HTML")
+- arquivos de verificação (como o `BingSiteAuth.xml` do Bing) vão em `src/assets/verificacao/` e são servidos na raiz do site
 - `perfis`: links oficiais do grupo em outros lugares (Instagram, YouTube, Wikidata…)
 
 Para esconder uma página do Google: `indexar: false` no front matter.
