@@ -11,6 +11,7 @@
 {%- set eh_novidade = page.url.startsWith("/novidades/") and page.url != "/novidades/" -%}
 {%- set canonica = page.url | urlCanonica(site) -%}
 {%- set texto_proprio = page.rawInput | resumo(300) if page.inputPath.endsWith(".md") else "" -%}
+{%- set urlsRedes = [] -%}{%- for r in site.redes or [] %}{% set urlsRedes = (urlsRedes.push(r.url), urlsRedes) %}{% endfor -%}
 {%- set grupo_id = site.url ~ "/#grupo" -%}
 
 {%- if eh_home -%}
@@ -74,7 +75,7 @@
   "knowsAbout": site.temas,
   "address": { "@type": "PostalAddress", "streetAddress": site.contato.endereco, "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" },
   "parentOrganization": { "@type": "Organization", "name": "Faculdade de Filosofia (FAFIL/UFG)", "url": "https://filosofia.ufg.br", "parentOrganization": ufg },
-  "sameAs": [site.pagina_ufg].concat(site.perfis or [])
+  "sameAs": [site.pagina_ufg].concat(site.perfis or []).concat(urlsRedes)
 } -%}
 {%- set grafo = [grupo, {
   "@type": "WebSite",

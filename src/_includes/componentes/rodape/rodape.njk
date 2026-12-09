@@ -7,6 +7,7 @@
     <div class="rodape__links">
       <a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a>
       <a href="{{ site.pagina_ufg }}">Página na UFG</a>
+      {% for r in site.redes %}<a href="{{ r.url }}" rel="me">{{ r.nome }}</a>{% endfor %}
     </div>
   </div>
 </footer>

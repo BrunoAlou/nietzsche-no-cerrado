@@ -272,3 +272,10 @@ collections:
               - { name: modalidade, label: Modalidade, widget: string }
               - { name: link_meet, label: Link fixo do Meet, widget: string, required: false }
           - { name: pagina_ufg, label: Página na UFG, widget: string }
+          - name: redes
+            label: Redes sociais do grupo
+            widget: list
+            required: false
+            fields:
+              - { name: nome, label: "Nome (ex.: Facebook, Instagram)", widget: string }
+              - { name: url, label: Link, widget: string }
