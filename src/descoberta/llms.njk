@@ -1,0 +1,44 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- Resumo do site em Markdown para assistentes de IA (padrão llms.txt). Gerado a partir do conteúdo. -#}
+# {{ site.nome }}
+
+> {{ site.descricao }}
+
+O {{ site.nome }} é um grupo de estudos sobre a filosofia de Friedrich Nietzsche, ligado à Faculdade de Filosofia (FAFIL) da Universidade Federal de Goiás (UFG), em Goiânia, Brasil. Foi fundado em {{ site.fundacao }}{% set coord = collections.membros | first %}{% if coord %} e é coordenado por {{ coord.data.titulacao }} {{ coord.data.nome }}{% endif %}. {{ site.encontros.periodicidade }}, {{ site.encontros.modalidade }}. A cada dois anos o grupo organiza o Colóquio Nietzsche no Cerrado.
+
+- Site oficial: {{ site.url }}/
+- Página institucional na UFG: {{ site.pagina_ufg }}
+- Contato: {{ site.contato.email }}
+- Endereço: {{ site.contato.endereco }}
+
+## Páginas
+
+- [O grupo]({{ "/o-grupo/" | urlCanonica(site) }}): apresentação, encontros e como participar
+- [Membros]({{ "/membros/" | urlCanonica(site) }}): professores, pesquisadores e estudantes
+- [Agenda]({{ "/agenda/" | urlCanonica(site) }}): próximos encontros e leituras
+- [Colóquio]({{ "/coloquio/" | urlCanonica(site) }}): edições do colóquio bienal, programação, anais e gravações
+- [Publicações]({{ "/publicacoes/" | urlCanonica(site) }}): artigos, livros, capítulos e anais dos membros
+- [Novidades]({{ "/novidades/" | urlCanonica(site) }}): avisos e notícias
+
+## Colóquio Nietzsche no Cerrado
+{% for e in collections.edicoes %}
+- [{{ e.data.title }}]({{ e.url | urlCanonica(site) }}){% if e.data.datas %}: {{ e.data.datas }}{% elif e.data.ano %}: {{ e.data.ano }}{% endif %}{% if e.data.local %}, {{ e.data.local }}{% endif %}
+{%- endfor %}
+
+## Membros
+{% for m in collections.membros %}
+- [{{ m.data.titulacao ~ " " if m.data.titulacao }}{{ m.data.nome }}]({{ m.url | urlCanonica(site) }}){% if m.data.funcao %} ({{ m.data.funcao | funcao }}){% endif %}{% if m.data.vinculo %}, {{ m.data.vinculo }}{% endif %}
+{%- endfor %}
+{% set futuros = collections.agenda | proximos(agora) | limitar(5) %}{% if futuros | length %}
+## Próximos encontros
+{% for e in futuros %}
+- {{ e.data.quando | dataBR }}: {{ e.data.title }}{% if e.data.local %} ({{ e.data.local }}){% endif %}
+{%- endfor %}
+{% endif %}
+## Novidades recentes
+{% for n in collections.novidades | limitar(5) %}
+- [{{ n.data.title }}]({{ n.url | urlCanonica(site) }}) ({{ n.date | dataBR }})
+{%- endfor %}

@@ -74,3 +74,14 @@ test("rótulos de função e tipo", () => {
   assert.equal(f.tipoPublicacao("capitulo"), "Capítulo de livro");
   assert.equal(f.tipoPublicacao("desconhecido"), "Outro");
 });
+
+test("filtros de busca: urlCanonica, isoData, jsonLd, resumo", () => {
+  const site = { url: "https://ex.com", dominio: "ex.com", subdominios_membros: false };
+  assert.equal(f.urlCanonica("/agenda/", site), "https://ex.com/agenda/");
+  assert.equal(f.urlCanonica("/membros/ana/", { ...site, subdominios_membros: true }), "https://ana.ex.com/");
+  assert.equal(f.isoData(new Date("2026-11-05")), "2026-11-05");
+  assert.equal(f.isoData("2027-03-10T19:30:00-03:00"), "2027-03-10T22:30:00.000Z");
+  assert.equal(f.jsonLd({ a: "", b: [], c: "x</script>" }), '{"c":"x\\u003c/script\\u003e"}');
+  assert.equal(f.resumo("Um [link](/x) e **negrito**."), "Um link e negrito.");
+  assert.ok(f.resumo("palavra ".repeat(60)).length <= 160);
+});

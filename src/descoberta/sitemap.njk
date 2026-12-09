@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Mapa do site para o Google. Gerado sozinho a cada publicação. -#}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}
+{%- if p.url and p.url.endsWith("/") and p.data.indexar !== false %}
+  <url>
+    <loc>{{ p.url | urlCanonica(site) }}</loc>
+    <lastmod>{{ p.date | isoData | truncate(10, true, "") }}</lastmod>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

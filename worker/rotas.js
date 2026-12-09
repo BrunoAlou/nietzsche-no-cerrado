@@ -27,12 +27,18 @@ export function slugDoSubdominio(host, dominio) {
  * Decide o que fazer com uma requisição.
  * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "callback" }
  */
-export function resolverRota(urlTexto, dominio) {
+export function resolverRota(urlTexto, dominio, opcoes = {}) {
   const url = new URL(urlTexto);
   const h = url.hostname.toLowerCase();
 
   if (url.pathname === "/api/auth") return { tipo: "auth" };
   if (url.pathname === "/api/callback") return { tipo: "callback" };
+
+  // Endereço provisório (*.workers.dev) -> domínio próprio, para o Google
+  // juntar tudo em um só endereço. Liga com REDIRECIONAR_WORKERS_DEV="sim".
+  if (opcoes.redirecionarWorkersDev && dominio && h.endsWith(".workers.dev")) {
+    return { tipo: "redirecionar", url: `https://${dominio}${url.pathname}${url.search}`, status: 301 };
+  }
 
   // www -> domínio principal
   if (dominio && h === `www.${dominio}`) {

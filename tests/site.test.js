@@ -98,3 +98,54 @@ test("links internos e arquivos referenciados existem", () => {
 test("menu marca a seção atual", () => {
   assert.match(ler("coloquio/v-2026/index.html"), /href="\/coloquio\/" aria-current="page"/);
 });
+
+/* ---------- Busca (Google) e IAs ---------- */
+const jsonLdDe = (html) => {
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, "sem JSON-LD");
+  return JSON.parse(m[1]);
+};
+const tipos = (ld) => ld["@graph"].map((n) => n["@type"]).flat();
+
+test("cada página indexável tem título, descrição, canonical e JSON-LD válidos", () => {
+  for (const arquivo of htmls()) {
+    if (arquivo.endsWith("404.html")) continue;
+    const html = readFileSync(arquivo, "utf8");
+    assert.equal((html.match(/<title>/g) ?? []).length, 1, `título em ${arquivo}`);
+    const desc = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? "";
+    assert.ok(desc.length >= 50 && desc.length <= 170, `descrição de ${arquivo}: ${desc.length}`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+">/, `canonical em ${arquivo}`);
+    const ld = jsonLdDe(html);
+    assert.ok(tipos(ld).includes("Organization"), `Organization em ${arquivo}`);
+  }
+});
+
+test("404 não é indexada", () => {
+  const html = ler("404.html");
+  assert.match(html, /<meta name="robots" content="noindex/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+});
+
+test("dados estruturados por tipo de página", () => {
+  assert.ok(tipos(jsonLdDe(ler("coloquio/v-2026/index.html"))).includes("Event"));
+  assert.ok(tipos(jsonLdDe(ler("membros/ricardo-dalla-vecchia/index.html"))).includes("Person"));
+  const novidade = readdirSync(join(saida, "novidades")).find((n) => n !== "index.html");
+  assert.ok(tipos(jsonLdDe(ler(`novidades/${novidade}/index.html`))).includes("NewsArticle"));
+});
+
+test("sitemap.xml, robots.txt e llms.txt", () => {
+  const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
+  const sitemap = ler("sitemap.xml");
+  assert.match(sitemap, /^<\?xml/);
+  for (const p of ["/", "/o-grupo/", "/coloquio/v-2026/", "/membros/ricardo-dalla-vecchia/"]) {
+    assert.ok(sitemap.includes(`<loc>${site.url}${p}</loc>`), `sitemap sem ${p}`);
+  }
+  assert.ok(!sitemap.includes("404") && !sitemap.includes("/admin/"));
+  const robots = ler("robots.txt");
+  assert.match(robots, /Disallow: \/admin\//);
+  assert.ok(robots.includes(`Sitemap: ${site.url}/sitemap.xml`));
+  const llms = ler("llms.txt");
+  assert.match(llms, /^# Nietzsche no Cerrado/);
+  assert.match(llms, /V Colóquio Nietzsche no Cerrado/);
+  assert.ok(llms.includes(site.pagina_ufg));
+});

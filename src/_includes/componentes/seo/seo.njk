@@ -1,0 +1,155 @@
+{#
+  Metadados para buscadores (Google) e IAs, incluído no <head> de base.njk.
+  Monta título, descrição, endereço canônico, Open Graph e dados estruturados
+  (JSON-LD, schema.org) conforme o tipo de página. Nada aqui precisa ser
+  editado no dia a dia: tudo vem de site.json e do conteúdo de cada página.
+  Para esconder uma página dos buscadores: `indexar: false` no front matter.
+#}
+{%- set eh_home = page.url == "/" -%}
+{%- set eh_membro = page.url.startsWith("/membros/") and nome -%}
+{%- set eh_edicao = page.url.startsWith("/coloquio/") and numero -%}
+{%- set eh_novidade = page.url.startsWith("/novidades/") and page.url != "/novidades/" -%}
+{%- set canonica = page.url | urlCanonica(site) -%}
+{%- set texto_proprio = page.rawInput | resumo(300) if page.inputPath.endsWith(".md") else "" -%}
+{%- set grupo_id = site.url ~ "/#grupo" -%}
+
+{%- if eh_home -%}
+  {%- set titulo_seo = site.titulo_home or site.nome -%}
+{%- else -%}
+  {%- set titulo_seo = (title ~ " · " ~ site.nome) if title else site.nome -%}
+{%- endif -%}
+
+{%- if descricao_seo -%}
+  {%- set desc = descricao_seo -%}
+{%- elif eh_membro -%}
+  {%- set desc = ((titulacao ~ " ") if titulacao else "") ~ nome ~ ", " ~ ((funcao | funcao) or "membro") | lower ~ " do grupo de estudos " ~ site.nome ~ " (Filosofia UFG). " ~ (texto_proprio or "Apresentação, contato e publicações.") -%}
+{%- elif eh_edicao -%}
+  {%- set desc = title ~ (": " ~ datas if datas else "") ~ (", " ~ local if local else "") ~ ". Programação, anais e gravações do colóquio bienal do grupo " ~ site.nome ~ "." -%}
+{%- elif eh_novidade -%}
+  {%- set desc = texto_proprio or site.descricao -%}
+{%- elif page.url == "/agenda/" -%}
+  {%- set desc = "Agenda do grupo de estudos " ~ site.nome ~ " (Filosofia UFG): " ~ site.encontros.periodicidade | lower ~ ", " ~ site.encontros.modalidade ~ ", com a leitura de cada encontro." -%}
+{%- elif page.url == "/novidades/" -%}
+  {%- set desc = "Avisos e notícias do grupo de estudos " ~ site.nome ~ " (Filosofia UFG): encontros, colóquios e publicações." -%}
+{%- else -%}
+  {%- set desc = intro or description or site.descricao -%}
+{%- endif -%}
+{%- set desc = desc | resumo -%}
+
+{%- set imagem = og_imagem or (cartaz if eh_edicao) or (foto if eh_membro) or site.imagem_padrao -%}
+{%- set imagem = imagem | urlCanonica(site) -%}
+  <title>{{ titulo_seo }}</title>
+  <meta name="description" content="{{ desc }}">
+  {%- if indexar === false or page.url == "/404.html" %}
+  <meta name="robots" content="noindex, follow">
+  {%- else %}
+  <link rel="canonical" href="{{ canonica }}">
+  {%- endif %}
+  {%- if site.verificacao_google %}
+  <meta name="google-site-verification" content="{{ site.verificacao_google }}">
+  {%- endif %}
+  <link rel="alternate" type="text/plain" title="Resumo do site para IAs" href="/llms.txt">
+  <meta property="og:site_name" content="{{ site.nome }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="{{ 'profile' if eh_membro else ('article' if eh_novidade else 'website') }}">
+  <meta property="og:title" content="{{ title or titulo_seo }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:url" content="{{ canonica }}">
+  <meta property="og:image" content="{{ imagem }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+{#- ---------- Dados estruturados ---------- #}
+{%- set ufg = { "@type": "CollegeOrUniversity", "name": "Universidade Federal de Goiás", "alternateName": "UFG", "url": "https://ufg.br" } -%}
+{%- set grupo = {
+  "@type": "Organization",
+  "@id": grupo_id,
+  "name": site.nome,
+  "alternateName": site.nomes_alternativos,
+  "description": site.descricao,
+  "url": site.url ~ "/",
+  "logo": "/favicon.svg" | urlCanonica(site),
+  "image": site.imagem_padrao | urlCanonica(site),
+  "foundingDate": site.fundacao,
+  "email": site.contato.email,
+  "knowsAbout": site.temas,
+  "address": { "@type": "PostalAddress", "streetAddress": site.contato.endereco, "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" },
+  "parentOrganization": { "@type": "Organization", "name": "Faculdade de Filosofia (FAFIL/UFG)", "url": "https://filosofia.ufg.br", "parentOrganization": ufg },
+  "sameAs": [site.pagina_ufg].concat(site.perfis or [])
+} -%}
+{%- set grafo = [grupo, {
+  "@type": "WebSite",
+  "@id": site.url ~ "/#site",
+  "name": site.nome,
+  "url": site.url ~ "/",
+  "inLanguage": site.idioma,
+  "publisher": { "@id": grupo_id }
+}] -%}
+
+{%- if eh_membro -%}
+  {%- set _ = grafo.push({
+    "@type": "Person",
+    "@id": canonica ~ "#pessoa",
+    "name": nome,
+    "honorificPrefix": titulacao,
+    "jobTitle": funcao | funcao,
+    "description": texto_proprio,
+    "image": (foto | urlCanonica(site)) if foto,
+    "email": ("mailto:" ~ email) if email,
+    "url": canonica,
+    "affiliation": { "@type": "Organization", "name": vinculo, "parentOrganization": ufg } if vinculo else ufg,
+    "memberOf": { "@id": grupo_id },
+    "knowsAbout": interesses,
+    "sameAs": [lattes, orcid, site_pessoal]
+  }) -%}
+{%- endif -%}
+
+{%- if eh_edicao and data_inicio -%}
+  {%- set _ = grafo.push({
+    "@type": "Event",
+    "@id": canonica ~ "#evento",
+    "name": title,
+    "description": desc,
+    "url": canonica,
+    "startDate": data_inicio | isoData,
+    "endDate": (data_fim or data_inicio) | isoData,
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": { "@type": "Place", "name": local, "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" } },
+    "image": (cartaz | urlCanonica(site)) if cartaz,
+    "organizer": { "@id": grupo_id },
+    "inLanguage": site.idioma,
+    "isAccessibleForFree": true
+  }) -%}
+{%- endif -%}
+
+{%- if eh_novidade -%}
+  {%- set _ = grafo.push({
+    "@type": "NewsArticle",
+    "headline": title,
+    "description": desc,
+    "datePublished": page.date | isoData,
+    "url": canonica,
+    "image": imagem,
+    "inLanguage": site.idioma,
+    "author": { "@id": grupo_id },
+    "publisher": { "@id": grupo_id }
+  }) -%}
+{%- endif -%}
+
+{%- if page.url == "/agenda/" -%}
+  {%- for e in collections.agenda | proximos(agora) | limitar(10) -%}
+    {%- set _ = grafo.push({
+      "@type": "Event",
+      "name": e.data.title,
+      "description": (e.content | resumo) or (site.encontros.periodicidade ~ " do grupo " ~ site.nome ~ "."),
+      "startDate": e.data.quando | isoData,
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode" if (e.data.local or "On-line") | lower | replace("-", "") == "online" else "https://schema.org/OfflineEventAttendanceMode",
+      "location": { "@type": "VirtualLocation", "url": e.data.link or canonica } if (e.data.local or "On-line") | lower | replace("-", "") == "online" else { "@type": "Place", "name": e.data.local, "address": "Goiânia, GO, Brasil" },
+      "organizer": { "@id": grupo_id },
+      "isAccessibleForFree": true,
+      "url": canonica
+    }) -%}
+  {%- endfor -%}
+{%- endif %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": grafo } | jsonLd | safe }}</script>
