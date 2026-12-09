@@ -161,10 +161,14 @@ collections:
       - { name: datas, label: "Datas (por extenso)", widget: string, required: false, hint: "Ex.: 5 e 6 de novembro de 2026" }
       - { name: local, label: Local, widget: string, required: false }
       - { name: parceria, label: "Parceria (opcional)", widget: string, required: false }
+      - { name: tema, label: "Tema (opcional)", widget: string, required: false }
+      - { name: organizacao, label: "Organização (opcional)", widget: string, required: false }
       - { name: cartaz, label: Cartaz, widget: image, required: false }
       - { name: cartaz_alt, label: Descrição do cartaz, widget: string, required: false }
       - { name: programacao_arquivo, label: "Programação em arquivo (imagem/PDF)", widget: file, required: false }
       - { name: anais, label: "Anais (PDF ou link)", widget: file, required: false }
+      - { name: anais_titulo, label: "Nome dos anais (opcional)", widget: string, required: false, hint: "Ex.: Dossiê na revista X. Sem isso aparece 'Anais (PDF)'" }
+      - { name: fonte, label: "Link da notícia original (opcional)", widget: string, required: false }
       - name: gravacoes
         label: Gravações
         widget: list
@@ -190,6 +194,14 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: destaque, label: Destacar, widget: boolean, default: false }
               - { name: intervalo, label: É intervalo, widget: boolean, default: false }
+              - name: comunicacoes
+                label: "Comunicações da mesa (opcional)"
+                widget: list
+                required: false
+                summary: "{{autor}} · {{titulo}}"
+                fields:
+                  - { name: autor, label: Autor(a), widget: string }
+                  - { name: titulo, label: Título, widget: string }
       - { name: a_confirmar, label: Informações a confirmar, widget: boolean, default: false }
       - { name: body, label: Apresentação, widget: markdown, required: false }
 
