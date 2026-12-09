@@ -24,7 +24,7 @@
 {%- elif eh_membro -%}
   {%- set desc = ((titulacao ~ " ") if titulacao else "") ~ nome ~ ", " ~ ((funcao | funcao) or "membro") | lower ~ " do grupo de estudos " ~ site.nome ~ " (Filosofia UFG). " ~ (texto_proprio or "Apresentação, contato e publicações.") -%}
 {%- elif eh_edicao -%}
-  {%- set desc = title ~ (": " ~ datas if datas else "") ~ (", " ~ local if local else "") ~ ". Programação, anais e gravações do colóquio bienal do grupo " ~ site.nome ~ "." -%}
+  {%- set desc = title ~ (": " ~ datas if datas else "") ~ (", " ~ local if local else "") ~ ". Programação, anais e gravações do colóquio do grupo " ~ site.nome ~ "." -%}
 {%- elif eh_novidade -%}
   {%- set desc = texto_proprio or site.descricao -%}
 {%- elif page.url == "/agenda/" -%}
