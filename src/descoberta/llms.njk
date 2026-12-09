@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 
 > {{ site.descricao }}
 
-O {{ site.nome }} é um grupo de estudos sobre a filosofia de Friedrich Nietzsche, ligado à Faculdade de Filosofia (FAFIL) da Universidade Federal de Goiás (UFG), em Goiânia, Brasil. Foi fundado em {{ site.fundacao }}{% set coord = collections.membros | first %}{% if coord %} e é coordenado por {{ coord.data.titulacao }} {{ coord.data.nome }}{% endif %}. {{ site.encontros.periodicidade }}, {{ site.encontros.modalidade }}. A cada dois anos o grupo organiza o Colóquio Nietzsche no Cerrado.
+O {{ site.nome }} é um grupo de estudos sobre a filosofia de Friedrich Nietzsche, ligado à Faculdade de Filosofia (FAFIL) da Universidade Federal de Goiás (UFG), em Goiânia, Brasil. Foi fundado em {{ site.fundacao }}{% set coord = collections.membros | first %}{% if coord %} e é coordenado por {{ coord.data.titulacao }} {{ coord.data.nome }}{% endif %}. {{ site.encontros.periodicidade }}, {{ site.encontros.modalidade }}. Desde 2010 o grupo organiza o Colóquio Nietzsche no Cerrado (edições em 2010, 2017, 2019, 2023 e 2026).
 
 - Site oficial: {{ site.url }}/
 - Página institucional na UFG: {{ site.pagina_ufg }}

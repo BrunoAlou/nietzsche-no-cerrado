@@ -10,11 +10,11 @@ O **Nietzsche no Cerrado** reúne, desde 2016, professores, pesquisadores e estu
 
 ## Encontros
 
-Os encontros são mensais e acontecem on-line, pelo Google Meet. A cada encontro o grupo lê e discute uma obra ou um trecho previamente combinado. As próximas datas ficam na [Agenda](/agenda/).
+Os encontros são mensais e acontecem on-line, pelo Google Meet, na sala [meet.google.com/bne-bgro-fui](https://meet.google.com/bne-bgro-fui). A cada encontro o grupo lê e discute uma obra ou um trecho previamente combinado. As próximas datas ficam na [Agenda](/agenda/).
 
 ## Colóquio
 
-A cada dois anos o grupo organiza o [Colóquio Nietzsche no Cerrado](/coloquio/), que reúne pesquisadores da UFG e de outras instituições.
+Desde 2010 o grupo organiza o [Colóquio Nietzsche no Cerrado](/coloquio/), que reúne pesquisadores da UFG e de outras instituições. A quinta edição foi em 2026.
 
 ## Como participar
 
