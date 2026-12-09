@@ -3,6 +3,6 @@ title: "Considerações sobre o conceito de erro em Humano, demasiado humano: um
 ano: 2025
 tipo: artigo
 referencia: "NEVES, Arthur Brito; DALLA VECCHIA, Ricardo Bazilio. Considerações sobre o conceito de erro em Humano, demasiado humano: uma interlocução entre Nietzsche e Spir. Síntese - Revista de Filosofia, v. 52, p. 49, 2025."
-link: ""
+link: "https://repositorio.bc.ufg.br/handle/ri/29118"
 membros: ["ricardo-dalla-vecchia"]
 ---
