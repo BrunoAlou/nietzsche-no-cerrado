@@ -13,6 +13,12 @@
   "vars": {
     // Domínio principal. Subdomínios <slug>.<DOMINIO_BASE> abrem o perfil do membro.
     "DOMINIO_BASE": "nietzschenocerrado.com.br"
+  },
+  // Prévias de branches (npx wrangler preview, usado nos PRs) pedem as variáveis aqui.
+  "previews": {
+    "vars": {
+      "DOMINIO_BASE": "nietzschenocerrado.com.br"
+    }
   }
   // Quando o domínio existir, adicionar as rotas:
   // "routes": [
