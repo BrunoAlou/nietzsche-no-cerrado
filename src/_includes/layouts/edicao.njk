@@ -25,7 +25,8 @@ layout: layouts/base.njk
       {% else %}
         {{ vazio("Programação não disponível.") }}
       {% endif %}
-      {% if programacao_arquivo %}<p><a class="link-seta" href="{{ programacao_arquivo }}">Programação em imagem</a></p>{% endif %}
+      {% if programacao_arquivo %}<p><a class="link-seta" href="{{ programacao_arquivo }}">Programação original</a></p>{% endif %}
+      {% if fonte %}<p><a class="link-seta" href="{{ fonte }}">Notícia na página da FAFIL/UFG</a></p>{% endif %}
     </section>
 
     <section aria-labelledby="t-anais">

@@ -12,6 +12,11 @@
           {% if s.tipo %}<p class="sessao__tipo">{{ s.tipo }}</p>{% endif %}
           {% if s.autor %}<p class="sessao__autor">{{ s.autor }}</p>{% endif %}
           <p class="sessao__titulo">{{ s.titulo }}</p>
+          {% if s.comunicacoes and s.comunicacoes | length %}
+          <ul class="sessao__comunicacoes">
+            {% for c in s.comunicacoes %}<li><span class="sessao__autor">{{ c.autor }}</span> {{ c.titulo }}</li>{% endfor %}
+          </ul>
+          {% endif %}
         </div>
       </li>
       {% endfor %}
