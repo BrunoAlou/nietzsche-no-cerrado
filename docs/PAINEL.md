@@ -18,7 +18,8 @@ no GitHub, e o Cloudflare publica o site de novo em cerca de um minuto.
 
 Quem edita não precisa de conta no GitHub. Ao abrir `/admin`, a pessoa digita o e-mail,
 recebe um código por e-mail e entra (Cloudflare Access, grátis até 50 pessoas).
-No painel, o botão "Entrar com GitHub" só confirma esse login: não pede conta nem senha do GitHub.
+Depois do código, o painel abre direto. Se aparecer o botão "Entrar com o GitHub" (por exemplo,
+depois de sair do painel), ele só confirma o login do e-mail: não pede conta nem senha do GitHub.
 
 Por trás, o Worker confere o login do Access (`worker/acesso.js`) e salva as edições no
 GitHub com uma chave guardada como segredo (`worker/github.js`). A chave nunca vai para o
@@ -45,8 +46,11 @@ navegador. Os commits aparecem no GitHub em nome do dono da chave.
    - `GITHUB_TOKEN`: a chave do passo 3
    - `ACCESS_EQUIPE`: o endereço da equipe, ex. `nietzsche.cloudflareaccess.com`
    - `ACCESS_AUD`: a AUD Tag do passo 2
-5. Abra `https://nietzschenocerrado.com/admin`, entre com o e-mail e o código e clique em
-   "Entrar com GitHub".
+5. Abra `https://nietzschenocerrado.com/admin`, entre com o e-mail e o código. O painel abre direto.
+
+**Se aparecer "Login do painel ainda não configurado":** falta um dos três segredos no Worker.
+Confira se estão em *Variables and Secrets* (e não em *Build → Variables*), com os nomes exatos,
+e se a versão foi publicada (Deploy) depois de salvar.
 
 **Para dar acesso a outra pessoa:** inclua o e-mail dela na política do passo 2. Para tirar, remova.
 

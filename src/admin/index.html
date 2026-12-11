@@ -8,6 +8,17 @@
   <link rel="icon" href="/favicon.svg">
 </head>
 <body>
+  <!-- Quem chega aqui já passou pelo Cloudflare Access (e-mail + código), então o painel
+       entra direto, sem o botão "Entrar com o GitHub". A chave abaixo é a de mentira
+       (CHAVE_DO_PAINEL em worker/auth.js): sozinha não abre nada, porque o Worker só
+       repassa pedidos de quem tem o login do Access. -->
+  <script>
+    try {
+      if (!localStorage.getItem("decap-cms-user")) {
+        localStorage.setItem("decap-cms-user", JSON.stringify({ token: "painel-nietzsche", backendName: "github" }));
+      }
+    } catch (e) {}
+  </script>
   <!-- Painel administrativo (Decap CMS). Configuração em config.yml.
        Versão fixa com hash (integrity): se o arquivo no CDN mudar, o navegador não o executa.
        Para atualizar: troque a versão e gere o hash novo do dist/decap-cms.js do pacote. -->

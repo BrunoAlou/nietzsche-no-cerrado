@@ -161,3 +161,10 @@ test("caminhos com barra ou ponto codificados são barrados", () => {
   assert.ok(!caminhoPermitido(`/repos/${R}/contents/%2e%2e/x`, R));
   assert.ok(!caminhoPermitido(`/repos/${R}%2F..%2Foutro`, R));
 });
+
+test("painel entra direto com a mesma chave de mentira do Worker", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../src/admin/index.html", import.meta.url), "utf8");
+  assert.match(html, new RegExp(`token: "${CHAVE_DO_PAINEL}", backendName: "github"`));
+  assert.ok(html.indexOf("decap-cms-user") < html.indexOf("decap-cms@"), "a chave precisa ser gravada antes de carregar o Decap");
+});
