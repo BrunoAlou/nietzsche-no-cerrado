@@ -19,10 +19,22 @@ const REPO_ID = "1487697968";
 /** O caminho pedido pode ir ao GitHub? */
 export function caminhoPermitido(caminho, repo, repoId = REPO_ID) {
   if (caminho === "/user") return true;
-  const c = caminho.toLowerCase();
-  if (c.includes("..") || c.includes("//") || c.includes("%2e") || c.includes("%2f") || c.includes("%5c")) return false;
+  const bruto = caminho.toLowerCase();
+  // O Decap codifica a barra da pasta (ex.: git/trees/main:src%2Fmembros), então "%2F" é normal.
+  // Para barrar truques, decodificamos até o fim e recusamos "..", "//" e barra invertida.
+  let c = bruto;
+  for (let i = 0; i < 3 && c.includes("%"); i++) {
+    try {
+      c = decodeURIComponent(c);
+    } catch {
+      return false;
+    }
+  }
+  if (c.includes("%") && /%[0-9a-f]{2}/.test(c)) return false;
+  if (c.includes("..") || c.includes("//") || c.includes("\\")) return false;
   for (const base of [`/repos/${repo}`.toLowerCase(), `/repositories/${repoId}`]) {
-    if (c === base || c.startsWith(`${base}/`)) return true;
+    // O começo (dono, repositório) tem de vir sem codificação nenhuma.
+    if (bruto === base || bruto.startsWith(`${base}/`)) return true;
   }
   return false;
 }

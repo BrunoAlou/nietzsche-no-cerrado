@@ -156,10 +156,20 @@ test("ponte do GitHub: alterar ou apagar o repositório em si é barrado", async
   }
 });
 
-test("caminhos com barra ou ponto codificados são barrados", () => {
+test("caminhos com barra ou ponto codificados para sair do repositório são barrados", () => {
   const R = "BrunoAlou/nietzsche-no-cerrado";
   assert.ok(!caminhoPermitido(`/repos/${R}/contents/%2e%2e/x`, R));
   assert.ok(!caminhoPermitido(`/repos/${R}%2F..%2Foutro`, R));
+  assert.ok(!caminhoPermitido(`/repos/${R}/git/trees/main:%2E%2E%252F%252E%252E`, R));
+  assert.ok(!caminhoPermitido(`/repos/BrunoAlou%2Fnietzsche-no-cerrado/contents`, R));
+  assert.ok(!caminhoPermitido(`/repos/${R}/contents/a%5C..%5Cb`, R));
+  assert.ok(!caminhoPermitido(`/repos/${R}/contents/%E0%A4%A`, R));
+});
+
+test("a barra codificada que o Decap usa para abrir um arquivo passa", () => {
+  const R = "BrunoAlou/nietzsche-no-cerrado";
+  assert.ok(caminhoPermitido(`/repos/${R}/git/trees/main:src%2Fmembros`, R));
+  assert.ok(caminhoPermitido(`/repos/${R}/git/trees/main:src%2Fcoloquio%2Fedicoes`, R));
 });
 
 test("painel entra direto com a mesma chave de mentira do Worker", async () => {
