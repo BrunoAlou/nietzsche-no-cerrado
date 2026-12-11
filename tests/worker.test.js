@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { slugDoSubdominio, resolverRota } from "../worker/rotas.js";
 import { paginaResposta } from "../worker/auth.js";
-import worker from "../worker/index.js";
+import worker, { comCabecalhos } from "../worker/index.js";
 
 const D = "nietzschenocerrado.com";
 
@@ -66,4 +66,16 @@ test("resolverRota: workers.dev só redireciona para o domínio quando ligado", 
     tipo: "redirecionar", url: `https://${D}/coloquio/v-2026/?a=1`, status: 301,
   });
   assert.equal(resolverRota(`https://${D}/agenda/`, D, { redirecionarWorkersDev: true }).tipo, "assets");
+});
+
+test("cabeçalhos de segurança: painel nunca abre dentro de outro site", () => {
+  const painel = comCabecalhos(new Response("x"), "/admin/");
+  assert.equal(painel.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(painel.headers.get("Content-Security-Policy"), "frame-ancestors 'none'");
+  assert.equal(painel.headers.get("X-Content-Type-Options"), "nosniff");
+  const pagina = comCabecalhos(new Response("x"), "/agenda/");
+  assert.equal(pagina.headers.get("X-Frame-Options"), "SAMEORIGIN");
+  const redir = comCabecalhos(Response.redirect("https://exemplo.test/", 301), "/x");
+  assert.equal(redir.status, 301);
+  assert.equal(redir.headers.get("Location"), "https://exemplo.test/");
 });

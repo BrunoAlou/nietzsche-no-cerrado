@@ -126,3 +126,38 @@ test("ponte do GitHub: caminho fora do repositório é barrado", async () => {
   );
   assert.equal(r.status, 403);
 });
+
+test("ponte do GitHub: escrita vinda de outro site é barrada", async () => {
+  let chamou = false;
+  const r = await repassarAoGithub(
+    new Request(`https://${D}/api/github/repos/BrunoAlou/nietzsche-no-cerrado/contents/x`, {
+      method: "PUT",
+      headers: { "Cf-Access-Jwt-Assertion": await assinar(valido), Origin: "https://site-malicioso.example" },
+      body: "{}",
+    }),
+    env,
+    { chaves: [publica], buscar: async () => ((chamou = true), new Response("{}")) },
+  );
+  assert.equal(r.status, 403);
+  assert.equal(chamou, false);
+});
+
+test("ponte do GitHub: alterar ou apagar o repositório em si é barrado", async () => {
+  for (const method of ["DELETE", "PATCH"]) {
+    const r = await repassarAoGithub(
+      new Request(`https://${D}/api/github/repos/BrunoAlou/nietzsche-no-cerrado`, {
+        method,
+        headers: { "Cf-Access-Jwt-Assertion": await assinar(valido), Origin: `https://${D}` },
+      }),
+      env,
+      { chaves: [publica], buscar: async () => new Response("{}") },
+    );
+    assert.equal(r.status, 403, method);
+  }
+});
+
+test("caminhos com barra ou ponto codificados são barrados", () => {
+  const R = "BrunoAlou/nietzsche-no-cerrado";
+  assert.ok(!caminhoPermitido(`/repos/${R}/contents/%2e%2e/x`, R));
+  assert.ok(!caminhoPermitido(`/repos/${R}%2F..%2Foutro`, R));
+});

@@ -20,7 +20,7 @@ const REPO_ID = "1487697968";
 export function caminhoPermitido(caminho, repo, repoId = REPO_ID) {
   if (caminho === "/user") return true;
   const c = caminho.toLowerCase();
-  if (c.includes("..") || c.includes("//")) return false;
+  if (c.includes("..") || c.includes("//") || c.includes("%2e") || c.includes("%2f") || c.includes("%5c")) return false;
   for (const base of [`/repos/${repo}`.toLowerCase(), `/repositories/${repoId}`]) {
     if (c === base || c.startsWith(`${base}/`)) return true;
   }
@@ -34,6 +34,15 @@ function json(status, dados) {
   });
 }
 
+/** Pedido de escrita vindo de outro site (CSRF)? */
+export function origemAlheia(request, url) {
+  if (["GET", "HEAD"].includes(request.method)) return false;
+  const origem = request.headers.get("Origin");
+  if (origem && origem !== url.origin) return true;
+  const site = request.headers.get("Sec-Fetch-Site");
+  return Boolean(site && site !== "same-origin");
+}
+
 export async function repassarAoGithub(request, env, opcoes = {}) {
   if (!env.GITHUB_TOKEN || !env.ACCESS_EQUIPE || !env.ACCESS_AUD) {
     return json(501, { message: "Painel ainda não configurado." });
@@ -42,9 +51,13 @@ export async function repassarAoGithub(request, env, opcoes = {}) {
   if (!pessoa) return json(401, { message: "Entre com o seu e-mail na tela de acesso." });
 
   const url = new URL(request.url);
+  if (origemAlheia(request, url)) return json(403, { message: "Origem não permitida." });
   const caminho = url.pathname.slice(PREFIXO.length) || "/";
   const repo = env.PAINEL_REPO ?? "BrunoAlou/nietzsche-no-cerrado";
   if (!caminhoPermitido(caminho, repo, env.PAINEL_REPO_ID ?? REPO_ID)) return json(403, { message: "Caminho não permitido." });
+  // O painel só lê o repositório em si; alterar ou apagar o repositório nunca passa.
+  const ehRaiz = caminho.toLowerCase() === `/repos/${repo}`.toLowerCase() || caminho === "/user";
+  if (ehRaiz && !["GET", "HEAD"].includes(request.method)) return json(403, { message: "Operação não permitida." });
 
   const cabecalhos = new Headers({
     Authorization: `Bearer ${env.GITHUB_TOKEN}`,
