@@ -168,3 +168,30 @@ test("painel entra direto com a mesma chave de mentira do Worker", async () => {
   assert.match(html, new RegExp(`token: "${CHAVE_DO_PAINEL}", backendName: "github"`));
   assert.ok(html.indexOf("decap-cms-user") < html.indexOf("decap-cms@"), "a chave precisa ser gravada antes de carregar o Decap");
 });
+
+test("ajustes do painel: pastas iguais às do config.yml e ordem dos scripts", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const config = await readFile(new URL("../src/admin/config.yml", import.meta.url), "utf8");
+  const script = await readFile(new URL("../src/admin/painel.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../src/admin/index.html", import.meta.url), "utf8");
+
+  // Coleções em pasta no config.yml: "  - name: x" seguido de "    folder: y".
+  const pastas = {};
+  for (const bloco of config.split(/\n  - name: /).slice(1)) {
+    const nome = bloco.split("\n")[0].trim();
+    const pasta = /\n    folder: (\S+)/.exec(bloco)?.[1];
+    if (pasta) pastas[nome] = pasta;
+  }
+  assert.ok(Object.keys(pastas).length >= 5);
+  for (const [nome, pasta] of Object.entries(pastas)) {
+    assert.match(script, new RegExp(`${nome}: "${pasta}"`), `painel.js precisa conhecer a pasta de ${nome}`);
+  }
+
+  assert.match(config, /\nshow_preview_links: false\n/);
+  const manual = html.indexOf("CMS_MANUAL_INIT = true");
+  const decap = html.indexOf("decap-cms@");
+  const ajustes = html.indexOf('src="/admin/painel.js"');
+  assert.ok(manual !== -1 && manual < decap, "o início manual vem antes do Decap");
+  assert.ok(ajustes > decap, "painel.js vem depois do Decap");
+  assert.match(script, /window\.CMS\.init\(\)/, "painel.js inicia o painel");
+});

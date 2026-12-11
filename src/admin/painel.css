@@ -1,0 +1,44 @@
+/*
+ * Ajustes visuais do painel (Decap CMS 3.19.0, versão fixa em index.html).
+ * Os nomes de classe "e1d2l9mo…", "effeus4…" e "efqlgsg1" vêm do próprio Decap 3.19.0;
+ * ao trocar de versão, conferir se continuam iguais (ver docs/PAINEL.md).
+ */
+
+/* Editor: só o botão Salvar. Some o menu de "Salvar e criar novo/duplicar". */
+.e1d2l9mo16 .efqlgsg1 { display: none !important; }
+/* Item já salvo e sem mudanças: o botão "Salvo" só informa, não abre menu. */
+.e1d2l9mo6, .e1d2l9mo7 { pointer-events: none; }
+/* Excluir sai do editor e vai para a lista. */
+.e1d2l9mo9 { display: none !important; }
+
+/* Lista: ícones de editar e excluir em cada item. */
+.effeus410, .effeus48 { position: relative; }
+.painel-acoes {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.effeus48 .painel-acoes { top: 12px; transform: none; }
+.painel-acoes a,
+.painel-acoes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dfdfe3;
+  border-radius: 6px;
+  background: #fff;
+  color: #313d3e;
+  cursor: pointer;
+  padding: 0;
+}
+.painel-acoes a:hover { border-color: #3a69c7; color: #3a69c7; }
+.painel-acoes button:hover { border-color: #c0392b; color: #c0392b; }
+.painel-acoes button[disabled] { opacity: 0.5; cursor: wait; }
+.painel-acoes svg { width: 18px; height: 18px; }
+.effeus49 { padding-right: 110px !important; }
