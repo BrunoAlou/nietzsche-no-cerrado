@@ -28,12 +28,12 @@ async function assinar(dados, { chave = par.privateKey, kid = "k1", alg = "RS256
   return `${cab}.${corpo}.${b64(new Uint8Array(sig))}`;
 }
 const agora = Math.floor(Date.now() / 1000);
-const valido = { aud: [AUD], iss: `https://${EQUIPE}`, exp: agora + 3600, email: "Ricardo@UFG.br" };
+const valido = { aud: [AUD], iss: `https://${EQUIPE}`, exp: agora + 3600, email: "Editora@Example.ORG" };
 const opcoes = { equipe: EQUIPE, aud: AUD, chaves: [publica] };
 const env = { ACCESS_EQUIPE: EQUIPE, ACCESS_AUD: AUD, GITHUB_TOKEN: "segredo-real" };
 
 test("token válido do Access devolve o e-mail", async () => {
-  assert.deepEqual(await verificarToken(await assinar(valido), opcoes), { email: "ricardo@ufg.br" });
+  assert.deepEqual(await verificarToken(await assinar(valido), opcoes), { email: "editora@example.org" });
 });
 
 test("token recusado: assinatura de outra chave, aud errado, vencido, emissor errado", async () => {
@@ -48,7 +48,7 @@ test("token recusado: assinatura de outra chave, aud errado, vencido, emissor er
 
 test("token alterado depois de assinado é recusado", async () => {
   const [cab, , sig] = (await assinar(valido)).split(".");
-  const falso = b64(JSON.stringify({ ...valido, email: "intruso@x.com" }));
+  const falso = b64(JSON.stringify({ ...valido, email: "intruso@example.org" }));
   assert.equal(await verificarToken(`${cab}.${falso}.${sig}`, opcoes), null);
 });
 
