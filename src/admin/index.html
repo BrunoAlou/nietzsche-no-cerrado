@@ -8,7 +8,11 @@
   <link rel="icon" href="/favicon.svg">
 </head>
 <body>
-  <!-- Painel administrativo (Decap CMS). Configuração em config.yml -->
-  <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>
+  <!-- Painel administrativo (Decap CMS). Configuração em config.yml.
+       Versão fixa com hash (integrity): se o arquivo no CDN mudar, o navegador não o executa.
+       Para atualizar: troque a versão e gere o hash novo do dist/decap-cms.js do pacote. -->
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
+          integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D"
+          crossorigin="anonymous"></script>
 </body>
 </html>

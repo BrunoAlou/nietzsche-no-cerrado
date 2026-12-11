@@ -1,11 +1,13 @@
 # Painel de edição (Decap CMS) — https://<site>/admin
 # Cada alteração salva aqui vira um commit no GitHub e o Cloudflare republica o site.
-# Login: GitHub, pelo Worker (worker/auth.js). Configuração em docs/PAINEL.md.
+# Login: e-mail e código pelo Cloudflare Access; o Worker fala com o GitHub (worker/github.js).
+# Quem edita não precisa de conta no GitHub. Configuração em docs/PAINEL.md.
 backend:
   name: github
   repo: BrunoAlou/nietzsche-no-cerrado
   branch: main
   base_url: https://nietzschenocerrado.com
+  api_root: https://nietzschenocerrado.com/api/github
   auth_endpoint: api/auth
   commit_messages:
     create: "Painel: cria {{collection}} “{{slug}}”"

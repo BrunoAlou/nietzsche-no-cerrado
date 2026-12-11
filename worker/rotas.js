@@ -25,14 +25,14 @@ export function slugDoSubdominio(host, dominio) {
 
 /**
  * Decide o que fazer com uma requisição.
- * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "callback" }
+ * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "github" }
  */
 export function resolverRota(urlTexto, dominio, opcoes = {}) {
   const url = new URL(urlTexto);
   const h = url.hostname.toLowerCase();
 
   if (url.pathname === "/api/auth") return { tipo: "auth" };
-  if (url.pathname === "/api/callback") return { tipo: "callback" };
+  if (url.pathname === "/api/github" || url.pathname.startsWith("/api/github/")) return { tipo: "github" };
 
   // Endereço provisório (*.workers.dev) -> domínio próprio, para o Google
   // juntar tudo em um só endereço. Liga com REDIRECIONAR_WORKERS_DEV="sim".

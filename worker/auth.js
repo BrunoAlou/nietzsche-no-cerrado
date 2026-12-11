@@ -1,59 +1,28 @@
 /**
- * Login do painel /admin (Decap CMS) com GitHub, sem serviço externo.
+ * Login do painel /admin (Decap CMS) sem conta no GitHub.
  *
- * Requer um "OAuth App" no GitHub (Settings > Developer settings > OAuth Apps):
- *   Authorization callback URL: https://<seu-site>/api/callback
- * e os segredos no Cloudflare:
- *   npx wrangler secret put GITHUB_CLIENT_ID
- *   npx wrangler secret put GITHUB_CLIENT_SECRET
+ * Quem entra no painel passa antes pelo Cloudflare Access (e-mail + código).
+ * O Worker confere esse login (acesso.js) e entrega ao Decap uma "chave" que
+ * só funciona aqui dentro: o Decap fala com /api/github, e o Worker repassa
+ * para o GitHub com a chave do repositório guardada como segredo (github.js).
+ * A chave real nunca chega ao navegador.
+ *
+ * Configuração em docs/PAINEL.md.
  */
+import { quemEsta } from "./acesso.js";
 
-const GITHUB = "https://github.com/login/oauth";
+/** Chave de mentira entregue ao Decap; a de verdade fica no Worker. */
+export const CHAVE_DO_PAINEL = "painel-nietzsche";
 
-export function iniciarLogin(request, env) {
-  if (!env.GITHUB_CLIENT_ID) return new Response("Login do painel ainda não configurado.", { status: 501 });
-  const url = new URL(request.url);
-  const estado = crypto.randomUUID();
-  const destino = new URL(`${GITHUB}/authorize`);
-  destino.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
-  destino.searchParams.set("redirect_uri", `${url.origin}/api/callback`);
-  destino.searchParams.set("scope", "repo,user");
-  destino.searchParams.set("state", estado);
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: destino.toString(),
-      "Set-Cookie": `decap_estado=${estado}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
-    },
-  });
-}
-
-export async function concluirLogin(request, env) {
-  const url = new URL(request.url);
-  const codigo = url.searchParams.get("code");
-  const estado = url.searchParams.get("state");
-  const cookie = request.headers.get("Cookie") ?? "";
-  const esperado = /(?:^|;\s*)decap_estado=([^;]+)/.exec(cookie)?.[1];
-
-  if (!codigo || !estado || estado !== esperado) {
-    return paginaResposta("error", { message: "Falha na verificação do login. Tente de novo." });
+export async function entrarNoPainel(request, env, opcoes = {}) {
+  if (!env.GITHUB_TOKEN || !env.ACCESS_EQUIPE || !env.ACCESS_AUD) {
+    return paginaResposta("error", { message: "Login do painel ainda não configurado." });
   }
-
-  const resposta = await fetch(`${GITHUB}/access_token`, {
-    method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json", "User-Agent": "nietzsche-no-cerrado" },
-    body: JSON.stringify({
-      client_id: env.GITHUB_CLIENT_ID,
-      client_secret: env.GITHUB_CLIENT_SECRET,
-      code: codigo,
-      redirect_uri: `${url.origin}/api/callback`,
-    }),
-  });
-  const dados = await resposta.json().catch(() => ({}));
-  if (!dados.access_token) {
-    return paginaResposta("error", { message: dados.error_description ?? "Não foi possível obter o acesso." });
+  const pessoa = await quemEsta(request, env, opcoes);
+  if (!pessoa) {
+    return paginaResposta("error", { message: "Entre com o seu e-mail na tela de acesso e tente de novo." });
   }
-  return paginaResposta("success", { token: dados.access_token, provider: "github" });
+  return paginaResposta("success", { token: CHAVE_DO_PAINEL, provider: "github" });
 }
 
 /** Página que devolve o resultado para a janela do Decap (protocolo postMessage do Decap CMS). */
@@ -75,10 +44,6 @@ export function paginaResposta(status, conteudo) {
 </script>`;
   return new Response(html, {
     status: 200,
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store",
-      "Set-Cookie": "decap_estado=; Path=/api; Max-Age=0",
-    },
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
