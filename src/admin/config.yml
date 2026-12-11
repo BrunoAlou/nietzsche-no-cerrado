@@ -21,6 +21,8 @@ local_backend: true
 
 locale: pt
 site_url: https://nietzschenocerrado.com
+# Sem o botão "Ver no site" no editor.
+show_preview_links: false
 logo_url: /favicon.svg
 media_folder: src/assets/img/uploads
 public_folder: /assets/img/uploads

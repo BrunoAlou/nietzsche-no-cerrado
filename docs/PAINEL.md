@@ -64,3 +64,13 @@ Os segredos antigos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` não são mais u
 npm run admin:local   # em um terminal
 npm run dev           # em outro; abra http://localhost:8080/admin
 ```
+
+## Ajustes da tela do painel
+
+`src/admin/painel.js` e `src/admin/painel.css` mudam o Decap em três pontos:
+
+- O botão do editor se chama **Salvar** e salva com um clique (sem o menu "publicar e criar novo / duplicar"). O botão de excluir sai do editor.
+- O botão "Ver no site" some (`show_preview_links: false` em `config.yml`).
+- Cada item da lista ganha um ícone de editar e um de excluir. A exclusão pede confirmação e apaga o arquivo pela mesma ponte do painel (`/api/github`), com a mensagem "Painel: remove …".
+
+Os nomes de classe usados no CSS e no script (`e1d2l9mo…`, `effeus4…`, `efqlgsg1`) são do Decap 3.19.0. Ao trocar a versão do Decap, confira se eles continuam iguais. As pastas das coleções em `painel.js` precisam acompanhar o `config.yml`; o teste `tests/painel.test.js` avisa se divergirem.

@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Painel · Nietzsche no Cerrado</title>
   <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin/painel.css">
 </head>
 <body>
   <!-- Quem chega aqui já passou pelo Cloudflare Access (e-mail + código), então o painel
@@ -13,6 +14,8 @@
        (CHAVE_DO_PAINEL em worker/auth.js): sozinha não abre nada, porque o Worker só
        repassa pedidos de quem tem o login do Access. -->
   <script>
+    // O painel só inicia depois dos ajustes de painel.js (textos "Salvar").
+    window.CMS_MANUAL_INIT = true;
     try {
       if (!localStorage.getItem("decap-cms-user")) {
         localStorage.setItem("decap-cms-user", JSON.stringify({ token: "painel-nietzsche", backendName: "github" }));
@@ -25,5 +28,7 @@
   <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
           integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D"
           crossorigin="anonymous"></script>
+  <!-- Ajustes: botão único "Salvar", ícones de editar e excluir na lista. -->
+  <script src="/admin/painel.js"></script>
 </body>
 </html>
