@@ -19,8 +19,8 @@ no GitHub, e o Cloudflare publica o site de novo em cerca de um minuto.
 O login é feito com a conta do GitHub, pelo próprio Worker do site (`worker/auth.js`).
 
 1. No GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**
-   - Homepage URL: `https://nietzsche-no-cerrado.bruunieng.workers.dev`
-   - Authorization callback URL: `https://nietzsche-no-cerrado.bruunieng.workers.dev/api/callback`
+   - Homepage URL: `https://nietzschenocerrado.com`
+   - Authorization callback URL: `https://nietzschenocerrado.com/api/callback`
 2. Copie o **Client ID** e gere um **Client secret**.
 3. No Cloudflare: **Workers & Pages → nietzsche-no-cerrado → Settings → Variables and Secrets**,
    adicione como *Secret*: `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`.
@@ -28,8 +28,7 @@ O login é feito com a conta do GitHub, pelo próprio Worker do site (`worker/au
 
 Para dar acesso a outra pessoa: adicione-a como colaboradora no repositório do GitHub.
 
-Quando o domínio próprio estiver ativo, troque `base_url` e `site_url` em `src/admin/config.yml`
-e as URLs do OAuth App.
+`base_url` e `site_url` em `src/admin/config.yml` já apontam para `https://nietzschenocerrado.com`.
 
 ## Testar no computador
 

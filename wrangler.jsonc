@@ -12,21 +12,21 @@
   },
   "vars": {
     // Domínio principal. Subdomínios <slug>.<DOMINIO_BASE> abrem o perfil do membro.
-    "DOMINIO_BASE": "nietzschenocerrado.com.br",
-    // Mudar para "sim" quando o domínio próprio estiver no ar (ver docs/BUSCA.md):
-    // o endereço *.workers.dev passa a redirecionar (301) para o domínio.
-    "REDIRECIONAR_WORKERS_DEV": "nao"
+    "DOMINIO_BASE": "nietzschenocerrado.com",
+    // Domínio próprio no ar: o endereço *.workers.dev redireciona (301) para ele (ver docs/BUSCA.md).
+    "REDIRECIONAR_WORKERS_DEV": "sim"
   },
   // Prévias de branches (npx wrangler preview, usado nos PRs) pedem as variáveis aqui.
   "previews": {
     "vars": {
-      "DOMINIO_BASE": "nietzschenocerrado.com.br",
+      "DOMINIO_BASE": "nietzschenocerrado.com",
       "REDIRECIONAR_WORKERS_DEV": "nao"
     }
   }
-  // Quando o domínio existir, adicionar as rotas:
+  // O domínio nietzschenocerrado.com já está ligado ao Worker pelo painel da Cloudflare
+  // (Custom Domain). Para ativar os subdomínios de membros, adicionar a rota curinga:
   // "routes": [
-  //   { "pattern": "nietzschenocerrado.com.br", "custom_domain": true },
-  //   { "pattern": "*.nietzschenocerrado.com.br/*", "zone_name": "nietzschenocerrado.com.br" }
+  //   { "pattern": "nietzschenocerrado.com", "custom_domain": true },
+  //   { "pattern": "*.nietzschenocerrado.com/*", "zone_name": "nietzschenocerrado.com" }
   // ]
 }

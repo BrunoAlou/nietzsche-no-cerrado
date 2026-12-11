@@ -4,7 +4,7 @@ import { slugDoSubdominio, resolverRota } from "../worker/rotas.js";
 import { iniciarLogin, concluirLogin, paginaResposta } from "../worker/auth.js";
 import worker from "../worker/index.js";
 
-const D = "nietzschenocerrado.com.br";
+const D = "nietzschenocerrado.com";
 
 test("slugDoSubdominio reconhece membros e ignora o resto", () => {
   assert.equal(slugDoSubdominio(`ana-silva.${D}`, D), "ana-silva");

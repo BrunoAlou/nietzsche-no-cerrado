@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 {#
   Perfil de membro. Funciona em /membros/<slug>/ e, com o domínio próprio,
-  em https://<slug>.nietzschenocerrado.com.br/ (ver worker/rotas.js).
+  em https://<slug>.nietzschenocerrado.com/ (ver worker/rotas.js).
 #}
 {% from "componentes/vazio/vazio.njk" import vazio %}
 {% set pubs = collections.publicacoes | doMembro(slug) %}

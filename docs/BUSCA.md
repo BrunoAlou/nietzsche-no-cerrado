@@ -34,7 +34,7 @@ Para esconder uma página do Google: `indexar: false` no front matter.
 
 ## Checklist manual
 
-### Agora (no endereço workers.dev)
+### Feito no endereço workers.dev
 
 1. Google Search Console: adicionar a propriedade "Prefixo do URL" com o
    endereço do site, verificar pela tag HTML (colar o código em
@@ -45,12 +45,11 @@ Para esconder uma página do Google: `indexar: false` no front matter.
    site novo. É o link de maior peso que o grupo pode ter.
 4. Membros: colocar o link do site no Lattes, ORCID e assinaturas de e-mail.
 
-### Quando o domínio nietzschenocerrado.com.br estiver no ar
+### Domínio nietzschenocerrado.com (no ar desde dez/2026)
 
-1. Em `site.json`, trocar `url` pelo domínio.
-2. Em `wrangler.jsonc`, ativar as rotas do domínio e mudar
-   `REDIRECIONAR_WORKERS_DEV` para `"sim"`: o endereço antigo passa a
-   redirecionar (301) para o novo, sem perder o que o Google já indexou.
+1. Feito: `url` em `site.json` aponta para o domínio.
+2. Feito: `REDIRECIONAR_WORKERS_DEV` = `"sim"` em `wrangler.jsonc`: o endereço
+   antigo redireciona (301) para o novo, sem perder o que o Google já indexou.
 3. No Cloudflare, em **AI Crawl Control** (ou "Bots" / "Block AI bots") do
    domínio, conferir que os robôs de IA **não** estão bloqueados e que o
    "robots.txt gerenciado" está desligado. O Cloudflare costuma bloquear

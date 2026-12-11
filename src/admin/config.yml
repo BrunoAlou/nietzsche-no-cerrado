@@ -5,7 +5,7 @@ backend:
   name: github
   repo: BrunoAlou/nietzsche-no-cerrado
   branch: main
-  base_url: https://nietzsche-no-cerrado.bruunieng.workers.dev   # trocar pelo domínio próprio quando existir
+  base_url: https://nietzschenocerrado.com
   auth_endpoint: api/auth
   commit_messages:
     create: "Painel: cria {{collection}} “{{slug}}”"
@@ -18,7 +18,7 @@ backend:
 local_backend: true
 
 locale: pt
-site_url: https://nietzsche-no-cerrado.bruunieng.workers.dev
+site_url: https://nietzschenocerrado.com
 logo_url: /favicon.svg
 media_folder: src/assets/img/uploads
 public_folder: /assets/img/uploads
@@ -72,7 +72,7 @@ collections:
   - name: membros
     label: Membros
     label_singular: Membro
-    description: "Cada membro tem um perfil próprio (/membros/nome/ e, com o domínio, nome.nietzschenocerrado.com.br)."
+    description: "Cada membro tem um perfil próprio (/membros/nome/ e, com o domínio, nome.nietzschenocerrado.com)."
     folder: src/membros
     create: true
     identifier_field: nome
