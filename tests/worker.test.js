@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { slugDoSubdominio, resolverRota } from "../worker/rotas.js";
-import { iniciarLogin, concluirLogin, paginaResposta } from "../worker/auth.js";
+import { paginaResposta } from "../worker/auth.js";
 import worker from "../worker/index.js";
 
 const D = "nietzschenocerrado.com";
@@ -31,7 +31,8 @@ test("resolverRota: subdomínio de membro", () => {
 test("resolverRota: www redireciona e /api vai para o login", () => {
   assert.equal(resolverRota(`https://www.${D}/coloquio/`, D).url, `https://${D}/coloquio/`);
   assert.equal(resolverRota(`https://${D}/api/auth?provider=github`, D).tipo, "auth");
-  assert.equal(resolverRota(`https://${D}/api/callback?code=1`, D).tipo, "callback");
+  assert.equal(resolverRota(`https://${D}/api/github/user`, D).tipo, "github");
+  assert.equal(resolverRota(`https://${D}/api/githubx`, D).tipo, "assets");
 });
 
 test("worker: subdomínio busca a página do membro nos assets", async () => {
@@ -50,25 +51,6 @@ test("worker: membro inexistente volta para a lista", async () => {
   const r = await worker.fetch(new Request(`https://ninguem.${D}/`), env);
   assert.equal(r.status, 302);
   assert.equal(r.headers.get("Location"), `https://${D}/membros/`);
-});
-
-test("login: sem configuração responde 501", () => {
-  assert.equal(iniciarLogin(new Request(`https://${D}/api/auth`), {}).status, 501);
-});
-
-test("login: redireciona para o GitHub com estado em cookie", () => {
-  const r = iniciarLogin(new Request(`https://${D}/api/auth`), { GITHUB_CLIENT_ID: "abc" });
-  const destino = new URL(r.headers.get("Location"));
-  assert.equal(destino.hostname, "github.com");
-  assert.equal(destino.searchParams.get("client_id"), "abc");
-  assert.equal(destino.searchParams.get("redirect_uri"), `https://${D}/api/callback`);
-  assert.match(r.headers.get("Set-Cookie"), new RegExp(`decap_estado=${destino.searchParams.get("state")}`));
-});
-
-test("callback: estado diferente do cookie é recusado", async () => {
-  const req = new Request(`https://${D}/api/callback?code=x&state=a`, { headers: { Cookie: "decap_estado=b" } });
-  const html = await (await concluirLogin(req, {})).text();
-  assert.match(html, /authorization:github:error/);
 });
 
 test("página de resposta segue o protocolo do Decap", async () => {

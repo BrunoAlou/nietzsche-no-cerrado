@@ -14,21 +14,45 @@ no GitHub, e o Cloudflare publica o site de novo em cerca de um minuto.
 | Colóquio | Edições, programação, anais, gravações | `src/coloquio/edicoes/` |
 | Páginas e configurações | Banners, página "O grupo", dados do site | `src/_data/`, `src/paginas/` |
 
+## Como funciona o login
+
+Quem edita não precisa de conta no GitHub. Ao abrir `/admin`, a pessoa digita o e-mail,
+recebe um código por e-mail e entra (Cloudflare Access, grátis até 50 pessoas).
+No painel, o botão "Entrar com GitHub" só confirma esse login: não pede conta nem senha do GitHub.
+
+Por trás, o Worker confere o login do Access (`worker/acesso.js`) e salva as edições no
+GitHub com uma chave guardada como segredo (`worker/github.js`). A chave nunca vai para o
+navegador. Os commits aparecem no GitHub em nome do dono da chave.
+
 ## Ativar o login (uma vez)
 
-O login é feito com a conta do GitHub, pelo próprio Worker do site (`worker/auth.js`).
+1. **Cloudflare Zero Trust** (painel da Cloudflare → Zero Trust). No primeiro acesso, escolha
+   um nome de equipe (ex.: `nietzsche`) e o plano Free. O endereço da equipe fica
+   `nietzsche.cloudflareaccess.com`.
+2. **Access → Applications → Add an application → Self-hosted**
+   - Nome: `Painel do site`
+   - Destinos: `nietzschenocerrado.com/admin` e `nietzschenocerrado.com/api`
+   - Política: *Allow*, regra *Emails* com o e-mail de cada pessoa que pode editar
+   - Método de login: *One-time PIN* (o código por e-mail)
+   - Depois de salvar, copie a **Application Audience (AUD) Tag**.
+3. **Chave do GitHub**: Settings → Developer settings → Personal access tokens →
+   *Fine-grained tokens* → Generate new token
+   - Repository access: *Only select repositories* → `nietzsche-no-cerrado`
+   - Permissions: *Contents: Read and write* (o *Metadata* entra sozinho)
+   - Anote a data de validade: quando vencer, gere outra e troque o segredo.
+4. **Segredos do Worker** (Workers & Pages → nietzsche-no-cerrado → Settings → Variables and Secrets),
+   todos como *Secret*, para não sumirem a cada publicação:
+   - `GITHUB_TOKEN`: a chave do passo 3
+   - `ACCESS_EQUIPE`: o endereço da equipe, ex. `nietzsche.cloudflareaccess.com`
+   - `ACCESS_AUD`: a AUD Tag do passo 2
+5. Abra `https://nietzschenocerrado.com/admin`, entre com o e-mail e o código e clique em
+   "Entrar com GitHub".
 
-1. No GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**
-   - Homepage URL: `https://nietzschenocerrado.com`
-   - Authorization callback URL: `https://nietzschenocerrado.com/api/callback`
-2. Copie o **Client ID** e gere um **Client secret**.
-3. No Cloudflare: **Workers & Pages → nietzsche-no-cerrado → Settings → Variables and Secrets**,
-   adicione como *Secret*: `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`.
-4. Acesse `/admin` e entre com o GitHub. Só quem tem acesso de escrita ao repositório consegue salvar.
+**Para dar acesso a outra pessoa:** inclua o e-mail dela na política do passo 2. Para tirar, remova.
 
-Para dar acesso a outra pessoa: adicione-a como colaboradora no repositório do GitHub.
+Os segredos antigos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` não são mais usados.
 
-`base_url` e `site_url` em `src/admin/config.yml` já apontam para `https://nietzschenocerrado.com`.
+`base_url` e `api_root` em `src/admin/config.yml` apontam para `https://nietzschenocerrado.com`.
 
 ## Testar no computador
 

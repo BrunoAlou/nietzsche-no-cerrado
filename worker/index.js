@@ -2,10 +2,11 @@
  * Worker do site (Cloudflare). Serve os arquivos gerados pelo Eleventy (_site/)
  * e acrescenta duas coisas que um site estático não faz sozinho:
  *  1. subdomínio por membro (rotas.js)
- *  2. login do painel /admin com GitHub (auth.js)
+ *  2. login do painel /admin por e-mail, via Cloudflare Access (auth.js, acesso.js, github.js)
  */
 import { resolverRota } from "./rotas.js";
-import { iniciarLogin, concluirLogin } from "./auth.js";
+import { entrarNoPainel } from "./auth.js";
+import { repassarAoGithub } from "./github.js";
 
 export default {
   async fetch(request, env) {
@@ -13,8 +14,8 @@ export default {
       redirecionarWorkersDev: env.REDIRECIONAR_WORKERS_DEV === "sim",
     });
 
-    if (rota.tipo === "auth") return iniciarLogin(request, env);
-    if (rota.tipo === "callback") return concluirLogin(request, env);
+    if (rota.tipo === "auth") return entrarNoPainel(request, env);
+    if (rota.tipo === "github") return repassarAoGithub(request, env);
     if (rota.tipo === "redirecionar") return Response.redirect(rota.url, rota.status);
 
     const url = new URL(request.url);
