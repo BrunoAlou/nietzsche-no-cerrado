@@ -11,7 +11,9 @@ Assim um módulo pode ser criado, trocado ou removido sem mexer nos outros.
 ├── worker/
 │   ├── index.js                Worker: serve o site, subdomínios e login do painel
 │   ├── rotas.js                regras de subdomínio por membro
-│   └── auth.js                 login do painel com GitHub
+│   ├── auth.js                 login do painel (entrega ao Decap a chave de mentira)
+│   ├── acesso.js               confere o login do Cloudflare Access (e-mail + código)
+│   └── github.js               ponte entre o painel e a API do GitHub
 ├── tests/                      testes (npm test)
 ├── docs/
 │   ├── ESTRUTURA.md            este arquivo
