@@ -117,3 +117,12 @@ Os nomes de classe usados no CSS e no script (`e1d2l9mo…`, `effeus4…`, `efql
 - **Redes sociais**: em Configurações > Dados do site > Redes sociais do grupo há um campo para cada rede (Instagram, YouTube, Facebook, Academia.edu, WhatsApp, Telegram, e-mail). Só as preenchidas aparecem, com ícone, no rodapé e no menu O grupo.
 - **Eventos**: cada evento ganha página própria, entra na lista com filtros, no calendário mensal, no feed `/eventos.ics` (assinável no Google Agenda, Apple e Outlook) e nos próximos eventos da home. As edições do Colóquio entram sozinhas, a partir da coleção Colóquio.
 - **Publicações**: categoria, onde saiu, autores (com quem é de fora do grupo), DOI e acesso aberto. A página tem busca e filtros por ano, categoria e membro. Para importar da planilha, veja `scripts/importar-publicacoes.mjs`.
+
+## Privacidade, idiomas, medição e lista de e-mails (dez/2026)
+
+Só para administradores, em "Páginas e configurações":
+
+- **Página "Privacidade"**: o texto de `/privacidade/`, ligado no rodapé de todas as páginas.
+- **Idiomas do site** e as páginas **Em inglês** e **Em alemão**: ficam desligados até a revisão (ver `docs/IDIOMAS.md`).
+- **Dados do site > Medição de acesso**: o token do Cloudflare Web Analytics (ver `docs/MANUTENCAO.md`).
+- **Dados do site > Lista de e-mails para avisos**: o link de inscrição; vazio, o convite não aparece.

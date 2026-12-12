@@ -13,6 +13,7 @@ npm install
 npm run dev      # servidor local em http://localhost:8080
 npm test         # testes (filtros, Worker, site gerado; layout no celular se o Playwright estiver instalado)
 npm run build    # gera o site em _site/
+npm run links    # confere os links internos do site gerado
 ```
 
 Para publicar em um subcaminho (ex.: futura hospedagem na UFG): `npm run build:ufg`.
@@ -33,6 +34,8 @@ Para só publicar se os testes passarem, use `npm test && npm run build` como bu
 | Colóquio | `/coloquio/` e `/coloquio/<edição>/` | `src/coloquio/edicoes/` |
 | Publicações | `/publicacoes/` | `src/publicacoes/` |
 | Novidades | `/novidades/` | `src/novidades/` |
+| Privacidade | `/privacidade/` | `src/paginas/privacidade.md` |
+| Inglês e alemão | `/en/...` e `/de/...` (desligados, ver docs/IDIOMAS.md) | `src/traducoes/` |
 | Painel | `/admin/` | `src/admin/config.yml` |
 
 Seções sem conteúdo mostram um aviso ("estado vazio") em vez de ficarem em branco.
@@ -40,6 +43,9 @@ Seções sem conteúdo mostram um aviso ("estado vazio") em vez de ficarem em br
 - Organização das pastas: [docs/ESTRUTURA.md](docs/ESTRUTURA.md)
 - Painel de edição e login: [docs/PAINEL.md](docs/PAINEL.md)
 - Subdomínio por membro: [docs/SUBDOMINIOS.md](docs/SUBDOMINIOS.md)
+- Inglês e alemão: [docs/IDIOMAS.md](docs/IDIOMAS.md)
+- Manutenção, medição de acesso, lista de e-mails e migração para a UFG: [docs/MANUTENCAO.md](docs/MANUTENCAO.md)
+- Textos de divulgação: [docs/DIVULGACAO.md](docs/DIVULGACAO.md)
 - Modelos de conteúdo: [docs/modelos/](docs/modelos/)
 
 ## Banners

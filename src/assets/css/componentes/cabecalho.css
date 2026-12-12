@@ -82,3 +82,8 @@
   .cabecalho__submenu a { padding-inline: 0; white-space: normal; }
   .cabecalho__submenu-titulo { padding-inline: 0; }
 }
+
+/* Seletor de idioma: só aparece quando a página tem versão publicada em outro idioma (docs/IDIOMAS.md) */
+.idiomas ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; }
+.idiomas a { display: inline-block; padding-block: .6rem; color: var(--cor-papel); font-weight: 700; font-size: .9rem; }
+.idiomas a:hover { color: var(--cor-ipe-vivo); }

@@ -83,7 +83,8 @@
   function voltarParaHoje() {
     ano = Number(hoje.slice(0, 4));
     mes = Number(hoje.slice(5, 7)) - 1;
-    desenhar();
+    // O botão Hoje fica desativado depois do clique: o foco vai para a seta de próximo mês.
+    desenhar(".calendario__seta--proxima");
   }
 
   const el = (tag, props = {}, filhos = []) => {
@@ -92,7 +93,8 @@
     return e;
   };
 
-  function desenhar() {
+  // focar: seletor do botão que recebe o foco depois de redesenhar (quem usa teclado não perde o lugar)
+  function desenhar(focar) {
     calendario.querySelectorAll(":scope > :not(h2)").forEach((n) => n.remove());
     const chave = chaveMes();
     const doMes = visiveisNoCalendario()
@@ -101,8 +103,16 @@
     const porDia = new Map();
     doMes.forEach((i) => porDia.set(i.dataset.dia, [...(porDia.get(i.dataset.dia) ?? []), i]));
 
-    const seta = (texto, rotulo, passo) =>
-      el("button", { type: "button", className: "calendario__seta", textContent: texto, ariaLabel: rotulo, onclick: () => mudar(passo) });
+    const seta = (texto, rotulo, passo) => {
+      const b = el("button", {
+        type: "button",
+        className: `calendario__seta calendario__seta--${passo < 0 ? "anterior" : "proxima"}`,
+        textContent: texto,
+        onclick: () => mudar(passo),
+      });
+      b.setAttribute("aria-label", rotulo);
+      return b;
+    };
     const titulo = el("p", { className: "calendario__mes", textContent: nomeMes.format(new Date(Date.UTC(ano, mes, 1))) });
     titulo.setAttribute("aria-live", "polite");
     const botaoHoje = el("button", { type: "button", className: "calendario__hoje-botao", textContent: "Hoje", onclick: voltarParaHoje });
@@ -112,6 +122,7 @@
     );
 
     const tabela = el("table", { className: "calendario__grade" });
+    tabela.append(el("caption", { className: "visualmente-oculto", textContent: `Eventos de ${titulo.textContent}` }));
     tabela.append(el("thead", {}, [el("tr", {}, DIAS.map((d) => el("th", { scope: "col", textContent: d })))]));
     const corpo = el("tbody");
     const primeiro = new Date(Date.UTC(ano, mes, 1)).getUTCDay();
@@ -122,7 +133,10 @@
       const dia = `${chave}-${String(d).padStart(2, "0")}`;
       const eventos = porDia.get(dia) ?? [];
       const celula = el("td", {}, [el("span", { className: "calendario__dia", textContent: d })]);
-      if (dia === hoje) celula.classList.add("calendario__hoje");
+      if (dia === hoje) {
+        celula.classList.add("calendario__hoje");
+        celula.setAttribute("aria-current", "date");
+      }
       if (eventos.length) {
         celula.append(el("span", { className: "calendario__marca" }));
         celula.append(el("span", { className: "visualmente-oculto", textContent: `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}` }));
@@ -158,13 +172,14 @@
       const texto = filtrando && !total ? "Nenhum evento com esses filtros." : "Nenhum evento neste mês.";
       calendario.append(el("p", { className: "calendario__vazio", textContent: texto }));
     }
+    if (focar) calendario.querySelector(focar)?.focus();
   }
 
   function mudar(passo) {
     mes += passo;
     if (mes < 0) { mes = 11; ano -= 1; }
     if (mes > 11) { mes = 0; ano += 1; }
-    desenhar();
+    desenhar(passo < 0 ? ".calendario__seta--anterior" : ".calendario__seta--proxima");
   }
 
   botoes.forEach((b) =>

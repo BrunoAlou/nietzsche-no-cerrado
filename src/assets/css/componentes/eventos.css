@@ -47,7 +47,7 @@
 .calendario__grade th { padding: .4rem 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
 .calendario__grade td { height: 3.2rem; vertical-align: top; padding: .3rem; border: 1px solid rgba(28, 21, 18, .2); background: var(--cor-papel); }
 .calendario__grade td.calendario__fora { background: transparent; }
-.calendario__grade td.calendario__hoje { outline: 3px solid var(--cor-ipe); outline-offset: -3px; }
+.calendario__grade td.calendario__hoje { outline: 3px solid var(--cor-vermelho); outline-offset: -3px; }
 .calendario__dia { font-weight: 700; font-size: .9rem; }
 .calendario__marca { display: block; width: .6rem; height: .6rem; margin-top: .3rem; border-radius: 50%; background: var(--cor-vermelho); }
 .calendario__lista { list-style: none; padding: 0; margin: 1.25rem 0 0; border-top: 2px solid var(--cor-tinta); }

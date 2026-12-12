@@ -15,7 +15,10 @@ body {
 main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: .18em; }
-:focus-visible { outline: 3px solid var(--cor-ipe); outline-offset: 2px; }
+/* Foco do teclado: contorno escuro no fundo claro e amarelo nos fundos escuros (contraste mínimo 3:1) */
+:focus-visible { outline: 3px solid var(--cor-tinta); outline-offset: 2px; }
+.cabecalho :focus-visible, .cabecalho-pagina :focus-visible, .banner :focus-visible, .rodape :focus-visible,
+.card--verde:focus-visible, .card--tinta:focus-visible, .programacao__titulo-dia:focus-visible { outline-color: var(--cor-ipe-vivo); }
 h1, h2, h3 { line-height: 1.15; }
 [hidden] { display: none !important; }
 .container { width: min(100% - 2 * var(--respiro), var(--largura-max)); margin-inline: auto; }
@@ -70,3 +73,6 @@ h1, h2, h3 { line-height: 1.15; }
 /* Ícones SVG (componentes/redes/icone.njk) */
 .icone { flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .lista-redes a { display: inline-flex; align-items: center; gap: .6rem; }
+
+/* Aviso nas páginas traduzidas de que o resto do site está em português */
+.aviso-idioma { margin-top: 2rem; padding-left: 1rem; border-left: 3px solid var(--cor-ipe); font-weight: 600; }

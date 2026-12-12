@@ -4,7 +4,7 @@ layout: layouts/base.njk
 {% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
 <div class="container conteudo-pagina">
   <div class="texto">
-    {% if date and page.url.startsWith("/novidades/") %}<p class="meta"><time datetime="{{ date | iso }}">{{ date | dataBR }}</time></p>{% endif %}
+    {% if date and page.url and page.url.startsWith("/novidades/") %}<p class="meta"><time datetime="{{ date | iso }}">{{ date | dataBR }}</time></p>{% endif %}
     {{ content | safe }}
     {% if link %}<p><a class="link-seta" href="{{ link }}">Saiba mais</a></p>{% endif %}
   </div>

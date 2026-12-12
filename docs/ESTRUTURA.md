@@ -15,18 +15,25 @@ Assim um módulo pode ser criado, trocado ou removido sem mexer nos outros.
 │   ├── acesso.js               confere o login do Cloudflare Access (e-mail + código)
 │   └── github.js               ponte entre o painel e a API do GitHub
 ├── tests/                      testes (npm test)
+├── scripts/                    importar publicações da planilha, conferir links (npm run links)
 ├── docs/
 │   ├── ESTRUTURA.md            este arquivo
 │   ├── PAINEL.md               painel de edição e ativação do login
 │   ├── SUBDOMINIOS.md          subdomínio por membro
+│   ├── IDIOMAS.md              inglês e alemão (preparados, desligados)
+│   ├── MANUTENCAO.md           rotina, medição de acesso, lista de e-mails, migração para a UFG
+│   ├── DIVULGACAO.md           textos para divulgar o site
 │   └── modelos/                modelos de arquivo para cada tipo de conteúdo
 └── src/
     ├── index.njk               home: banner + cards + novidades
-    ├── paginas/                o-grupo, membros, eventos, coloquio, publicacoes, novidades, 404
+    ├── paginas/                o-grupo, membros, eventos, coloquio, publicacoes, novidades, privacidade, 404
+    ├── traducoes/en/ e de/     páginas em inglês e alemão (só publicam com o idioma ativo)
     ├── _config/filtros.js      filtros dos templates (datas, ordenação, subdomínio…)
     ├── _data/
     │   ├── site.json           nome, contato, domínio, encontros
     │   ├── navegacao.json      menu
+    │   ├── idiomas.json        idiomas do site e quais estão publicados
+    │   ├── textos.json         textos fixos (menu, rodapé) em cada idioma
     │   └── banners.json        banners da home (fixo + extras)
     ├── _includes/
     │   ├── layouts/            base, pagina, membro (perfil), edicao (colóquio)

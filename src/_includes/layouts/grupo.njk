@@ -13,6 +13,7 @@ layout: layouts/base.njk
     <ul class="lista-links">
       {% if site.contato.email %}<li><a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a></li>{% endif %}
       {% if site.pagina_ufg %}<li><a href="{{ site.pagina_ufg }}">Página do grupo no site da UFG</a></li>{% endif %}
+      {% if site.lista_emails and site.lista_emails.link %}<li><a href="{{ site.lista_emails.link }}">{{ site.lista_emails.texto or "Receber os avisos de eventos por e-mail" }}</a></li>{% endif %}
     </ul>
     {% if site.contato.endereco %}<p>{{ site.contato.endereco }}</p>{% endif %}
 

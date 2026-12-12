@@ -34,6 +34,10 @@
     "link_meet": "https://meet.google.com/bne-bgro-fui"
   },
   "pagina_ufg": "https://filosofia.ufg.br/p/39934-grupo-nietzsche-no-cerrado",
+  "lista_emails": {
+    "link": "",
+    "texto": "Receber os avisos de eventos por e-mail"
+  },
   "redes": {
     "instagram": "",
     "youtube": "",
@@ -42,5 +46,8 @@
     "whatsapp": "",
     "telegram": "",
     "email": ""
+  },
+  "medicao": {
+    "cloudflare_token": ""
   }
 }
