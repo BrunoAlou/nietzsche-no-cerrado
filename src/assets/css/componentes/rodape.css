@@ -4,3 +4,7 @@
 .rodape a { color: var(--cor-ipe); }
 .rodape__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .rodape__links a { display: inline-block; padding-block: .6rem; }
+.rodape__lado { display: flex; flex-direction: column; gap: .5rem; }
+.redes { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; }
+.redes__link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--cor-ipe); transition: background .15s, color .15s; }
+.redes__link:hover, .redes__link:focus-visible { background: rgba(243, 240, 230, .12); color: var(--cor-ipe-vivo); }

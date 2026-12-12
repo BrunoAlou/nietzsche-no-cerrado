@@ -34,10 +34,13 @@
     "link_meet": "https://meet.google.com/bne-bgro-fui"
   },
   "pagina_ufg": "https://filosofia.ufg.br/p/39934-grupo-nietzsche-no-cerrado",
-  "redes": [
-    {
-      "nome": "Facebook",
-      "url": "https://www.facebook.com/people/Nietzsche-Cerrado-Ufg/pfbid02nDoN1V3Y52JknCg2YvQt3SCrGeM4EXHYzKHYrMzHmUZVYT89L1rXLTsCVFXL134al/"
-    }
-  ]
+  "redes": {
+    "instagram": "",
+    "youtube": "",
+    "facebook": "https://www.facebook.com/people/Nietzsche-Cerrado-Ufg/pfbid02nDoN1V3Y52JknCg2YvQt3SCrGeM4EXHYzKHYrMzHmUZVYT89L1rXLTsCVFXL134al/",
+    "academia": "",
+    "whatsapp": "",
+    "telegram": "",
+    "email": ""
+  }
 }

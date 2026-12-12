@@ -97,7 +97,7 @@ test("editor grava conteúdo e imagens, mas não configurações nem código", (
   assert.ok(ok("src/membros/bia.md", "removed"));
   assert.ok(ok("src/coloquio/edicoes/v.md"));
   assert.ok(ok("src/assets/img/membros/foto.jpg", "added"));
-  assert.ok(ok("src/agenda/novo.md", "renamed", { previous_filename: "src/agenda/velho.md" }));
+  assert.ok(ok("src/eventos/novo.md", "renamed", { previous_filename: "src/eventos/velho.md" }));
   assert.ok(!ok("src/_data/site.json"));
   assert.ok(!ok("src/paginas/o-grupo.md"));
   assert.ok(!ok("src/membros/membros.11tydata.js"));
@@ -106,7 +106,7 @@ test("editor grava conteúdo e imagens, mas não configurações nem código", (
   assert.ok(!ok("src/membros/sub/x.md", "added"));
   assert.ok(!ok("src/membros/../_data/site.json"));
   assert.ok(!ok("eleventy.config.js"));
-  assert.ok(!ok("src/agenda/x.md", "renamed", { previous_filename: "src/_data/site.json" }));
+  assert.ok(!ok("src/eventos/x.md", "renamed", { previous_filename: "src/_data/site.json" }));
 });
 
 test("membro grava só o próprio perfil e envia foto nova", () => {
@@ -149,7 +149,7 @@ test("texto de editor ou membro: nada que rode código ou ponha script no site",
 
 test("o conteúdo que já está no site passa na conferência", async () => {
   const { readdir } = await import("node:fs/promises");
-  for (const pasta of ["novidades", "agenda", "membros", "publicacoes", "coloquio/edicoes"]) {
+  for (const pasta of ["novidades", "eventos", "membros", "publicacoes", "coloquio/edicoes"]) {
     const nomes = await readdir(new URL(`../src/${pasta}/`, import.meta.url)).catch(() => []);
     for (const nome of nomes.filter((n) => n.endsWith(".md"))) {
       const texto = await readFile(new URL(`../src/${pasta}/${nome}`, import.meta.url), "utf8");
@@ -167,9 +167,9 @@ test("config do administrador é o arquivo inteiro", () => {
 
 test("config do editor tira só Páginas e configurações", () => {
   const nomes = (t) => blocosDoConfig(t).blocos.map((b) => b.nome);
-  assert.deepEqual(nomes(configReal), ["novidades", "agenda", "membros", "publicacoes", "coloquio", "configuracoes"]);
+  assert.deepEqual(nomes(configReal), ["novidades", "eventos", "membros", "publicacoes", "coloquio", "configuracoes"]);
   const editor = configDoPapel(configReal, EDITOR);
-  assert.deepEqual(nomes(editor), ["novidades", "agenda", "membros", "publicacoes", "coloquio"]);
+  assert.deepEqual(nomes(editor), ["novidades", "eventos", "membros", "publicacoes", "coloquio"]);
   assert.doesNotMatch(editor, /banners\.json|site\.json|o-grupo\.md/);
   assert.match(editor, /^backend:\n  name: github/m);
 });

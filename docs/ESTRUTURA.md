@@ -22,7 +22,7 @@ Assim um módulo pode ser criado, trocado ou removido sem mexer nos outros.
 │   └── modelos/                modelos de arquivo para cada tipo de conteúdo
 └── src/
     ├── index.njk               home: banner + cards + novidades
-    ├── paginas/                o-grupo, membros, agenda, coloquio, publicacoes, novidades, 404
+    ├── paginas/                o-grupo, membros, eventos, coloquio, publicacoes, novidades, 404
     ├── _config/filtros.js      filtros dos templates (datas, ordenação, subdomínio…)
     ├── _data/
     │   ├── site.json           nome, contato, domínio, encontros
@@ -36,19 +36,19 @@ Assim um módulo pode ser criado, trocado ou removido sem mexer nos outros.
     │       ├── cards-home/     4 cards da home
     │       ├── novidades/      lista de novidades
     │       ├── membros/        card de membro
-    │       ├── agenda/         item da agenda
+    │       ├── eventos/        item da lista e próximos eventos da home
     │       ├── coloquio/       card de edição + programação
     │       ├── publicacoes/    item de publicação
     │       └── vazio/          estado vazio (seção sem conteúdo)
     ├── membros/                um .md por membro       -> /membros/<nome>/ e <nome>.dominio
-    ├── agenda/                 um .md por encontro     -> lista em /agenda/ e card da home
+    ├── eventos/                um .md por evento       -> página própria, lista em /eventos/, calendário, .ics e home
     ├── coloquio/edicoes/       um .md por edição       -> /coloquio/<edição>/
     ├── publicacoes/            um .md por publicação   -> /publicacoes/ e perfis
     ├── novidades/              um .md por novidade     -> /novidades/<novidade>/ e home
     ├── admin/                  painel Decap CMS (config.yml)
     └── assets/
         ├── css/                tokens, base e componentes; juntos em /assets/css/site.css
-        ├── js/                 banner.js (carrossel), agenda.js
+        ├── js/                 banner.js (carrossel), menu.js, eventos.js, publicacoes.js
         ├── img/                banners, membros, coloquios, identidade
         └── docs/anais/         PDFs dos anais
 ```
@@ -58,4 +58,4 @@ Assim um módulo pode ser criado, trocado ou removido sem mexer nos outros.
 - Membros: só o coordenador, com os dados já públicos. Os demais entram pelo painel ou pelo formulário de coleta.
 - Colóquio: edições I a V. A V tem a programação completa; I e IV estão marcadas "a confirmar".
 - Novidades: as duas do protótipo (conferir as datas).
-- Agenda e Publicações: vazias, com estado vazio.
+- Eventos: vazia de encontros (as edições do Colóquio entram sozinhas), com estado vazio.

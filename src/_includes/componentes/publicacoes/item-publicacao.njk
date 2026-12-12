@@ -1,7 +1,42 @@
-{# Uma publicação. Variável: pub #}
+{# Uma publicação. Variável: pub. Usa collections.membros para ligar os autores aos perfis. #}
 {% set d = pub.data %}
-<li class="item-publicacao">
-  <span class="item-publicacao__tipo">{{ d.tipo | tipoPublicacao }}</span>
+{% set autores = pub | autoresDa(collections.membros) %}
+{% set doi = d.doi | linkDoi %}
+<li class="item-publicacao"
+    data-pub
+    data-ano="{{ d.ano }}"
+    data-categoria="{{ d.tipo or 'outro' }}"
+    data-membros=" {{ (d.membros or []) | join(' ') }} "
+    data-busca="{{ pub | buscaDaPublicacao(collections.membros) }}">
+  <p class="item-publicacao__tipo">
+    {{ d.tipo | tipoPublicacao }}
+    {% if d.acesso_aberto %}<span class="item-publicacao__aberto">Acesso aberto</span>{% endif %}
+  </p>
+  {% if autores | length or d.veiculo %}
+  <p class="item-publicacao__titulo">{% if d.link %}<a href="{{ d.link }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</p>
+  {% if autores | length %}
+  <p class="item-publicacao__autores">
+    {%- for a in autores -%}
+      {%- if a.url %}<a href="{{ a.url | absolutoSite(site) }}">{{ a.nome }}</a>{% else %}{{ a.nome }}{% endif -%}
+      {%- if not loop.last %}{{ " e " if loop.revindex == 2 else ", " }}{% endif -%}
+    {%- endfor -%}
+    {%- if d.tipo == "organizacao" %} (org.){% endif -%}
+  </p>
+  {% endif %}
+  <p class="item-publicacao__veiculo">{% if d.veiculo %}<em>{{ d.veiculo }}</em>, {% endif %}{{ d.ano }}</p>
+  {% if d.referencia %}
+  <details class="item-publicacao__abnt">
+    <summary>Referência (ABNT)</summary>
+    <p>{{ d.referencia }}</p>
+  </details>
+  {% endif %}
+  {% else %}
   <p class="item-publicacao__referencia">{{ d.referencia or d.title }}</p>
-  {% if d.link %}<a class="item-publicacao__link" href="{{ d.link }}">Acessar</a>{% endif %}
+  {% endif %}
+  {% if d.link or doi %}
+  <p class="item-publicacao__links">
+    {% if d.link %}<a class="item-publicacao__link" href="{{ d.link }}">Acessar<span class="visualmente-oculto">: {{ d.title }}</span></a>{% endif %}
+    {% if doi %}<a class="item-publicacao__link" href="{{ doi }}">DOI<span class="visualmente-oculto">: {{ d.title }}</span></a>{% endif %}
+  </p>
+  {% endif %}
 </li>

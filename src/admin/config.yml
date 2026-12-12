@@ -44,32 +44,49 @@ collections:
       - { name: link, label: "Link (opcional)", widget: string, required: false, hint: "Ex.: /coloquio/v-2026/ ou um endereço externo" }
       - { name: body, label: Texto, widget: markdown, required: false }
 
-  # ------------------------------------------------------------------ Agenda
-  - name: agenda
-    label: Agenda
-    label_singular: Encontro
-    description: Encontros mensais e outros eventos. O próximo aparece no card amarelo da home.
-    folder: src/agenda
+  # ----------------------------------------------------------------- Eventos
+  - name: eventos
+    label: Eventos
+    label_singular: Evento
+    description: "Encontros mensais, palestras, minicursos, defesas e lançamentos. Cada um ganha uma página em /eventos/. As edições do Colóquio entram sozinhas na lista, a partir da coleção Colóquio."
+    folder: src/eventos
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     summary: "{{quando | date('DD/MM/YYYY HH:mm')}} · {{title}}"
     sortable_fields: [quando, title]
     fields:
-      - { name: title, label: "Obra / tema", widget: string, hint: "Ex.: Genealogia da moral, II, §§ 1-7" }
-      - { name: quando, label: Data e hora, widget: datetime, date_format: DD/MM/YYYY, time_format: HH:mm, format: "YYYY-MM-DDTHH:mm:ssZ" }
-      - name: tipo
-        label: Tipo
+      - { name: title, label: "Título", widget: string, hint: "Ex.: Genealogia da moral, II, §§ 1-7" }
+      - { name: quando, label: "Início (data e hora)", widget: datetime, date_format: DD/MM/YYYY, time_format: HH:mm, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { name: fim, label: "Fim (opcional)", widget: datetime, date_format: DD/MM/YYYY, time_format: HH:mm, format: "YYYY-MM-DDTHH:mm:ssZ", required: false, hint: "Sem fim, o evento conta duas horas" }
+      - name: categoria
+        label: Categoria
         widget: select
         default: encontro
         options:
-          - { label: Encontro mensal, value: encontro }
-          - { label: Palestra, value: Palestra }
-          - { label: Minicurso, value: Minicurso }
-          - { label: Defesa, value: Defesa }
-          - { label: Outro evento, value: Evento }
+          - { label: Encontro do grupo, value: encontro }
+          - { label: Palestra, value: palestra }
+          - { label: Minicurso, value: minicurso }
+          - { label: Colóquio, value: coloquio }
+          - { label: Defesa, value: defesa }
+          - { label: Lançamento, value: lancamento }
+          - { label: Outro, value: outro }
+      - name: serie
+        label: "Série (opcional)"
+        widget: select
+        required: false
+        hint: "Encontros do grupo entram em Encontros mensais quando a série fica em branco"
+        options:
+          - { label: Encontros mensais, value: encontros-mensais }
+          - { label: Colóquio Nietzsche no Cerrado, value: coloquio }
       - { name: leitura, label: "Leitura indicada (opcional)", widget: string, required: false }
-      - { name: local, label: Local, widget: string, default: On-line }
-      - { name: link, label: "Link da sala ou inscrição (opcional)", widget: string, required: false }
+      - { name: palestrante, label: "Quem fala (opcional)", widget: string, required: false }
+      - { name: palestrante_bio, label: "Minibio de quem fala (opcional)", widget: text, required: false }
+      - { name: local, label: Local, widget: string, default: On-line, hint: "On-line, ou sala e prédio" }
+      - { name: link, label: "Link da sala ou do local (opcional)", widget: string, required: false }
+      - { name: inscricao, label: "Link de inscrição (opcional)", widget: string, required: false }
+      - { name: resumo, label: "Resumo curto (opcional)", widget: text, required: false, hint: "Uma ou duas frases. Aparece na lista, no calendário e nas buscas" }
+      - { name: cartaz, label: "Cartaz (opcional)", widget: image, required: false }
+      - { name: cartaz_alt, label: "Descrição do cartaz", widget: string, required: false, hint: "Para quem usa leitor de tela" }
       - { name: body, label: "Descrição (opcional)", widget: markdown, required: false }
 
   # ----------------------------------------------------------------- Membros
@@ -122,19 +139,25 @@ collections:
       - { name: title, label: Título, widget: string }
       - { name: ano, label: Ano, widget: number, value_type: int }
       - name: tipo
-        label: Tipo
+        label: Categoria
         widget: select
         options:
-          - { label: Artigo, value: artigo }
+          - { label: Artigo em periódico, value: artigo }
           - { label: Livro, value: livro }
           - { label: Capítulo de livro, value: capitulo }
-          - { label: Anais, value: anais }
+          - { label: Organização de livro ou dossiê, value: organizacao }
           - { label: Tradução, value: traducao }
+          - { label: Resenha, value: resenha }
+          - { label: Anais, value: anais }
           - { label: Dissertação, value: dissertacao }
           - { label: Tese, value: tese }
-          - { label: Outro, value: outro }
-      - { name: referencia, label: "Referência completa (ABNT)", widget: text }
+          - { label: Outros, value: outro }
+      - { name: veiculo, label: "Onde saiu (revista, editora ou evento)", widget: string, required: false }
+      - { name: autores, label: "Autores, na ordem da publicação (opcional)", widget: list, required: false, hint: "Separe por vírgulas. Inclua quem é de fora do grupo; os membros ganham link sozinhos" }
+      - { name: referencia, label: "Referência completa (ABNT, opcional)", widget: text, required: false }
       - { name: link, label: "Link (opcional)", widget: string, required: false }
+      - { name: doi, label: "DOI (opcional)", widget: string, required: false, hint: "Só o número, ex.: 10.5216/phi.v28i1.12345" }
+      - { name: acesso_aberto, label: "Acesso aberto", widget: boolean, default: false, required: false }
       - name: membros
         label: Membros autores
         widget: relation
@@ -247,7 +270,7 @@ collections:
         label: Página “O grupo”
         file: src/paginas/o-grupo.md
         fields:
-          - { name: layout, widget: hidden, default: layouts/pagina.njk }
+          - { name: layout, widget: hidden, default: layouts/grupo.njk }
           - { name: permalink, widget: hidden, default: /o-grupo/ }
           - { name: title, label: Título, widget: string }
           - { name: intro, label: Introdução, widget: text }
@@ -278,8 +301,13 @@ collections:
           - { name: pagina_ufg, label: Página na UFG, widget: string }
           - name: redes
             label: Redes sociais do grupo
-            widget: list
-            required: false
+            hint: "Só aparecem no rodapé e no menu O grupo as que estiverem preenchidas"
+            widget: object
             fields:
-              - { name: nome, label: "Nome (ex.: Facebook, Instagram)", widget: string }
-              - { name: url, label: Link, widget: string }
+              - { name: instagram, label: "Instagram (link)", widget: string, required: false }
+              - { name: youtube, label: "YouTube (link)", widget: string, required: false }
+              - { name: facebook, label: "Facebook (link)", widget: string, required: false }
+              - { name: academia, label: "Academia.edu (link)", widget: string, required: false }
+              - { name: whatsapp, label: "WhatsApp (link do grupo ou do canal)", widget: string, required: false }
+              - { name: telegram, label: "Telegram (link)", widget: string, required: false }
+              - { name: email, label: "E-mail do grupo (opcional)", widget: string, required: false }

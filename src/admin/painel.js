@@ -18,7 +18,7 @@
   // Coleções em pasta (iguais a src/admin/config.yml). Arquivo = <pasta>/<slug>.md
   var PASTAS = {
     novidades: "src/novidades",
-    agenda: "src/agenda",
+    eventos: "src/eventos",
     membros: "src/membros",
     publicacoes: "src/publicacoes",
     coloquio: "src/coloquio/edicoes",

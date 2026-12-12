@@ -72,7 +72,7 @@ test("romano", () => {
 test("rótulos de função e tipo", () => {
   assert.equal(f.funcao("coordenacao"), "Coordenação");
   assert.equal(f.tipoPublicacao("capitulo"), "Capítulo de livro");
-  assert.equal(f.tipoPublicacao("desconhecido"), "Outro");
+  assert.equal(f.tipoPublicacao("desconhecido"), "Outros");
 });
 
 test("filtros de busca: urlCanonica, isoData, jsonLd, resumo", () => {
@@ -84,4 +84,23 @@ test("filtros de busca: urlCanonica, isoData, jsonLd, resumo", () => {
   assert.equal(f.jsonLd({ a: "", b: [], c: "x</script>" }), '{"c":"x\\u003c/script\\u003e"}');
   assert.equal(f.resumo("Um [link](/x) e **negrito**."), "Um link e negrito.");
   assert.ok(f.resumo("palavra ".repeat(60)).length <= 160);
+});
+
+test("listaRedes: só as preenchidas, na ordem fixa, e sem links perigosos", () => {
+  const r = f.listaRedes({ youtube: "https://youtube.com/@x", instagram: "https://instagram.com/x", facebook: "javascript:alert(1)", email: "grupo@ex.com" });
+  assert.deepEqual(r.map((x) => x.chave), ["instagram", "youtube", "email"]);
+  assert.equal(r.find((x) => x.chave === "email").url, "mailto:grupo@ex.com");
+  assert.deepEqual(f.urlsDasRedes({ instagram: "https://instagram.com/x", email: "grupo@ex.com" }), ["https://instagram.com/x"]);
+  // formato antigo (lista) continua aceito
+  assert.deepEqual(f.listaRedes([{ nome: "Facebook", url: "https://facebook.com/x" }]).map((x) => x.chave), ["facebook"]);
+});
+
+test("publicações: busca sem acento, autores e DOI", () => {
+  assert.equal(f.textoBusca(["Júlio César", "NIETZSCHE"]), "julio cesar nietzsche");
+  assert.equal(f.linkDoi("10.5216/phi.v1"), "https://doi.org/10.5216/phi.v1");
+  assert.equal(f.linkDoi(""), "");
+  const membros = [{ url: "/membros/ana/", page: { fileSlug: "ana" }, data: { nome: "Ana Lima" } }];
+  const pub = { data: { autores: ["Bia Souza", "Ana Lima"], membros: ["ana"] } };
+  assert.deepEqual(f.autoresDa(pub, membros), [{ nome: "Bia Souza", url: "" }, { nome: "Ana Lima", url: "/membros/ana/" }]);
+  assert.deepEqual(f.autoresDa({ data: { membros: ["ana"] } }, membros), [{ nome: "Ana Lima", url: "/membros/ana/" }]);
 });

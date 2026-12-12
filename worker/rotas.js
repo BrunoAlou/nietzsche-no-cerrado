@@ -48,6 +48,10 @@ export function resolverRota(urlTexto, dominio, opcoes = {}) {
 
   const slug = slugDoSubdominio(h, dominio);
   if (!slug) {
+    // A antiga Agenda virou Eventos (dez/2026): o endereço antigo continua funcionando.
+    if (url.pathname === "/agenda" || url.pathname === "/agenda/") {
+      return { tipo: "redirecionar", url: `${url.origin}/eventos/${url.search}`, status: 301 };
+    }
     // O painel muda conforme o papel de quem entra (worker/papeis.js).
     if (url.pathname === "/admin/config.yml") return { tipo: "config" };
     if (["/admin", "/admin/", "/admin/index.html"].includes(url.pathname)) {

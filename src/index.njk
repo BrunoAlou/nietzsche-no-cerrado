@@ -7,5 +7,9 @@ layout: layouts/base.njk
 #}
 {% include "componentes/banner/carrossel.njk" %}
 {% include "componentes/cards-home/cards-home.njk" %}
-{% set itens = collections.novidades %}{% set limite = 3 %}{% set titulo_secao = "Novidades" %}
-{% include "componentes/novidades/lista-novidades.njk" %}
+<div class="container home-colunas">
+  {% set itens = collections.novidades %}{% set limite = 3 %}{% set titulo_secao = "Novidades" %}{% set sem_container = true %}
+  {% include "componentes/novidades/lista-novidades.njk" %}
+  {% include "componentes/eventos/proximos-home.njk" %}
+</div>
+<script src="/assets/js/eventos.js" defer></script>

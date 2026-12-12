@@ -18,7 +18,7 @@ O {{ site.nome }} é um grupo de estudos sobre a filosofia de Friedrich Nietzsch
 
 - [O grupo]({{ "/o-grupo/" | urlCanonica(site) }}): apresentação, encontros e como participar
 - [Membros]({{ "/membros/" | urlCanonica(site) }}): professores, pesquisadores e estudantes
-- [Agenda]({{ "/agenda/" | urlCanonica(site) }}): próximos encontros e leituras
+- [Eventos]({{ "/eventos/" | urlCanonica(site) }}): encontros mensais, palestras, minicursos e colóquios (feed iCalendar em {{ "/eventos.ics" | urlCanonica(site) }})
 - [Colóquios]({{ "/coloquio/" | urlCanonica(site) }}): edições do colóquio, programação, anais e gravações
 - [Publicações]({{ "/publicacoes/" | urlCanonica(site) }}): artigos, livros, capítulos e anais dos membros
 - [Novidades]({{ "/novidades/" | urlCanonica(site) }}): avisos e notícias
@@ -32,10 +32,10 @@ O {{ site.nome }} é um grupo de estudos sobre a filosofia de Friedrich Nietzsch
 {% for m in collections.membros %}
 - [{{ m.data.titulacao ~ " " if m.data.titulacao }}{{ m.data.nome }}]({{ m.url | urlCanonica(site) }}){% if m.data.funcao %} ({{ m.data.funcao | funcao }}){% endif %}{% if m.data.vinculo %}, {{ m.data.vinculo }}{% endif %}
 {%- endfor %}
-{% set futuros = collections.agenda | proximos(agora) | limitar(5) %}{% if futuros | length %}
-## Próximos encontros
+{% set futuros = collections.agendaEventos | proximos(agora) | limitar(5) %}{% if futuros | length %}
+## Próximos eventos
 {% for e in futuros %}
-- {{ e.data.quando | dataBR }}: {{ e.data.title }}{% if e.data.local %} ({{ e.data.local }}){% endif %}
+- [{{ e.titulo }}]({{ e.url | urlCanonica(site) }}): {{ e.quando | dataBR }}, {{ e.categoria | rotuloCategoria | lower }}{% if e.local %} ({{ e.local }}){% endif %}
 {%- endfor %}
 {% endif %}
 ## Novidades recentes

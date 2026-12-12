@@ -1,13 +1,37 @@
+{% from "componentes/redes/icone.njk" import icone %}
+{% set redes = site.redes | listaRedes %}
 <header class="cabecalho">
   <div class="container cabecalho__inner">
     <a class="cabecalho__marca" href="/">{{ site.nome }}</a>
-    {# No celular o menu vira uma faixa que desliza para o lado (assets/js/menu.js) #}
+    {#
+      No celular o menu vira uma faixa que desliza para o lado (assets/js/menu.js).
+      "O grupo" tem um submenu: o botão ao lado do link o abre (por clique, toque ou teclado).
+      Sem JavaScript o botão some e o link leva à página, que tem as mesmas seções.
+    #}
     <nav class="cabecalho__nav" aria-label="Principal" data-menu>
       <ul class="cabecalho__menu">
         {% for item in navegacao %}
-        <li><a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.titulo }}</a></li>
+        <li{% if item.submenu %} class="cabecalho__com-sub"{% endif %}>
+          <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.titulo }}</a>
+          {%- if item.submenu %}
+          <button class="cabecalho__abrir" type="button" aria-expanded="false" aria-controls="submenu-{{ item.submenu }}" hidden data-submenu-botao><span class="visualmente-oculto">Mais em {{ item.titulo }}</span></button>
+          {%- endif %}
+        </li>
         {% endfor %}
       </ul>
+      <div class="cabecalho__submenu" id="submenu-grupo" hidden data-submenu>
+        <ul>
+          <li><a href="/o-grupo/">Sobre o grupo</a></li>
+          <li><a href="/o-grupo/#contato">Contato</a></li>
+          {% if site.pagina_ufg %}<li><a href="{{ site.pagina_ufg }}">Página na UFG</a></li>{% endif %}
+        </ul>
+        {% if redes | length %}
+        <p class="cabecalho__submenu-titulo" id="submenu-grupo-redes">Redes sociais</p>
+        <ul aria-labelledby="submenu-grupo-redes">
+          {% for r in redes %}<li><a href="{{ r.url }}"{% if r.chave != "email" %} rel="me"{% endif %}>{{ icone(r.chave) }}<span>{{ r.nome }}</span></a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
     </nav>
   </div>
 </header>

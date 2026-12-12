@@ -3,3 +3,15 @@
 .item-publicacao__tipo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--cor-verde); }
 .item-publicacao__referencia { margin: .3rem 0; }
 .item-publicacao__link { font-weight: 700; color: var(--cor-terracota); }
+.item-publicacao__tipo { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0; }
+.item-publicacao__aberto { padding: .1rem .45rem; border: 1px solid currentColor; border-radius: 999px; font-size: .72rem; color: var(--cor-tinta); }
+.item-publicacao__titulo { margin: .35rem 0 .2rem; font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.item-publicacao__titulo a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.item-publicacao__autores, .item-publicacao__veiculo { margin: .15rem 0; }
+.item-publicacao__autores a { color: var(--cor-terracota); font-weight: 600; }
+.item-publicacao__abnt { margin: .35rem 0; font-size: .92rem; }
+.item-publicacao__abnt summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.item-publicacao__abnt p { margin: .25rem 0 0; }
+.item-publicacao__links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .35rem 0 0; }
+.item-publicacao__link { display: inline-flex; align-items: center; min-height: 44px; }
+.item-publicacao[hidden], .publicacoes__ano[hidden] { display: none; }

@@ -1,0 +1,21 @@
+{# Próximos eventos na home, ao lado das Novidades (até 3). #}
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% set lista_eventos = collections.agendaEventos | proximos(agora) | limitar(3) %}
+<section class="proximos-eventos" aria-labelledby="titulo-proximos-eventos" data-eventos-secao>
+  <h2 id="titulo-proximos-eventos" class="secao__titulo">Próximos eventos</h2>
+  {% if lista_eventos | length %}
+  <ul class="proximos-eventos__lista" data-eventos-futuros>
+    {% for e in lista_eventos %}
+    <li class="proximos-eventos__item" data-quando="{{ e.quando | iso }}">
+      <time class="proximos-eventos__data" datetime="{{ e.quando | iso }}">{{ e.quando | dataCurta }}{% if e.quando | hora %} · {{ e.quando | hora }}{% endif %}</time>
+      <a class="proximos-eventos__titulo" href="{{ e.url }}">{{ e.titulo }}</a>
+      <span class="proximos-eventos__tipo">{{ e.categoria | rotuloCategoria }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div {% if lista_eventos | length %}hidden {% endif %}data-eventos-vazio>
+    {{ vazio("Nenhum evento agendado no momento.", "As próximas datas aparecem aqui assim que forem marcadas.") }}
+  </div>
+  <p><a class="link-seta" href="/eventos/">Todos os eventos</a></p>
+</section>

@@ -1,13 +1,21 @@
+{% from "componentes/redes/icone.njk" import icone %}
+{% set redes = site.redes | listaRedes %}
 <footer class="rodape">
   <div class="container rodape__inner">
     <div>
       <p><strong>{{ site.nome }}</strong></p>
       <p>{{ site.contato.endereco }}</p>
     </div>
-    <div class="rodape__links">
-      <a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a>
-      <a href="{{ site.pagina_ufg }}">Página na UFG</a>
-      {% for r in site.redes %}<a href="{{ r.url }}" rel="me">{{ r.nome }}</a>{% endfor %}
+    <div class="rodape__lado">
+      <div class="rodape__links">
+        <a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a>
+        <a href="{{ site.pagina_ufg }}">Página na UFG</a>
+      </div>
+      {% if redes | length %}
+      <ul class="redes" aria-label="Redes sociais do grupo">
+        {% for r in redes %}<li><a class="redes__link" href="{{ r.url }}"{% if r.chave != "email" %} rel="me"{% endif %} title="{{ r.nome }}">{{ icone(r.chave) }}<span class="visualmente-oculto">{{ r.nome }}</span></a></li>{% endfor %}
+      </ul>
+      {% endif %}
     </div>
   </div>
 </footer>

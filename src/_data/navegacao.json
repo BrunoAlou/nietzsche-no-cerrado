@@ -1,7 +1,7 @@
 [
-  { "titulo": "O grupo", "url": "/o-grupo/" },
+  { "titulo": "O grupo", "url": "/o-grupo/", "submenu": "grupo" },
   { "titulo": "Membros", "url": "/membros/" },
-  { "titulo": "Agenda", "url": "/agenda/" },
+  { "titulo": "Eventos", "url": "/eventos/" },
   { "titulo": "Colóquios", "url": "/coloquio/" },
   { "titulo": "Publicações", "url": "/publicacoes/" }
 ]

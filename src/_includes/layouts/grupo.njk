@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+---
+{# Página "O grupo": texto do painel + contato e redes (as mesmas do rodapé e do submenu). #}
+{% from "componentes/redes/icone.njk" import icone %}
+{% set redes = site.redes | listaRedes %}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+<div class="container conteudo-pagina">
+  <div class="texto">
+    {{ content | safe }}
+
+    <h2 id="contato">Contato</h2>
+    <ul class="lista-links">
+      {% if site.contato.email %}<li><a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a></li>{% endif %}
+      {% if site.pagina_ufg %}<li><a href="{{ site.pagina_ufg }}">Página do grupo no site da UFG</a></li>{% endif %}
+    </ul>
+    {% if site.contato.endereco %}<p>{{ site.contato.endereco }}</p>{% endif %}
+
+    {% if redes | length %}
+    <h2 id="redes">Redes sociais</h2>
+    <ul class="lista-links lista-redes">
+      {% for r in redes %}<li><a href="{{ r.url }}"{% if r.chave != "email" %} rel="me"{% endif %}>{{ icone(r.chave) }}<span>{{ r.nome }}</span></a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
