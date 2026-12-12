@@ -1,5 +1,7 @@
 {% from "componentes/redes/icone.njk" import icone %}
 {% set redes = site.redes | listaRedes %}
+{#- Em outro idioma, o menu vem de _data/textos.json (as páginas não traduzidas seguem em português). -#}
+{% set itens_menu = t.navegacao if (t.navegacao | length) else navegacao %}
 <header class="cabecalho">
   <div class="container cabecalho__inner">
     <a class="cabecalho__marca" href="/">{{ site.nome }}</a>
@@ -8,30 +10,39 @@
       "O grupo" tem um submenu: o botão ao lado do link o abre (por clique, toque ou teclado).
       Sem JavaScript o botão some e o link leva à página, que tem as mesmas seções.
     #}
-    <nav class="cabecalho__nav" aria-label="Principal" data-menu>
+    <nav class="cabecalho__nav" aria-label="{{ t.menu }}" data-menu>
       <ul class="cabecalho__menu">
-        {% for item in navegacao %}
+        {% for item in itens_menu %}
+        {#- Item com `chave`: leva à versão traduzida, se publicada; senão, à página em português (`url`). -#}
+        {% set destino = (collections.all | urlNoIdioma(item.chave, idioma_atual, idiomas, item.url)) if item.chave else item.url %}
         <li{% if item.submenu %} class="cabecalho__com-sub"{% endif %}>
-          <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.titulo }}</a>
+          <a href="{{ destino }}"{% if page.url and page.url.startsWith(destino) %} aria-current="page"{% endif %}>{{ item.titulo }}</a>
           {%- if item.submenu %}
-          <button class="cabecalho__abrir" type="button" aria-expanded="false" aria-controls="submenu-{{ item.submenu }}" hidden data-submenu-botao><span class="visualmente-oculto">Mais em {{ item.titulo }}</span></button>
+          <button class="cabecalho__abrir" type="button" aria-expanded="false" aria-controls="submenu-{{ item.submenu }}" hidden data-submenu-botao><span class="visualmente-oculto">{{ t.mais_em }} {{ item.titulo }}</span></button>
           {%- endif %}
         </li>
         {% endfor %}
       </ul>
       <div class="cabecalho__submenu" id="submenu-grupo" hidden data-submenu>
         <ul>
-          <li><a href="/o-grupo/">Sobre o grupo</a></li>
-          <li><a href="/o-grupo/#contato">Contato</a></li>
-          {% if site.pagina_ufg %}<li><a href="{{ site.pagina_ufg }}">Página na UFG</a></li>{% endif %}
+          <li><a href="/o-grupo/">{{ t.sobre_grupo }}</a></li>
+          <li><a href="/o-grupo/#contato">{{ t.contato }}</a></li>
+          {% if site.pagina_ufg %}<li><a href="{{ site.pagina_ufg }}">{{ t.pagina_ufg }}</a></li>{% endif %}
         </ul>
         {% if redes | length %}
-        <p class="cabecalho__submenu-titulo" id="submenu-grupo-redes">Redes sociais</p>
+        <p class="cabecalho__submenu-titulo" id="submenu-grupo-redes">{{ t.redes }}</p>
         <ul aria-labelledby="submenu-grupo-redes">
           {% for r in redes %}<li><a href="{{ r.url }}"{% if r.chave != "email" %} rel="me"{% endif %}>{{ icone(r.chave) }}<span>{{ r.nome }}</span></a></li>{% endfor %}
         </ul>
         {% endif %}
       </div>
     </nav>
+    {%- if versoes | length > 1 %}
+    <nav class="idiomas" aria-label="{{ t.idiomas }}">
+      <ul>
+        {% for v in versoes %}{% if v.codigo != idioma_atual %}<li><a href="{{ v.url }}" hreflang="{{ v.codigo }}" lang="{{ v.codigo }}">{{ v.nome }}</a></li>{% endif %}{% endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
   </div>
 </header>

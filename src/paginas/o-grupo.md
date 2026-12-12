@@ -3,6 +3,7 @@ layout: layouts/grupo.njk
 title: O grupo
 intro: Grupo de estudos da Faculdade de Filosofia da UFG dedicado à obra de Friedrich Nietzsche, seus interlocutores e sua recepção.
 permalink: /o-grupo/
+chave: grupo
 ---
 ## Apresentação
 

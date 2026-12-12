@@ -1,18 +1,20 @@
+{#- Idioma da página: português, ou o da pasta em src/traducoes/ (docs/IDIOMAS.md). -#}
+{%- set idioma_atual = lang or idiomas.padrao or site.idioma -%}
+{%- set t = textos[idioma_atual] or textos["pt-BR"] -%}
+{%- set versoes = collections.all | versoesDe(chave, idiomas) -%}
 <!doctype html>
-<html lang="{{ site.idioma }}">
+<html lang="{{ idioma_atual }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include "componentes/seo/seo.njk" %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#A3110E">
 </head>
 <body>
-  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-conteudo" href="#conteudo">{{ t.pular }}</a>
   {% include "componentes/cabecalho/cabecalho.njk" %}
   <main id="conteudo">
     {{ content | safe }}
@@ -20,5 +22,9 @@
   {% include "componentes/rodape/rodape.njk" %}
   <script src="/assets/js/menu.js" defer></script>
   <script src="/assets/js/banner.js" defer></script>
+  {%- if site.medicao and site.medicao.cloudflare_token %}
+  {#- Cloudflare Web Analytics: conta visitas sem cookies (ver /privacidade/ e docs/MANUTENCAO.md) #}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.medicao.cloudflare_token | escape }}"}'></script>
+  {%- endif %}
 </body>
 </html>

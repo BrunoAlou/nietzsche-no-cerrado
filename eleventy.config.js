@@ -12,7 +12,7 @@ import * as eventos from "./src/_config/eventos.js";
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
-  for (const pasta of ["img", "js", "docs"]) eleventyConfig.addPassthroughCopy(`src/assets/${pasta}`);
+  for (const pasta of ["img", "js", "docs", "fontes"]) eleventyConfig.addPassthroughCopy(`src/assets/${pasta}`);
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy({ "src/assets/img/identidade/favicon.svg": "favicon.svg" });
   // Arquivos de verificação de buscadores (Bing Webmaster Tools etc.), servidos na raiz

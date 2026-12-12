@@ -149,3 +149,40 @@ test("sitemap.xml, robots.txt e llms.txt", () => {
   assert.match(llms, /V Colóquio Nietzsche no Cerrado/);
   assert.ok(llms.includes(site.pagina_ufg));
 });
+
+test("fase 8: fonte do próprio site, sem Google Fonts", () => {
+  for (const p of htmls()) assert.ok(!readFileSync(p, "utf8").includes("fonts.googleapis.com"), `Google Fonts em ${p}`);
+  assert.ok(existsSync(join(saida, "assets/fontes/archivo-latin.woff2")));
+  assert.match(ler("assets/css/site.css"), /@font-face[\s\S]*\.\.\/fontes\/archivo-latin\.woff2/);
+});
+
+test("fase 8: página de privacidade, com link no rodapé de todas as páginas", () => {
+  assert.match(ler("privacidade/index.html"), /Lei Geral de Proteção de Dados/);
+  for (const p of htmls()) {
+    if (p.endsWith("404.html")) continue;
+    assert.match(readFileSync(p, "utf8"), /<a href="\/privacidade\/">Privacidade<\/a>/, `sem link de privacidade: ${p}`);
+  }
+});
+
+test("fase 8: medição de acesso só entra com o token preenchido", () => {
+  const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
+  const tem = ler("index.html").includes("static.cloudflareinsights.com");
+  assert.equal(tem, Boolean(site.medicao?.cloudflare_token));
+});
+
+test("fase 8: traduções em rascunho ou idioma desligado não geram páginas", () => {
+  const idiomas = JSON.parse(readFileSync("src/_data/idiomas.json", "utf8"));
+  for (const { codigo, ativo } of idiomas.lista) {
+    if (codigo === idiomas.padrao || ativo) continue;
+    assert.ok(!existsSync(join(saida, codigo)), `/${codigo}/ gerado com o idioma desligado`);
+    assert.ok(!ler("sitemap.xml").includes(`/${codigo}/`));
+  }
+  assert.match(ler("index.html"), /<html lang="pt-BR">/);
+  assert.ok(!ler("o-grupo/index.html").includes('class="idiomas"'), "seletor de idioma sem tradução publicada");
+});
+
+test("fase 8: nenhum link interno quebrado", async () => {
+  const { conferirInternos } = await import("../scripts/conferir-links.mjs");
+  const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
+  assert.deepEqual(conferirInternos(saida, site.dominio), []);
+});

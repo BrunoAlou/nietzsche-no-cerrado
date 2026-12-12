@@ -1,0 +1,8 @@
+{
+  "padrao": "pt-BR",
+  "lista": [
+    { "codigo": "pt-BR", "nome": "Português", "og": "pt_BR", "ativo": true },
+    { "codigo": "en", "nome": "English", "og": "en_US", "ativo": false },
+    { "codigo": "de", "nome": "Deutsch", "og": "de_DE", "ativo": false }
+  ]
+}

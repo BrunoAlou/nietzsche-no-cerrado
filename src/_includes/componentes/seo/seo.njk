@@ -5,12 +5,14 @@
   editado no dia a dia: tudo vem de site.json e do conteúdo de cada página.
   Para esconder uma página dos buscadores: `indexar: false` no front matter.
 #}
-{%- set eh_home = page.url == "/" -%}
-{%- set eh_membro = page.url.startsWith("/membros/") and nome -%}
-{%- set eh_edicao = page.url.startsWith("/coloquio/") and numero -%}
-{%- set eh_evento = page.url.startsWith("/eventos/") and page.url != "/eventos/" and quando -%}
-{%- set eh_novidade = page.url.startsWith("/novidades/") and page.url != "/novidades/" -%}
-{%- set canonica = page.url | urlCanonica(site) -%}
+{#- Páginas que não são publicadas (permalink: false, como traduções em rascunho) não têm endereço. -#}
+{%- set url_pagina = page.url or "" -%}
+{%- set eh_home = url_pagina == "/" -%}
+{%- set eh_membro = url_pagina.startsWith("/membros/") and nome -%}
+{%- set eh_edicao = url_pagina.startsWith("/coloquio/") and numero -%}
+{%- set eh_evento = url_pagina.startsWith("/eventos/") and page.url != "/eventos/" and quando -%}
+{%- set eh_novidade = url_pagina.startsWith("/novidades/") and page.url != "/novidades/" -%}
+{%- set canonica = url_pagina | urlCanonica(site) -%}
 {%- set texto_proprio = page.rawInput | resumo(300) if page.inputPath.endsWith(".md") else "" -%}
 {%- set urlsRedes = site.redes | urlsDasRedes -%}
 {%- set grupo_id = site.url ~ "/#grupo" -%}
@@ -54,7 +56,13 @@
   {%- endif %}
   <link rel="alternate" type="text/plain" title="Resumo do site para IAs" href="/llms.txt">
   <meta property="og:site_name" content="{{ site.nome }}">
-  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale" content="{{ idioma_atual | localeOg(idiomas) }}">
+  {%- if versoes | length > 1 %}
+  {%- for v in versoes %}
+  <link rel="alternate" hreflang="{{ v.codigo }}" href="{{ v.url | urlCanonica(site) }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ versoes[0].url | urlCanonica(site) }}">
+  {%- endif %}
   <meta property="og:type" content="{{ 'profile' if eh_membro else ('article' if eh_novidade else 'website') }}">
   <meta property="og:title" content="{{ title or titulo_seo }}">
   <meta property="og:description" content="{{ desc }}">
@@ -85,7 +93,7 @@
   "@id": site.url ~ "/#site",
   "name": site.nome,
   "url": site.url ~ "/",
-  "inLanguage": site.idioma,
+  "inLanguage": idioma_atual,
   "publisher": { "@id": grupo_id }
 }] -%}
 
@@ -121,7 +129,7 @@
     "location": { "@type": "Place", "name": local, "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" } },
     "image": (cartaz | urlCanonica(site)) if cartaz,
     "organizer": { "@id": grupo_id },
-    "inLanguage": site.idioma,
+    "inLanguage": idioma_atual,
     "isAccessibleForFree": true
   }) -%}
 {%- endif -%}
@@ -134,7 +142,7 @@
     "datePublished": page.date | isoData,
     "url": canonica,
     "image": imagem,
-    "inLanguage": site.idioma,
+    "inLanguage": idioma_atual,
     "author": { "@id": grupo_id },
     "publisher": { "@id": grupo_id }
   }) -%}
@@ -155,7 +163,7 @@
       "image": (imagem | urlCanonica(site)) if imagem,
       "organizer": { "@id": grupo_id },
       "isAccessibleForFree": true,
-      "inLanguage": site.idioma,
+      "inLanguage": idioma_atual,
       "url": url
     }) -%}
 {%- endmacro -%}

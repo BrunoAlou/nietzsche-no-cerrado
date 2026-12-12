@@ -84,6 +84,9 @@ permalink: /eventos/
       <li><a href="https://calendar.google.com/calendar/r?cid={{ feed | urlencode }}">Assinar no Google Agenda</a></li>
       <li><a href="{{ feed }}">Assinar no Apple Calendário ou no Outlook</a></li>
       <li><a href="/eventos.ics">Baixar o arquivo do calendário (.ics)</a></li>
+      {%- if site.lista_emails and site.lista_emails.link %}
+      <li><a href="{{ site.lista_emails.link }}">{{ site.lista_emails.texto or "Receber os avisos de eventos por e-mail" }}</a></li>
+      {%- endif %}
     </ul>
   </section>
 </div>

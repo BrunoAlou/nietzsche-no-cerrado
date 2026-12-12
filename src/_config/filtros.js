@@ -343,3 +343,39 @@ export function buscaDaPublicacao(pub, membros = []) {
   const d = pub?.data ?? {};
   return textoBusca([d.title, ...autoresDa(pub, membros).map((a) => a.nome), d.veiculo, d.referencia, d.ano]);
 }
+
+/* ---------- Idiomas (docs/IDIOMAS.md) ---------- */
+
+/**
+ * Versões publicadas de uma página, uma por idioma ativo: [{ codigo, nome, url }].
+ * As páginas se ligam pelo campo `chave`; o português vem primeiro.
+ * Com um idioma só, devolve uma lista de um item (e nada de seletor aparece).
+ */
+export function versoesDe(paginas = [], chave, idiomas = {}) {
+  if (!chave) return [];
+  const padrao = idiomas.padrao ?? "pt-BR";
+  const ativos = new Map((idiomas.lista ?? []).filter((i) => i.ativo).map((i) => [i.codigo, i]));
+  const vistos = new Set();
+  return paginas
+    .filter((p) => p?.data?.chave === chave && p.url)
+    .map((p) => {
+      const codigo = p.data.lang ?? padrao;
+      const idioma = ativos.get(codigo);
+      if (!idioma || vistos.has(codigo)) return null;
+      vistos.add(codigo);
+      return { codigo, nome: idioma.nome, url: p.url };
+    })
+    .filter(Boolean)
+    .sort((a, b) => (a.codigo === padrao ? -1 : b.codigo === padrao ? 1 : a.codigo.localeCompare(b.codigo)));
+}
+
+/** Código do Open Graph (pt_BR, en_US...) para um idioma. */
+export function localeOg(codigo, idiomas = {}) {
+  const i = (idiomas.lista ?? []).find((x) => x.codigo === codigo);
+  return i?.og ?? String(codigo ?? "pt-BR").replace("-", "_");
+}
+
+/** Endereço da versão de uma página num idioma; se ela não estiver publicada, `reserva` (a página em português). */
+export function urlNoIdioma(paginas = [], chave, codigo, idiomas = {}, reserva = "/") {
+  return versoesDe(paginas, chave, idiomas).find((v) => v.codigo === codigo)?.url ?? reserva;
+}

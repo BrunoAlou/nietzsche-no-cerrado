@@ -9,10 +9,11 @@
     <div class="rodape__lado">
       <div class="rodape__links">
         <a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a>
-        <a href="{{ site.pagina_ufg }}">Página na UFG</a>
+        <a href="{{ site.pagina_ufg }}">{{ t.pagina_ufg }}</a>
+        <a href="{{ t.url_privacidade }}">{{ t.privacidade }}</a>
       </div>
       {% if redes | length %}
-      <ul class="redes" aria-label="Redes sociais do grupo">
+      <ul class="redes" aria-label="{{ t.redes_grupo }}">
         {% for r in redes %}<li><a class="redes__link" href="{{ r.url }}"{% if r.chave != "email" %} rel="me"{% endif %} title="{{ r.nome }}">{{ icone(r.chave) }}<span class="visualmente-oculto">{{ r.nome }}</span></a></li>{% endfor %}
       </ul>
       {% endif %}

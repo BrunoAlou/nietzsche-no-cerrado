@@ -1,0 +1,93 @@
+{
+  "pt-BR": {
+    "pular": "Pular para o conteúdo",
+    "menu": "Principal",
+    "mais_em": "Mais em",
+    "sobre_grupo": "Sobre o grupo",
+    "contato": "Contato",
+    "pagina_ufg": "Página na UFG",
+    "redes": "Redes sociais",
+    "redes_grupo": "Redes sociais do grupo",
+    "privacidade": "Privacidade",
+    "url_privacidade": "/privacidade/",
+    "idiomas": "Outros idiomas",
+    "versao_completa": "",
+    "navegacao": []
+  },
+  "en": {
+    "pular": "Skip to content",
+    "menu": "Main",
+    "mais_em": "More in",
+    "sobre_grupo": "About the group",
+    "contato": "Contact",
+    "pagina_ufg": "Page at UFG",
+    "redes": "Social media",
+    "redes_grupo": "The group's social media",
+    "privacidade": "Privacy (in Portuguese)",
+    "url_privacidade": "/privacidade/",
+    "idiomas": "Other languages",
+    "versao_completa": "The rest of the site (members, events, publications) is in Portuguese.",
+    "navegacao": [
+      {
+        "titulo": "About",
+        "chave": "grupo",
+        "url": "/o-grupo/"
+      },
+      {
+        "titulo": "Colloquium",
+        "chave": "coloquio",
+        "url": "/coloquio/"
+      },
+      {
+        "titulo": "Members",
+        "url": "/membros/"
+      },
+      {
+        "titulo": "Events",
+        "url": "/eventos/"
+      },
+      {
+        "titulo": "Publications",
+        "url": "/publicacoes/"
+      }
+    ]
+  },
+  "de": {
+    "pular": "Zum Inhalt springen",
+    "menu": "Hauptmenü",
+    "mais_em": "Mehr unter",
+    "sobre_grupo": "Über die Gruppe",
+    "contato": "Kontakt",
+    "pagina_ufg": "Seite an der UFG",
+    "redes": "Soziale Medien",
+    "redes_grupo": "Soziale Medien der Gruppe",
+    "privacidade": "Datenschutz (auf Portugiesisch)",
+    "url_privacidade": "/privacidade/",
+    "idiomas": "Andere Sprachen",
+    "versao_completa": "Der Rest der Website (Mitglieder, Veranstaltungen, Publikationen) ist auf Portugiesisch.",
+    "navegacao": [
+      {
+        "titulo": "Über uns",
+        "chave": "grupo",
+        "url": "/o-grupo/"
+      },
+      {
+        "titulo": "Kolloquium",
+        "chave": "coloquio",
+        "url": "/coloquio/"
+      },
+      {
+        "titulo": "Mitglieder",
+        "url": "/membros/"
+      },
+      {
+        "titulo": "Veranstaltungen",
+        "url": "/eventos/"
+      },
+      {
+        "titulo": "Publikationen",
+        "url": "/publicacoes/"
+      }
+    ]
+  }
+}

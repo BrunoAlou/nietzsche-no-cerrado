@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+---
+{# Página traduzida (src/traducoes/<idioma>/). O idioma vem da pasta; os textos fixos, de _data/textos.json. #}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+<div class="container conteudo-pagina">
+  <div class="texto">
+    {{ content | safe }}
+    {% if t.versao_completa %}<p class="aviso-idioma">{{ t.versao_completa }}</p>{% endif %}
+  </div>
+</div>

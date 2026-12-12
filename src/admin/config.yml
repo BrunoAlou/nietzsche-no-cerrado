@@ -272,6 +272,7 @@ collections:
         fields:
           - { name: layout, widget: hidden, default: layouts/grupo.njk }
           - { name: permalink, widget: hidden, default: /o-grupo/ }
+          - { name: chave, widget: hidden, default: grupo }
           - { name: title, label: Título, widget: string }
           - { name: intro, label: Introdução, widget: text }
           - { name: body, label: Texto, widget: markdown }
@@ -299,6 +300,13 @@ collections:
               - { name: modalidade, label: Modalidade, widget: string }
               - { name: link_meet, label: Link fixo do Meet, widget: string, required: false }
           - { name: pagina_ufg, label: Página na UFG, widget: string }
+          - name: lista_emails
+            label: Lista de e-mails para avisos
+            hint: "Link da página de inscrição (por exemplo, um grupo do Google Groups). Vazio: o convite não aparece no site."
+            widget: object
+            fields:
+              - { name: link, label: "Link de inscrição", widget: string, required: false }
+              - { name: texto, label: "Texto do convite", widget: string, required: false, default: "Receber os avisos de eventos por e-mail" }
           - name: redes
             label: Redes sociais do grupo
             hint: "Só aparecem no rodapé e no menu O grupo as que estiverem preenchidas"
@@ -311,3 +319,78 @@ collections:
               - { name: whatsapp, label: "WhatsApp (link do grupo ou do canal)", widget: string, required: false }
               - { name: telegram, label: "Telegram (link)", widget: string, required: false }
               - { name: email, label: "E-mail do grupo (opcional)", widget: string, required: false }
+          - name: medicao
+            label: Medição de acesso
+            hint: "Cloudflare Web Analytics, sem cookies. Ver docs/MANUTENCAO.md. Vazio: nada é medido."
+            widget: object
+            fields:
+              - { name: cloudflare_token, label: "Token do Web Analytics", widget: string, required: false }
+      - name: privacidade
+        label: Página “Privacidade”
+        file: src/paginas/privacidade.md
+        fields:
+          - { name: layout, widget: hidden, default: layouts/pagina.njk }
+          - { name: permalink, widget: hidden, default: /privacidade/ }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Introdução, widget: text }
+          - { name: body, label: Texto, widget: markdown }
+      - name: idiomas
+        label: Idiomas do site
+        file: src/_data/idiomas.json
+        fields:
+          - { name: padrao, widget: hidden, default: pt-BR }
+          - name: lista
+            label: Idiomas
+            hint: "Ative um idioma só quando as páginas dele estiverem revisadas. Ver docs/IDIOMAS.md."
+            widget: list
+            allow_add: false
+            summary: "{{fields.nome}}"
+            fields:
+              - { name: codigo, label: Código, widget: string }
+              - { name: nome, label: Nome, widget: string }
+              - { name: og, widget: hidden }
+              - { name: ativo, label: Publicar este idioma, widget: boolean, default: false }
+      - name: en-o-grupo
+        label: "Em inglês: O grupo"
+        file: src/traducoes/en/o-grupo.md
+        fields:
+          - { name: chave, widget: hidden, default: grupo }
+          - { name: endereco, widget: hidden, default: /en/about/ }
+          - { name: rascunho, label: "Rascunho (não publica)", widget: boolean, default: true }
+          - { name: nota, label: Nota interna, widget: string, required: false }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Introdução, widget: text }
+          - { name: body, label: Texto, widget: markdown }
+      - name: en-coloquio
+        label: "Em inglês: Colóquio"
+        file: src/traducoes/en/coloquio.md
+        fields:
+          - { name: chave, widget: hidden, default: coloquio }
+          - { name: endereco, widget: hidden, default: /en/colloquium/ }
+          - { name: rascunho, label: "Rascunho (não publica)", widget: boolean, default: true }
+          - { name: nota, label: Nota interna, widget: string, required: false }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Introdução, widget: text }
+          - { name: body, label: Texto, widget: markdown }
+      - name: de-o-grupo
+        label: "Em alemão: O grupo"
+        file: src/traducoes/de/o-grupo.md
+        fields:
+          - { name: chave, widget: hidden, default: grupo }
+          - { name: endereco, widget: hidden, default: /de/ueber-uns/ }
+          - { name: rascunho, label: "Rascunho (não publica)", widget: boolean, default: true }
+          - { name: nota, label: Nota interna, widget: string, required: false }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Introdução, widget: text }
+          - { name: body, label: Texto, widget: markdown }
+      - name: de-coloquio
+        label: "Em alemão: Colóquio"
+        file: src/traducoes/de/coloquio.md
+        fields:
+          - { name: chave, widget: hidden, default: coloquio }
+          - { name: endereco, widget: hidden, default: /de/kolloquium/ }
+          - { name: rascunho, label: "Rascunho (não publica)", widget: boolean, default: true }
+          - { name: nota, label: Nota interna, widget: string, required: false }
+          - { name: title, label: Título, widget: string }
+          - { name: intro, label: Introdução, widget: text }
+          - { name: body, label: Texto, widget: markdown }
