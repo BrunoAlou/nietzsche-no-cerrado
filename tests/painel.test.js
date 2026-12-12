@@ -30,7 +30,7 @@ async function assinar(dados, { chave = par.privateKey, kid = "k1", alg = "RS256
 const agora = Math.floor(Date.now() / 1000);
 const valido = { aud: [AUD], iss: `https://${EQUIPE}`, exp: agora + 3600, email: "Editora@Example.ORG" };
 const opcoes = { equipe: EQUIPE, aud: AUD, chaves: [publica] };
-const env = { ACCESS_EQUIPE: EQUIPE, ACCESS_AUD: AUD, GITHUB_TOKEN: "segredo-real" };
+const env = { ACCESS_EQUIPE: EQUIPE, ACCESS_AUD: AUD, GITHUB_TOKEN: "segredo-real", PAINEL_ADMINS: "editora@example.org" };
 
 test("token válido do Access devolve o e-mail", async () => {
   assert.deepEqual(await verificarToken(await assinar(valido), opcoes), { email: "editora@example.org" });

@@ -58,6 +58,43 @@ Os segredos antigos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` não são mais u
 
 `base_url` e `api_root` em `src/admin/config.yml` apontam para `https://nietzschenocerrado.com`.
 
+## Níveis de permissão
+
+Cada e-mail que entra pelo Cloudflare Access recebe um papel (`worker/papeis.js`):
+
+| Papel | Quem é | O que edita |
+|---|---|---|
+| Administrador | e-mails no segredo `PAINEL_ADMINS` | Tudo |
+| Editor | e-mails no segredo `PAINEL_EDITORES` | Novidades, Agenda, Membros, Publicações e Colóquio (sem Páginas e configurações) |
+| Membro | o e-mail do campo "E-mail" de um perfil em `src/membros/` | Só o próprio perfil e a própria foto |
+
+Quem entra pelo Access sem ter papel vê o aviso "Sem acesso ao painel".
+
+**Configurar (uma vez):** em Workers & Pages → nietzsche-no-cerrado → Settings → Variables and Secrets,
+crie como *Secret*:
+
+- `PAINEL_ADMINS`: os e-mails de administrador, separados por vírgula. **Obrigatório**: sem ele,
+  ninguém entra no painel, nem o administrador.
+- `PAINEL_EDITORES`: os e-mails de editor, separados por vírgula (pode ficar sem).
+
+**Para dar acesso a alguém:** inclua o e-mail na política do Access (passo 2 acima) e, se for
+administrador ou editor, no segredo do papel. Um membro não precisa de segredo: basta o e-mail
+dele estar no próprio perfil (campo "E-mail") e na política do Access.
+
+**O que o membro vê:** um item "Meu perfil" com o formulário do perfil dele. E-mail, função,
+ordem e "Exibir no site" ficam escondidos e não podem ser mudados por ele; isso continua com a coordenação.
+
+**Como é garantido:** o menu de cada papel é recortado (o Worker monta o `config.yml` de cada um),
+mas quem decide é o Worker na hora de gravar. Antes de mover o ramo `main` para um commit novo,
+ele compara o `main` com o commit e confere cada arquivo alterado. Para editor e membro, também
+recusa nos textos `.md`:
+
+- `{{`, `{%` e `{#` (o Eleventy rodaria isso como código na publicação);
+- HTML solto e links `javascript:` (poriam script nas páginas do site);
+- campos como `permalink` e `layout` (mudariam o endereço ou o molde da página).
+
+Imagens enviadas por editor e membro só podem ser `.jpg`, `.png`, `.webp`, `.gif`, `.avif` ou `.pdf`.
+
 ## Testar no computador
 
 ```bash

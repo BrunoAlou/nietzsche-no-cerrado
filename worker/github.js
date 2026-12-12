@@ -7,8 +7,17 @@
  * (token "fine-grained" do GitHub, só para este repositório, permissão Contents: read and write).
  *
  * Só passam pedidos sobre o próprio repositório e sobre o usuário.
+ * Quem não é administrador só grava o que o papel permite (conferirGravacao, papeis.js).
  */
-import { quemEsta } from "./acesso.js";
+import {
+  acessoDoPedido,
+  semPapel,
+  arquivoPermitido,
+  precisaConferirTexto,
+  motivoTextoInseguro,
+  campoDaCoordenacaoMudou,
+  PASTA_MEMBROS,
+} from "./papeis.js";
 
 export const PREFIXO = "/api/github";
 const API = "https://api.github.com";
@@ -55,12 +64,92 @@ export function origemAlheia(request, url) {
   return Boolean(site && site !== "same-origin");
 }
 
+function cabecalhosDoGithub(env, accept = "application/vnd.github+json") {
+  return new Headers({
+    Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    Accept: accept,
+    "User-Agent": "nietzsche-no-cerrado-painel",
+    "X-GitHub-Api-Version": "2022-11-28",
+  });
+}
+
+const NEGADO = "Seu nível de acesso no painel não permite essa alteração.";
+
+/**
+ * Gravação de quem não é administrador: confere antes de mandar ao GitHub.
+ * O Decap salva em quatro passos: blobs, árvore e commit (objetos soltos, que não mudam
+ * nada no site) e por fim move o ramo main para o commit novo. É nesse último passo que
+ * comparamos o main atual com o commit novo e conferimos cada arquivo alterado.
+ * Devolve o motivo da recusa, ou null.
+ */
+export async function conferirGravacao({ metodo, caminho, corpo, repo, acesso, env, buscar }) {
+  const base = `/repos/${repo}`;
+  if (!caminho.toLowerCase().startsWith(`${base.toLowerCase()}/`)) return NEGADO;
+  const resto = caminho.slice(base.length);
+  const pedir = (c, accept) => buscar(`${API}${base}${c}`, { headers: cabecalhosDoGithub(env, accept) });
+  let dados = {};
+  try {
+    dados = corpo && corpo.byteLength ? JSON.parse(new TextDecoder().decode(corpo)) : {};
+  } catch {
+    return NEGADO;
+  }
+
+  if (metodo === "POST" && ["/git/blobs", "/git/trees", "/git/commits"].includes(resto)) return null;
+
+  if (metodo === "PATCH" && resto === "/git/refs/heads/main") {
+    if (dados.force) return NEGADO;
+    if (!/^[0-9a-f]{40}$/.test(String(dados.sha))) return NEGADO;
+    const ref = await pedir("/git/ref/heads/main");
+    if (!ref.ok) return "Não foi possível conferir a alteração. Tente de novo.";
+    const atual = (await ref.json())?.object?.sha;
+    const comp = await pedir(`/compare/${atual}...${dados.sha}`);
+    if (!comp.ok) return "Não foi possível conferir a alteração. Tente de novo.";
+    const { status, files = [] } = await comp.json();
+    if (status === "identical") return null;
+    if (status !== "ahead" || files.length >= 300) return NEGADO;
+    for (const arquivo of files) {
+      if (!arquivoPermitido(acesso, arquivo)) return `${NEGADO} (${arquivo.filename})`;
+    }
+    for (const arquivo of files.filter(precisaConferirTexto)) {
+      const partes = arquivo.filename.split("/").map(encodeURIComponent).join("/");
+      const r = await pedir(`/contents/${partes}?ref=${dados.sha}`, "application/vnd.github.raw");
+      if (!r.ok) return "Não foi possível conferir a alteração. Tente de novo.";
+      const texto = await r.text();
+      const motivo = motivoTextoInseguro(texto);
+      if (motivo) return `Não foi possível salvar: ${motivo}.`;
+      if (acesso.papel === "membro" && arquivo.filename.startsWith(`${PASTA_MEMBROS}/`)) {
+        const antes = await pedir(`/contents/${partes}?ref=${atual}`, "application/vnd.github.raw");
+        if (!antes.ok) return "Não foi possível conferir a alteração. Tente de novo.";
+        const campo = campoDaCoordenacaoMudou(await antes.text(), texto);
+        if (campo) return `Não foi possível salvar: o campo "${campo}" só pode ser mudado pela coordenação.`;
+      }
+    }
+    return null;
+  }
+
+  // Excluir pela lista do painel (src/admin/painel.js): só editor, só nas pastas dele.
+  if (metodo === "DELETE" && resto.startsWith("/contents/") && acesso.papel === "editor") {
+    let arquivo;
+    try {
+      arquivo = decodeURIComponent(resto.slice("/contents/".length));
+    } catch {
+      return NEGADO;
+    }
+    if (dados.branch && dados.branch !== "main") return NEGADO;
+    return arquivoPermitido(acesso, { filename: arquivo, status: "removed" }) ? null : NEGADO;
+  }
+
+  return NEGADO;
+}
+
 export async function repassarAoGithub(request, env, opcoes = {}) {
   if (!env.GITHUB_TOKEN || !env.ACCESS_EQUIPE || !env.ACCESS_AUD) {
     return json(501, { message: "Painel ainda não configurado." });
   }
-  const pessoa = await quemEsta(request, env, opcoes);
+  const buscar = opcoes.buscar ?? fetch;
+  const { pessoa, acesso } = await acessoDoPedido(request, env, { ...opcoes, buscar });
   if (!pessoa) return json(401, { message: "Entre com o seu e-mail na tela de acesso." });
+  if (!acesso) return json(403, { message: semPapel(env) });
 
   const url = new URL(request.url);
   if (origemAlheia(request, url)) return json(403, { message: "Origem não permitida." });
@@ -71,21 +160,21 @@ export async function repassarAoGithub(request, env, opcoes = {}) {
   const ehRaiz = caminho.toLowerCase() === `/repos/${repo}`.toLowerCase() || caminho === "/user";
   if (ehRaiz && !["GET", "HEAD"].includes(request.method)) return json(403, { message: "Operação não permitida." });
 
-  const cabecalhos = new Headers({
-    Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-    Accept: request.headers.get("Accept") ?? "application/vnd.github+json",
-    "User-Agent": "nietzsche-no-cerrado-painel",
-    "X-GitHub-Api-Version": "2022-11-28",
-  });
+  const temCorpo = !["GET", "HEAD"].includes(request.method);
+  const corpo = temCorpo ? await request.arrayBuffer() : undefined;
+  if (temCorpo && acesso.papel !== "admin") {
+    const recusa = await conferirGravacao({ metodo: request.method, caminho, corpo, repo, acesso, env, buscar });
+    if (recusa) return json(403, { message: recusa });
+  }
+
+  const cabecalhos = cabecalhosDoGithub(env, request.headers.get("Accept") ?? "application/vnd.github+json");
   const tipo = request.headers.get("Content-Type");
   if (tipo) cabecalhos.set("Content-Type", tipo);
 
-  const temCorpo = !["GET", "HEAD"].includes(request.method);
-  const buscar = opcoes.buscar ?? fetch;
   const resposta = await buscar(`${API}${caminho}${url.search}`, {
     method: request.method,
     headers: cabecalhos,
-    body: temCorpo ? await request.arrayBuffer() : undefined,
+    body: corpo,
   });
 
   const saida = new Headers();

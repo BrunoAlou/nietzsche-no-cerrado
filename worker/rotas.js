@@ -25,7 +25,8 @@ export function slugDoSubdominio(host, dominio) {
 
 /**
  * Decide o que fazer com uma requisição.
- * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "github" }
+ * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "github" | "config" }
+ *   | { tipo: "painel", caminho }
  */
 export function resolverRota(urlTexto, dominio, opcoes = {}) {
   const url = new URL(urlTexto);
@@ -46,7 +47,14 @@ export function resolverRota(urlTexto, dominio, opcoes = {}) {
   }
 
   const slug = slugDoSubdominio(h, dominio);
-  if (!slug) return { tipo: "assets", caminho: url.pathname + url.search };
+  if (!slug) {
+    // O painel muda conforme o papel de quem entra (worker/papeis.js).
+    if (url.pathname === "/admin/config.yml") return { tipo: "config" };
+    if (["/admin", "/admin/", "/admin/index.html"].includes(url.pathname)) {
+      return { tipo: "painel", caminho: url.pathname + url.search };
+    }
+    return { tipo: "assets", caminho: url.pathname + url.search };
+  }
 
   if (url.pathname.startsWith("/assets/") || url.pathname === "/favicon.svg") {
     return { tipo: "assets", caminho: url.pathname + url.search };
