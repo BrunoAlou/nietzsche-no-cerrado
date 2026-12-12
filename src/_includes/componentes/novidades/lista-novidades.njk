@@ -1,8 +1,9 @@
 {#
-  Lista de novidades. Variáveis: itens (coleção), limite (opcional), titulo_secao (opcional)
+  Lista de novidades. Variáveis: itens (coleção), limite (opcional), titulo_secao (opcional),
+  sem_container (opcional: true quando a seção já está dentro de um .container)
 #}
 {% from "componentes/vazio/vazio.njk" import vazio %}
-<section class="novidades container" aria-labelledby="titulo-novidades">
+<section class="novidades{% if not sem_container %} container{% endif %}" aria-labelledby="titulo-novidades">
   {% if titulo_secao %}<h2 id="titulo-novidades" class="secao__titulo">{{ titulo_secao }}</h2>{% endif %}
   {% set lista = itens | limitar(limite) %}
   {% if lista | length %}

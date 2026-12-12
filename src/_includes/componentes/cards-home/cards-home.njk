@@ -1,19 +1,13 @@
 {#
   Cards de acesso rápido da home (protótipo Cerrado Pop):
-  Agenda (amarelo) · Colóquio (verde) · Membros (preto) · Publicações (branco)
+  Eventos (amarelo) · Colóquio (verde) · Membros (preto) · Publicações (branco)
 #}
-{% set proximo = (collections.agenda | proximos(agora)) | first %}
 {% set ultimaEdicao = collections.edicoes | first %}
 <section class="cards-home container" aria-label="Seções do site">
-  <a class="card card--ipe" href="/agenda/">
-    <span class="card__rotulo">Agenda</span>
-    {% if proximo %}
-      <span class="card__titulo">Próximo encontro: {{ proximo.data.title }}</span>
-      <span class="card__texto"><time datetime="{{ proximo.data.quando | iso }}">{{ proximo.data.quando | dataBR }}</time> · {{ proximo.data.local or "on-line" }}</span>
-    {% else %}
-      <span class="card__titulo">Encontros mensais</span>
-      <span class="card__texto">Próxima data em breve · on-line</span>
-    {% endif %}
+  <a class="card card--ipe" href="/eventos/">
+    <span class="card__rotulo">Eventos</span>
+    <span class="card__titulo">Encontros, palestras e colóquios</span>
+    <span class="card__texto">Lista, calendário e filtros</span>
   </a>
   <a class="card card--verde" href="{{ ultimaEdicao.url if ultimaEdicao else '/coloquio/' }}">
     <span class="card__rotulo">Colóquio</span>

@@ -8,10 +8,11 @@
 {%- set eh_home = page.url == "/" -%}
 {%- set eh_membro = page.url.startsWith("/membros/") and nome -%}
 {%- set eh_edicao = page.url.startsWith("/coloquio/") and numero -%}
+{%- set eh_evento = page.url.startsWith("/eventos/") and page.url != "/eventos/" and quando -%}
 {%- set eh_novidade = page.url.startsWith("/novidades/") and page.url != "/novidades/" -%}
 {%- set canonica = page.url | urlCanonica(site) -%}
 {%- set texto_proprio = page.rawInput | resumo(300) if page.inputPath.endsWith(".md") else "" -%}
-{%- set urlsRedes = [] -%}{%- for r in site.redes or [] %}{% set urlsRedes = (urlsRedes.push(r.url), urlsRedes) %}{% endfor -%}
+{%- set urlsRedes = site.redes | urlsDasRedes -%}
 {%- set grupo_id = site.url ~ "/#grupo" -%}
 
 {%- if eh_home -%}
@@ -28,8 +29,10 @@
   {%- set desc = title ~ (": " ~ datas if datas else "") ~ (", " ~ local if local else "") ~ ". Programação, anais e gravações do colóquio do grupo " ~ site.nome ~ "." -%}
 {%- elif eh_novidade -%}
   {%- set desc = texto_proprio or site.descricao -%}
-{%- elif page.url == "/agenda/" -%}
-  {%- set desc = "Agenda do grupo de estudos " ~ site.nome ~ " (Filosofia UFG): " ~ site.encontros.periodicidade | lower ~ ", " ~ site.encontros.modalidade ~ ", com a leitura de cada encontro." -%}
+{%- elif eh_evento -%}
+  {%- set desc = title ~ ": " ~ (categoria | rotuloCategoria) | lower ~ " do grupo " ~ site.nome ~ " em " ~ (quando | dataBR) ~ ((", com " ~ palestrante) if palestrante else "") ~ ". " ~ (resumo or texto_proprio or (local or "On-line")) -%}
+{%- elif page.url == "/eventos/" -%}
+  {%- set desc = "Eventos do grupo de estudos " ~ site.nome ~ " (Filosofia UFG): " ~ site.encontros.periodicidade | lower ~ ", palestras, minicursos e as edições do Colóquio." -%}
 {%- elif page.url == "/novidades/" -%}
   {%- set desc = "Avisos e notícias do grupo de estudos " ~ site.nome ~ " (Filosofia UFG): encontros, colóquios e publicações." -%}
 {%- else -%}
@@ -37,7 +40,7 @@
 {%- endif -%}
 {%- set desc = desc | resumo -%}
 
-{%- set imagem = og_imagem or (cartaz if eh_edicao) or (foto if eh_membro) or site.imagem_padrao -%}
+{%- set imagem = og_imagem or (cartaz if (eh_edicao or eh_evento)) or (foto if eh_membro) or site.imagem_padrao -%}
 {%- set imagem = imagem | urlCanonica(site) -%}
   <title>{{ titulo_seo }}</title>
   <meta name="description" content="{{ desc }}">
@@ -137,20 +140,33 @@
   }) -%}
 {%- endif -%}
 
-{%- if page.url == "/agenda/" -%}
-  {%- for e in collections.agenda | proximos(agora) | limitar(10) -%}
-    {%- set _ = grafo.push({
+{%- macro eventoLd(nome, inicio, fim, local, link, url, descricao, palestrante, imagem) -%}
+{%- set online = (local or "On-line") | lower | replace("-", "") == "online" -%}
+{%- set _ = grafo.push({
       "@type": "Event",
-      "name": e.data.title,
-      "description": (e.content | resumo) or (site.encontros.periodicidade ~ " do grupo " ~ site.nome ~ "."),
-      "startDate": e.data.quando | isoData,
+      "name": nome,
+      "description": descricao or (site.encontros.periodicidade ~ " do grupo " ~ site.nome ~ "."),
+      "startDate": inicio | isoData,
+      "endDate": (fim | isoData) if fim,
       "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode" if (e.data.local or "On-line") | lower | replace("-", "") == "online" else "https://schema.org/OfflineEventAttendanceMode",
-      "location": { "@type": "VirtualLocation", "url": e.data.link or canonica } if (e.data.local or "On-line") | lower | replace("-", "") == "online" else { "@type": "Place", "name": e.data.local, "address": "Goiânia, GO, Brasil" },
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode" if online else "https://schema.org/OfflineEventAttendanceMode",
+      "location": { "@type": "VirtualLocation", "url": link or url } if online else { "@type": "Place", "name": local, "address": "Goiânia, GO, Brasil" },
+      "performer": { "@type": "Person", "name": palestrante } if palestrante,
+      "image": (imagem | urlCanonica(site)) if imagem,
       "organizer": { "@id": grupo_id },
       "isAccessibleForFree": true,
-      "url": canonica
+      "inLanguage": site.idioma,
+      "url": url
     }) -%}
+{%- endmacro -%}
+
+{%- if eh_evento -%}
+  {{- eventoLd(title, quando, fim, local, link, canonica, desc, palestrante, cartaz) -}}
+{%- endif -%}
+
+{%- if page.url == "/eventos/" -%}
+  {%- for e in collections.agendaEventos | proximos(agora) | limitar(10) -%}
+    {%- if not e.edicao %}{{- eventoLd(e.titulo, e.quando, e.fim, e.local, e.link, e.url | urlCanonica(site), e.resumo, e.palestrante, "") -}}{% endif -%}
   {%- endfor -%}
 {%- endif %}
   <script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": grafo } | jsonLd | safe }}</script>

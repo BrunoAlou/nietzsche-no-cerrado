@@ -1,5 +1,5 @@
 ---
-layout: layouts/pagina.njk
+layout: layouts/grupo.njk
 title: O grupo
 intro: Grupo de estudos da Faculdade de Filosofia da UFG dedicado à obra de Friedrich Nietzsche, seus interlocutores e sua recepção.
 permalink: /o-grupo/
@@ -10,7 +10,7 @@ O **Nietzsche no Cerrado** reúne, desde 2016, professores, pesquisadores e estu
 
 ## Encontros
 
-Os encontros são mensais e acontecem on-line, pelo Google Meet, na sala [meet.google.com/bne-bgro-fui](https://meet.google.com/bne-bgro-fui). A cada encontro o grupo lê e discute uma obra ou um trecho previamente combinado. As próximas datas ficam na [Agenda](/agenda/).
+Os encontros são mensais e acontecem on-line, pelo Google Meet, na sala [meet.google.com/bne-bgro-fui](https://meet.google.com/bne-bgro-fui). A cada encontro o grupo lê e discute uma obra ou um trecho previamente combinado. As próximas datas ficam em [Eventos](/eventos/).
 
 ## Colóquio
 

@@ -1,21 +1,53 @@
 ---
 layout: layouts/base.njk
 title: Publicações
-intro: Artigos, livros, capítulos e anais produzidos pelos membros do grupo.
+intro: Artigos, livros, capítulos, traduções e anais produzidos pelos membros do grupo.
 permalink: /publicacoes/
 ---
 {% from "componentes/vazio/vazio.njk" import vazio %}
 {% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
-<div class="container">
-  {% if collections.publicacoes | length %}
-    {% for grupo in collections.publicacoes | agruparPor("data.ano") %}
-    <section class="publicacoes__ano" aria-labelledby="ano-{{ grupo.chave | slugify }}">
-      <h2 id="ano-{{ grupo.chave | slugify }}" class="secao__titulo">{{ grupo.chave }}</h2>
-      <ul class="lista-publicacoes">
-        {% for pub in grupo.itens %}{% include "componentes/publicacoes/item-publicacao.njk" %}{% endfor %}
-      </ul>
-    </section>
-    {% endfor %}
+{% set pubs = collections.publicacoes %}
+<div class="container" data-publicacoes>
+  {% if pubs | length %}
+  <form class="filtros" data-pub-filtros hidden role="search" aria-label="Filtrar publicações" onsubmit="return false">
+    <div class="filtros__campos">
+      <label class="filtros__campo filtros__campo--busca">Buscar por título ou autor
+        <input type="search" data-pub-busca autocomplete="off" placeholder="Ex.: perspectivismo, Spir">
+      </label>
+      <label class="filtros__campo">Ano
+        <select data-pub-filtro="ano">
+          <option value="">Todos</option>
+          {% for a in pubs | anosDe %}<option value="{{ a }}">{{ a }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="filtros__campo">Categoria
+        <select data-pub-filtro="categoria">
+          <option value="">Todas</option>
+          {% for t in pubs | tiposPresentes %}<option value="{{ t.chave }}">{{ t.rotulo }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="filtros__campo">Membro
+        <select data-pub-filtro="membro">
+          <option value="">Todos</option>
+          {% for m in collections.membros | membrosComPublicacoes(pubs) %}<option value="{{ m.page.fileSlug }}">{{ m.data.nome }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+  </form>
+  <p class="filtros__resultado" aria-live="polite" data-pub-resultado></p>
+
+  {% for grupo in pubs | agruparPor("data.ano") %}
+  <section class="publicacoes__ano" aria-labelledby="ano-{{ grupo.chave | slugify }}" data-pub-grupo>
+    <h2 id="ano-{{ grupo.chave | slugify }}" class="secao__titulo">{{ grupo.chave }}</h2>
+    <ul class="lista-publicacoes">
+      {% for pub in grupo.itens %}{% include "componentes/publicacoes/item-publicacao.njk" %}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <div hidden data-pub-vazio>
+    {{ vazio("Nenhuma publicação com esses filtros.", "Tente outra palavra ou limpe os filtros.") }}
+  </div>
+  <script src="/assets/js/publicacoes.js" defer></script>
   {% else %}
     {{ vazio("Nenhuma publicação cadastrada ainda.", "A produção dos membros será organizada aqui por ano, com links para os textos.") }}
   {% endif %}

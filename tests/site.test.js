@@ -24,7 +24,7 @@ before(() => {
 });
 
 const PAGINAS = [
-  "index.html", "o-grupo/index.html", "membros/index.html", "agenda/index.html",
+  "index.html", "o-grupo/index.html", "membros/index.html", "eventos/index.html", "eventos.ics",
   "coloquio/index.html", "publicacoes/index.html", "novidades/index.html", "404.html",
   "admin/index.html", "admin/config.yml", "assets/css/site.css",
 ];
@@ -68,7 +68,7 @@ test("seções sem conteúdo mostram estado vazio", () => {
   if (!readdirSync("src/publicacoes").some((f) => f.endsWith(".md"))) {
     assert.match(ler("publicacoes/index.html"), /data-vazio/);
   }
-  assert.match(ler("agenda/index.html"), /data-agenda-vazia/);
+  assert.match(ler("eventos/index.html"), /data-eventos-vazio/);
 });
 
 test("toda página tem idioma, título, um h1 e imagens com alt", () => {

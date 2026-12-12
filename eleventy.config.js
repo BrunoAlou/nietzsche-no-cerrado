@@ -1,5 +1,6 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import * as filtros from "./src/_config/filtros.js";
+import * as eventos from "./src/_config/eventos.js";
 
 /**
  * Configuração do Eleventy.
@@ -17,16 +18,18 @@ export default function (eleventyConfig) {
   // Arquivos de verificação de buscadores (Bing Webmaster Tools etc.), servidos na raiz
   eleventyConfig.addPassthroughCopy({ "src/assets/verificacao/*": "/" });
 
-  for (const [nome, fn] of Object.entries(filtros)) {
-    if (typeof fn === "function") eleventyConfig.addFilter(nome, fn);
+  for (const modulo of [filtros, eventos]) {
+    for (const [nome, fn] of Object.entries(modulo)) {
+      if (typeof fn === "function") eleventyConfig.addFilter(nome, fn);
+    }
   }
   eleventyConfig.addFilter("markdown", (texto = "") => md.render(String(texto)));
 
   // Coleções (cada pasta de conteúdo vira uma coleção)
   const pasta = (glob) => (api) => api.getFilteredByGlob(glob);
   eleventyConfig.addCollection("membros", (api) => filtros.ordenarMembros(pasta("src/membros/*.md")(api)));
-  eleventyConfig.addCollection("agenda", (api) =>
-    pasta("src/agenda/*.md")(api).sort((a, b) => new Date(a.data.quando) - new Date(b.data.quando))
+  eleventyConfig.addCollection("eventos", (api) =>
+    pasta("src/eventos/*.md")(api).sort((a, b) => new Date(a.data.quando) - new Date(b.data.quando))
   );
   eleventyConfig.addCollection("edicoes", (api) =>
     pasta("src/coloquio/edicoes/*.md")(api).sort((a, b) => b.data.numero - a.data.numero)
@@ -36,6 +39,11 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addCollection("novidades", (api) =>
     pasta("src/novidades/*.md")(api).sort((a, b) => b.date - a.date)
+  );
+
+  // Eventos cadastrados + edições do Colóquio, numa lista única (src/_config/eventos.js)
+  eleventyConfig.addCollection("agendaEventos", (api) =>
+    eventos.juntarEventos(pasta("src/eventos/*.md")(api), pasta("src/coloquio/edicoes/*.md")(api))
   );
 
   // Momento do build (usado para separar encontros futuros e passados)

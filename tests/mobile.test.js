@@ -13,7 +13,7 @@ let chromium;
 try { ({ chromium } = await import("playwright")); } catch { chromium = null; }
 const pular = chromium ? false : "Playwright não instalado";
 
-const PAGINAS = ["/", "/o-grupo/", "/membros/", "/membros/ricardo-dalla-vecchia/", "/agenda/", "/coloquio/", "/coloquio/v-2026/", "/publicacoes/", "/novidades/"];
+const PAGINAS = ["/", "/o-grupo/", "/membros/", "/membros/ricardo-dalla-vecchia/", "/eventos/", "/coloquio/", "/coloquio/v-2026/", "/publicacoes/", "/novidades/"];
 const TIPOS = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg" };
 let servidor, base, navegador;
 

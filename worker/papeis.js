@@ -17,7 +17,7 @@
  */
 import { quemEsta } from "./acesso.js";
 
-export const PASTAS_EDITOR = ["src/novidades", "src/agenda", "src/membros", "src/publicacoes", "src/coloquio/edicoes"];
+export const PASTAS_EDITOR = ["src/novidades", "src/eventos", "src/membros", "src/publicacoes", "src/coloquio/edicoes"];
 export const MIDIAS_EDITOR = ["src/assets/img/uploads", "src/assets/img/membros", "src/assets/img/coloquios"];
 export const PASTA_MEMBROS = "src/membros";
 export const MIDIA_MEMBRO = "src/assets/img/membros";

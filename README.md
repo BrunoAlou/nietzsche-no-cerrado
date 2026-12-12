@@ -29,7 +29,7 @@ Para só publicar se os testes passarem, use `npm test && npm run build` como bu
 | Início | `/` | banners, cards, novidades |
 | O grupo | `/o-grupo/` | `src/paginas/o-grupo.md` |
 | Membros | `/membros/` e `/membros/<nome>/` | `src/membros/` |
-| Agenda | `/agenda/` | `src/agenda/` |
+| Eventos | `/eventos/` (o antigo `/agenda/` redireciona) e o feed `/eventos.ics` | `src/eventos/` |
 | Colóquio | `/coloquio/` e `/coloquio/<edição>/` | `src/coloquio/edicoes/` |
 | Publicações | `/publicacoes/` | `src/publicacoes/` |
 | Novidades | `/novidades/` | `src/novidades/` |

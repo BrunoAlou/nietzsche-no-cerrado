@@ -1,0 +1,90 @@
+---
+layout: layouts/base.njk
+title: Eventos
+intro: Encontros mensais, palestras, minicursos, defesas e as edições do Colóquio Nietzsche no Cerrado.
+permalink: /eventos/
+---
+{#
+  Lista de eventos no modelo do IFILNOVA: Próximos e Anteriores, filtros por ano,
+  categoria e série, e calendário mensal (assets/js/eventos.js). Sem JavaScript
+  a lista aparece inteira, sem filtros.
+#}
+{% from "componentes/vazio/vazio.njk" import vazio %}
+{% include "componentes/cabecalho-pagina/cabecalho-pagina.njk" %}
+{% set todos = collections.agendaEventos %}
+{% set futuros = todos | proximos(agora) %}
+{% set anteriores = todos | passados(agora) %}
+{% set feed = "webcal://" ~ site.dominio ~ "/eventos.ics" %}
+<div class="container agenda" data-eventos>
+  {% if todos | length %}
+  <div class="filtros" data-filtros hidden>
+    <div class="filtros__campos">
+      <label class="filtros__campo">Ano
+        <select data-filtro="ano">
+          <option value="">Todos</option>
+          {% for a in todos | opcoesDe("ano") %}<option value="{{ a }}">{{ a }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="filtros__campo">Categoria
+        <select data-filtro="categoria">
+          <option value="">Todas</option>
+          {% for c in todos | opcoesDe("categoria") %}<option value="{{ c }}">{{ c | rotuloCategoria }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="filtros__campo">Série
+        <select data-filtro="serie">
+          <option value="">Todas</option>
+          {% for s in todos | opcoesDe("serie") %}<option value="{{ s }}">{{ s | rotuloSerie }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="filtros__vista" role="group" aria-label="Forma de exibir">
+      <button type="button" class="filtros__botao" aria-pressed="true" data-vista="lista">Lista</button>
+      <button type="button" class="filtros__botao" aria-pressed="false" data-vista="calendario">Calendário</button>
+    </div>
+  </div>
+  <p class="filtros__resultado" aria-live="polite" data-filtros-resultado></p>
+  {% endif %}
+
+  <div data-vista-lista>
+    <section aria-labelledby="t-proximos" data-eventos-secao>
+      <h2 id="t-proximos" class="secao__titulo">Próximos eventos</h2>
+      {% if futuros | length %}
+      <ol class="lista-agenda" data-eventos-futuros>
+        {% for item in futuros %}{% include "componentes/eventos/item-evento.njk" %}{% endfor %}
+      </ol>
+      {% endif %}
+      <div {% if futuros | length %}hidden {% endif %}data-eventos-vazio>
+        {{ vazio("Nenhum evento agendado no momento.", "As próximas datas são anunciadas aqui e nas Novidades.") }}
+      </div>
+      {% if site.encontros.link_meet %}
+      <p><a class="botao" href="{{ site.encontros.link_meet }}">Entrar na sala do Meet</a></p>
+      {% endif %}
+    </section>
+
+    {% if anteriores | length %}
+    <section aria-labelledby="t-anteriores" data-eventos-secao>
+      <h2 id="t-anteriores" class="secao__titulo">Eventos anteriores</h2>
+      <ol class="lista-agenda lista-agenda--passados" data-eventos-passados>
+        {% for item in anteriores %}{% include "componentes/eventos/item-evento.njk" %}{% endfor %}
+      </ol>
+      <div hidden data-eventos-vazio>{{ vazio("Nenhum evento anterior com esses filtros.") }}</div>
+    </section>
+    {% endif %}
+  </div>
+
+  <section class="calendario" aria-labelledby="t-calendario" data-vista-calendario hidden>
+    <h2 id="t-calendario" class="visualmente-oculto">Calendário</h2>
+  </section>
+
+  <section class="assinar" aria-labelledby="t-assinar">
+    <h2 id="t-assinar" class="secao__titulo">Receber os eventos no seu calendário</h2>
+    <p>O calendário do grupo funciona no Google Agenda, no Apple Calendário e no Outlook. Depois de assinar, os eventos novos aparecem sozinhos.</p>
+    <ul class="lista-links">
+      <li><a href="https://calendar.google.com/calendar/r?cid={{ feed | urlencode }}">Assinar no Google Agenda</a></li>
+      <li><a href="{{ feed }}">Assinar no Apple Calendário ou no Outlook</a></li>
+      <li><a href="/eventos.ics">Baixar o arquivo do calendário (.ics)</a></li>
+    </ul>
+  </section>
+</div>
+<script src="/assets/js/eventos.js" defer></script>

@@ -1,0 +1,14 @@
+{# Um evento na lista de Eventos. Variável: item (de collections.agendaEventos, ver src/_config/eventos.js) #}
+<li class="item-agenda" data-quando="{{ item.quando | iso }}" data-dia="{{ item.quando | diaLocal }}" data-ano="{{ item.ano }}" data-categoria="{{ item.categoria }}" data-serie="{{ item.serie }}">
+  <time class="item-agenda__data" datetime="{{ item.quando | iso }}">
+    <span class="item-agenda__dia">{{ item.quando | dataCurta }}</span>
+    {% if item.quando | hora %}<span class="item-agenda__hora">{{ item.quando | hora }}</span>{% endif %}
+  </time>
+  <div class="item-agenda__corpo">
+    <p class="item-agenda__tipo">{{ item.categoria | rotuloCategoria }}{% if item.serie | rotuloSerie and item.categoria != "coloquio" %}<span class="item-agenda__serie"> · {{ item.serie | rotuloSerie }}</span>{% endif %}</p>
+    <h3 class="item-agenda__titulo"><a href="{{ item.url }}" data-evento-titulo>{{ item.titulo }}</a></h3>
+    {% if item.palestrante %}<p class="item-agenda__leitura">Com {{ item.palestrante }}</p>{% endif %}
+    {% if item.leitura %}<p class="item-agenda__leitura">Leitura: {{ item.leitura }}</p>{% endif %}
+    {% if item.local %}<p class="item-agenda__local">{{ item.local }}</p>{% endif %}
+  </div>
+</li>

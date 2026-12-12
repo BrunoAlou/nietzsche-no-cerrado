@@ -41,6 +41,20 @@ export function dataCurta(valor) {
   return `${Number(partes.day)} ${MESES[Number(partes.month) - 1]} ${partes.year}`;
 }
 
+/** terça-feira, 10 de março de 2027 */
+export function dataPorExtenso(valor) {
+  const d = paraData(valor);
+  if (isNaN(d)) return valor ?? "";
+  return d.toLocaleDateString("pt-BR", { timeZone: fusoPara(d), weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+
+/** Dia no calendário de Brasília (ou o dia informado, se não há horário): 2027-03-10 */
+export function diaLocal(valor) {
+  const d = paraData(valor);
+  if (isNaN(d)) return "";
+  return new Intl.DateTimeFormat("en-CA", { timeZone: fusoPara(d), year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+
 /** 19h30 */
 export function hora(valor) {
   const d = paraData(valor);
@@ -110,16 +124,18 @@ export const ROTULO_FUNCAO = {
 export const funcao = (chave) => ROTULO_FUNCAO[chave] ?? "";
 
 export const ROTULO_TIPO = {
-  artigo: "Artigo",
+  artigo: "Artigo em periódico",
   livro: "Livro",
   capitulo: "Capítulo de livro",
-  anais: "Anais",
+  organizacao: "Organização de livro ou dossiê",
   traducao: "Tradução",
+  resenha: "Resenha",
+  anais: "Anais",
   dissertacao: "Dissertação",
   tese: "Tese",
-  outro: "Outro",
+  outro: "Outros",
 };
-export const tipoPublicacao = (chave) => ROTULO_TIPO[chave] ?? "Outro";
+export const tipoPublicacao = (chave) => ROTULO_TIPO[chave] ?? ROTULO_TIPO.outro;
 
 /** Iniciais para o avatar quando não há foto: primeira e última palavra */
 export function iniciais(nome = "") {
@@ -221,4 +237,109 @@ export function resumo(texto = "", max = 160) {
   if (limpo.length <= max) return limpo;
   const corte = limpo.slice(0, max - 1);
   return `${corte.slice(0, corte.lastIndexOf(" ") > 40 ? corte.lastIndexOf(" ") : corte.length)}…`;
+}
+
+/* ---------- Redes sociais ---------- */
+
+/** Redes previstas no painel, na ordem em que aparecem no site */
+export const REDES = [
+  ["instagram", "Instagram"],
+  ["youtube", "YouTube"],
+  ["facebook", "Facebook"],
+  ["academia", "Academia.edu"],
+  ["whatsapp", "WhatsApp"],
+  ["telegram", "Telegram"],
+  ["email", "E-mail"],
+];
+
+/** Endereço seguro para um link: só http(s) e e-mail */
+function enderecoDaRede(chave, valor) {
+  const v = String(valor ?? "").trim();
+  if (!v) return "";
+  if (chave === "email" || /^mailto:/i.test(v)) {
+    const email = v.replace(/^mailto:/i, "");
+    return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email) ? `mailto:${email}` : "";
+  }
+  return /^https?:\/\/[^\s<>"]+$/i.test(v) ? v : "";
+}
+
+/**
+ * Redes preenchidas em "Dados do site": [{ chave, nome, url }].
+ * Aceita o formato novo (um campo por rede) e o antigo (lista de { nome, url }).
+ */
+export function listaRedes(redes = {}) {
+  if (Array.isArray(redes)) {
+    return redes
+      .map((r) => {
+        const achada = REDES.find(([, nome]) => nome.toLowerCase() === String(r?.nome ?? "").trim().toLowerCase());
+        const chave = achada ? achada[0] : "outro";
+        return { chave, nome: r?.nome ?? "", url: enderecoDaRede(chave, r?.url) };
+      })
+      .filter((r) => r.nome && r.url);
+  }
+  return REDES.map(([chave, nome]) => ({ chave, nome, url: enderecoDaRede(chave, redes?.[chave]) })).filter((r) => r.url);
+}
+
+/** Links das redes para os dados estruturados (sem e-mail) */
+export const urlsDasRedes = (redes) => listaRedes(redes).filter((r) => r.chave !== "email").map((r) => r.url);
+
+/* ---------- Publicações ---------- */
+
+/** Texto sem acentos e em minúsculas, para a busca do navegador */
+export function textoBusca(partes = []) {
+  return (Array.isArray(partes) ? partes : [partes])
+    .filter(Boolean)
+    .join(" ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Autores de uma publicação, na ordem do campo `autores` (por extenso).
+ * Quem é membro ganha o link do perfil; membros ligados e ausentes da lista entram no fim.
+ */
+export function autoresDa(pub, membros = []) {
+  const d = pub?.data ?? {};
+  const porSlug = new Map(membros.map((m) => [m.page?.fileSlug ?? m.data?.slug, m]));
+  const ligados = (d.membros ?? []).map((s) => porSlug.get(s)).filter(Boolean);
+  const chave = (nome) => textoBusca(nome);
+  const lista = (d.autores ?? []).filter(Boolean).map((nome) => {
+    const membro = ligados.find((m) => chave(m.data?.nome) === chave(nome));
+    return { nome, url: membro?.url ?? "" };
+  });
+  for (const m of ligados) {
+    if (!lista.some((a) => chave(a.nome) === chave(m.data?.nome))) lista.push({ nome: m.data?.nome, url: m.url });
+  }
+  return lista;
+}
+
+/** Link do DOI (aceita "10.xxx/yyy" ou o endereço completo) */
+export function linkDoi(doi = "") {
+  const v = String(doi).trim();
+  if (!v) return "";
+  if (/^https?:\/\//i.test(v)) return v;
+  return `https://doi.org/${v.replace(/^doi:\s*/i, "")}`;
+}
+
+/** Categorias presentes, na ordem do painel: [{ chave, rotulo }] */
+export function tiposPresentes(pubs = []) {
+  const usados = new Set(pubs.map((p) => p.data?.tipo || "outro"));
+  return Object.keys(ROTULO_TIPO).filter((k) => usados.has(k)).map((k) => ({ chave: k, rotulo: ROTULO_TIPO[k] }));
+}
+
+/** Anos presentes, do mais recente ao mais antigo */
+export const anosDe = (pubs = []) =>
+  [...new Set(pubs.map((p) => p.data?.ano).filter(Boolean).map(String))].sort((a, b) => b.localeCompare(a));
+
+/** Membros que têm ao menos uma publicação ligada */
+export const membrosComPublicacoes = (membros = [], pubs = []) =>
+  membros.filter((m) => pubs.some((p) => (p.data?.membros ?? []).includes(m.page?.fileSlug ?? m.data?.slug)));
+
+/** Texto de busca de uma publicação: título, autores, onde saiu e referência */
+export function buscaDaPublicacao(pub, membros = []) {
+  const d = pub?.data ?? {};
+  return textoBusca([d.title, ...autoresDa(pub, membros).map((a) => a.nome), d.veiculo, d.referencia, d.ano]);
 }

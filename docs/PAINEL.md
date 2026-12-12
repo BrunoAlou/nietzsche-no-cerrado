@@ -8,7 +8,7 @@ no GitHub, e o Cloudflare publica o site de novo em cerca de um minuto.
 | Menu | O que é | Arquivos |
 |---|---|---|
 | Novidades | Anúncios da home | `src/novidades/` |
-| Agenda | Encontros e eventos | `src/agenda/` |
+| Eventos | Encontros, palestras, minicursos, defesas e lançamentos | `src/eventos/` |
 | Membros | Perfis (foto, bio, Lattes) | `src/membros/` |
 | Publicações | Produção dos membros | `src/publicacoes/` |
 | Colóquio | Edições, programação, anais, gravações | `src/coloquio/edicoes/` |
@@ -65,7 +65,7 @@ Cada e-mail que entra pelo Cloudflare Access recebe um papel (`worker/papeis.js`
 | Papel | Quem é | O que edita |
 |---|---|---|
 | Administrador | e-mails no segredo `PAINEL_ADMINS` | Tudo |
-| Editor | e-mails no segredo `PAINEL_EDITORES` | Novidades, Agenda, Membros, Publicações e Colóquio (sem Páginas e configurações) |
+| Editor | e-mails no segredo `PAINEL_EDITORES` | Novidades, Eventos, Membros, Publicações e Colóquio (sem Páginas e configurações) |
 | Membro | o e-mail do campo "E-mail" de um perfil em `src/membros/` | Só o próprio perfil e a própria foto |
 
 Quem entra pelo Access sem ter papel vê o aviso "Sem acesso ao painel".
@@ -111,3 +111,9 @@ npm run dev           # em outro; abra http://localhost:8080/admin
 - Cada item da lista ganha um ícone de editar e um de excluir. A exclusão pede confirmação e apaga o arquivo pela mesma ponte do painel (`/api/github`), com a mensagem "Painel: remove …".
 
 Os nomes de classe usados no CSS e no script (`e1d2l9mo…`, `effeus4…`, `efqlgsg1`) são do Decap 3.19.0. Ao trocar a versão do Decap, confira se eles continuam iguais. As pastas das coleções em `painel.js` precisam acompanhar o `config.yml`; o teste `tests/painel.test.js` avisa se divergirem.
+
+## Redes sociais, eventos e publicações (dez/2026)
+
+- **Redes sociais**: em Configurações > Dados do site > Redes sociais do grupo há um campo para cada rede (Instagram, YouTube, Facebook, Academia.edu, WhatsApp, Telegram, e-mail). Só as preenchidas aparecem, com ícone, no rodapé e no menu O grupo.
+- **Eventos**: cada evento ganha página própria, entra na lista com filtros, no calendário mensal, no feed `/eventos.ics` (assinável no Google Agenda, Apple e Outlook) e nos próximos eventos da home. As edições do Colóquio entram sozinhas, a partir da coleção Colóquio.
+- **Publicações**: categoria, onde saiu, autores (com quem é de fora do grupo), DOI e acesso aberto. A página tem busca e filtros por ano, categoria e membro. Para importar da planilha, veja `scripts/importar-publicacoes.mjs`.

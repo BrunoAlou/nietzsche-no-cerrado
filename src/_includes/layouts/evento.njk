@@ -1,0 +1,79 @@
+---
+layout: layouts/base.njk
+---
+{#
+  Página de um evento (src/eventos/*.md), no modelo do IFILNOVA:
+  data, horário, local, categoria, série, palestrante, resumo, cartaz e setas para os vizinhos.
+#}
+{% set ev = collections.agendaEventos | eventoPorUrl(page.url) %}
+{% set serie_rotulo = ev.serie | rotuloSerie if ev else "" %}
+{% set online = (local or "On-line") | lower | replace("-", "") == "online" %}
+{% set ja_foi = ev and ev.quando < agora %}
+<header class="cabecalho-pagina">
+  <div class="container">
+    <p class="cabecalho-pagina__rotulo">{{ (ev.categoria if ev else categoria) | rotuloCategoria }}{% if serie_rotulo %} · {{ serie_rotulo }}{% endif %}</p>
+    <h1 class="cabecalho-pagina__titulo">{{ title }}</h1>
+    {% if palestrante %}<p class="cabecalho-pagina__intro">Com {{ palestrante }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="container evento">
+  <div class="evento__principal">
+    <dl class="ficha">
+      <dt>Data</dt>
+      <dd><time datetime="{{ quando | iso }}">{{ quando | dataPorExtenso }}</time></dd>
+      {% if quando | hora %}
+      <dt>Horário</dt>
+      <dd>{{ quando | hora }}{% if fim and fim | hora %} às {{ fim | hora }}{% endif %} (horário de Brasília)</dd>
+      {% endif %}
+      <dt>Local</dt>
+      <dd>{{ local or "On-line" }}</dd>
+      {% if leitura %}<dt>Leitura</dt><dd>{{ leitura }}</dd>{% endif %}
+    </dl>
+
+    {% if ja_foi %}
+    <p class="evento__aviso">Este evento já aconteceu.</p>
+    {% else %}
+    {%- set sala = link or (site.encontros.link_meet if online and (categoria or "encontro") == "encontro") -%}
+    {% if sala or inscricao %}
+    <p class="evento__acoes">
+      {% if sala %}<a class="botao" href="{{ sala }}">{{ "Entrar na sala" if online else "Ver o local" }}</a>{% endif %}
+      {% if inscricao %}<a class="botao botao--claro" href="{{ inscricao }}">Fazer inscrição</a>{% endif %}
+    </p>
+    {% endif %}
+    {% if ev %}
+    <ul class="lista-links evento__calendario">
+      <li><a href="{{ ev | linkGoogleAgenda(site) }}">Adicionar ao Google Agenda</a></li>
+      <li><a href="/eventos.ics">Assinar o calendário do grupo (.ics)</a></li>
+    </ul>
+    {% endif %}
+    {% endif %}
+
+    {% if content | striptags | trim %}
+    <h2 class="secao__titulo">Sobre o evento</h2>
+    <div class="texto">{{ content | safe }}</div>
+    {% elif resumo %}
+    <h2 class="secao__titulo">Sobre o evento</h2>
+    <p class="texto">{{ resumo }}</p>
+    {% endif %}
+
+    {% if palestrante and palestrante_bio %}
+    <h2 class="secao__titulo">Quem fala</h2>
+    <p class="texto"><strong>{{ palestrante }}</strong>. {{ palestrante_bio }}</p>
+    {% endif %}
+  </div>
+
+  {% if cartaz %}
+  <figure class="evento__cartaz">
+    <img src="{{ cartaz }}" alt="{{ cartaz_alt or ('Cartaz de ' ~ title) }}" loading="lazy">
+  </figure>
+  {% endif %}
+
+  {% set anterior = collections.eventos | getPreviousCollectionItem(page) %}
+  {% set seguinte = collections.eventos | getNextCollectionItem(page) %}
+  <nav class="evento__vizinhos" aria-label="Outros eventos">
+    {% if anterior %}<a class="link-seta link-seta--voltar" href="{{ anterior.url }}">Anterior: {{ anterior.data.title }}</a>{% endif %}
+    {% if seguinte %}<a class="link-seta" href="{{ seguinte.url }}">Próximo: {{ seguinte.data.title }}</a>{% endif %}
+    <a class="link-seta" href="/eventos/">Todos os eventos</a>
+  </nav>
+</div>

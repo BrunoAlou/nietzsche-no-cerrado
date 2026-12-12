@@ -19,7 +19,7 @@ Dados estruturados por página:
 - edição do colóquio: `Event` (datas, local, cartaz)
 - perfil de membro: `Person` (Lattes, ORCID, site pessoal, temas)
 - novidade: `NewsArticle`
-- agenda: `Event` para cada encontro futuro
+- eventos: `Event` na página de cada evento e na lista de Eventos (os próximos)
 
 Tudo vem de `src/_data/site.json` e do conteúdo das páginas. Campos de busca em
 `site.json`:
@@ -62,5 +62,5 @@ Para esconder uma página do Google: `indexar: false` no front matter.
   página da UFG e coordenador; colocar o link em `perfis`.
 - Publicar a programação, os anais e as gravações dos colóquios no próprio
   site (texto, não só imagem ou PDF). É o conteúdo que outros sites citam.
-- Manter a agenda e as novidades atualizadas: conteúdo novo faz o Google
+- Manter os eventos e as novidades atualizadas: conteúdo novo faz o Google
   voltar com mais frequência.

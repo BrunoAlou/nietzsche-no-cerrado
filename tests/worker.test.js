@@ -18,7 +18,7 @@ test("slugDoSubdominio reconhece membros e ignora o resto", () => {
 });
 
 test("resolverRota: domínio principal serve arquivos normalmente", () => {
-  assert.deepEqual(resolverRota(`https://${D}/agenda/`, D), { tipo: "assets", caminho: "/agenda/" });
+  assert.deepEqual(resolverRota(`https://${D}/eventos/`, D), { tipo: "assets", caminho: "/eventos/" });
   assert.deepEqual(resolverRota("https://x.workers.dev/membros/ana/", D), { tipo: "assets", caminho: "/membros/ana/" });
 });
 
@@ -65,7 +65,7 @@ test("resolverRota: workers.dev só redireciona para o domínio quando ligado", 
   assert.deepEqual(resolverRota(W, D, { redirecionarWorkersDev: true }), {
     tipo: "redirecionar", url: `https://${D}/coloquio/v-2026/?a=1`, status: 301,
   });
-  assert.equal(resolverRota(`https://${D}/agenda/`, D, { redirecionarWorkersDev: true }).tipo, "assets");
+  assert.equal(resolverRota(`https://${D}/eventos/`, D, { redirecionarWorkersDev: true }).tipo, "assets");
 });
 
 test("cabeçalhos de segurança: painel nunca abre dentro de outro site", () => {
@@ -78,4 +78,13 @@ test("cabeçalhos de segurança: painel nunca abre dentro de outro site", () => 
   const redir = comCabecalhos(Response.redirect("https://exemplo.test/", 301), "/x");
   assert.equal(redir.status, 301);
   assert.equal(redir.headers.get("Location"), "https://exemplo.test/");
+});
+
+test("resolverRota: a antiga Agenda leva para Eventos", () => {
+  for (const caminho of ["/agenda", "/agenda/"]) {
+    assert.deepEqual(resolverRota(`https://${D}${caminho}?ano=2027`, D), {
+      tipo: "redirecionar", url: `https://${D}/eventos/?ano=2027`, status: 301,
+    });
+  }
+  assert.equal(resolverRota(`https://${D}/agenda/velho/`, D).tipo, "assets");
 });
