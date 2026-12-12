@@ -104,9 +104,10 @@ export async function conferirGravacao({ metodo, caminho, corpo, repo, acesso, e
     const atual = (await ref.json())?.object?.sha;
     const comp = await pedir(`/compare/${atual}...${dados.sha}`);
     if (!comp.ok) return "Não foi possível conferir a alteração. Tente de novo.";
-    const { status, files = [] } = await comp.json();
+    const { status, files } = await comp.json();
     if (status === "identical") return null;
-    if (status !== "ahead" || files.length >= 300) return NEGADO;
+    // O GitHub lista no máximo 300 arquivos; acima disso não dá para conferir tudo.
+    if (status !== "ahead" || !Array.isArray(files) || files.length >= 300) return NEGADO;
     for (const arquivo of files) {
       if (!arquivoPermitido(acesso, arquivo)) return `${NEGADO} (${arquivo.filename})`;
     }
