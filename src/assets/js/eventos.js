@@ -51,7 +51,10 @@
     const q = new URLSearchParams();
     ativos.forEach((c) => q.set(c.dataset.filtro, c.value));
     history.replaceState(null, "", q.toString() ? `?${q}` : location.pathname);
-    if (!calendario.hidden) desenhar();
+    if (!calendario.hidden) {
+      irParaEventos();
+      desenhar();
+    }
   };
   campos.forEach((c) => c.addEventListener("change", filtrar));
 
@@ -64,6 +67,24 @@
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
   let ano = Number(hoje.slice(0, 4));
   let mes = Number(hoje.slice(5, 7)) - 1;
+  const chaveMes = () => `${ano}-${String(mes + 1).padStart(2, "0")}`;
+  const visiveisNoCalendario = () => todos.filter((i) => !("filtrado" in i.dataset) && i.dataset.dia);
+
+  // Com filtros, se o mês aberto não tem nada, vai para o mês do próximo evento que sobrou
+  // (ou do mais recente, se todos já passaram). Assim o filtro nunca parece "não funcionar".
+  function irParaEventos() {
+    const sobra = visiveisNoCalendario().map((i) => i.dataset.dia).sort();
+    if (!sobra.length || sobra.some((d) => d.startsWith(chaveMes()))) return;
+    const alvo = sobra.find((d) => d >= hoje) ?? sobra[sobra.length - 1];
+    ano = Number(alvo.slice(0, 4));
+    mes = Number(alvo.slice(5, 7)) - 1;
+  }
+
+  function voltarParaHoje() {
+    ano = Number(hoje.slice(0, 4));
+    mes = Number(hoje.slice(5, 7)) - 1;
+    desenhar();
+  }
 
   const el = (tag, props = {}, filhos = []) => {
     const e = Object.assign(document.createElement(tag), props);
@@ -73,9 +94,9 @@
 
   function desenhar() {
     calendario.querySelectorAll(":scope > :not(h2)").forEach((n) => n.remove());
-    const chave = `${ano}-${String(mes + 1).padStart(2, "0")}`;
-    const doMes = todos
-      .filter((i) => !("filtrado" in i.dataset) && i.dataset.dia?.startsWith(chave))
+    const chave = chaveMes();
+    const doMes = visiveisNoCalendario()
+      .filter((i) => i.dataset.dia.startsWith(chave))
       .sort((a, b) => a.dataset.quando.localeCompare(b.dataset.quando));
     const porDia = new Map();
     doMes.forEach((i) => porDia.set(i.dataset.dia, [...(porDia.get(i.dataset.dia) ?? []), i]));
@@ -84,7 +105,11 @@
       el("button", { type: "button", className: "calendario__seta", textContent: texto, ariaLabel: rotulo, onclick: () => mudar(passo) });
     const titulo = el("p", { className: "calendario__mes", textContent: nomeMes.format(new Date(Date.UTC(ano, mes, 1))) });
     titulo.setAttribute("aria-live", "polite");
-    calendario.append(el("div", { className: "calendario__topo" }, [seta("‹", "Mês anterior", -1), titulo, seta("›", "Próximo mês", 1)]));
+    const botaoHoje = el("button", { type: "button", className: "calendario__hoje-botao", textContent: "Hoje", onclick: voltarParaHoje });
+    botaoHoje.disabled = chave === hoje.slice(0, 7);
+    calendario.append(
+      el("div", { className: "calendario__topo" }, [seta("‹", "Mês anterior", -1), titulo, seta("›", "Próximo mês", 1), botaoHoje])
+    );
 
     const tabela = el("table", { className: "calendario__grade" });
     tabela.append(el("thead", {}, [el("tr", {}, DIAS.map((d) => el("th", { scope: "col", textContent: d })))]));
@@ -128,7 +153,10 @@
         )
       );
     } else {
-      calendario.append(el("p", { className: "calendario__vazio", textContent: "Nenhum evento neste mês." }));
+      const filtrando = campos.some((c) => c.value);
+      const total = visiveisNoCalendario().length;
+      const texto = filtrando && !total ? "Nenhum evento com esses filtros." : "Nenhum evento neste mês.";
+      calendario.append(el("p", { className: "calendario__vazio", textContent: texto }));
     }
   }
 
@@ -145,7 +173,10 @@
       botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       lista.hidden = cal;
       calendario.hidden = !cal;
-      if (cal) desenhar();
+      if (cal) {
+        irParaEventos();
+        desenhar();
+      }
     })
   );
 
