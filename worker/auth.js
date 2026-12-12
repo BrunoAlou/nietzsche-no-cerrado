@@ -9,7 +9,7 @@
  *
  * Configuração em docs/PAINEL.md.
  */
-import { quemEsta } from "./acesso.js";
+import { acessoDoPedido, semPapel } from "./papeis.js";
 
 /** Chave de mentira entregue ao Decap; a de verdade fica no Worker. */
 export const CHAVE_DO_PAINEL = "painel-nietzsche";
@@ -18,10 +18,11 @@ export async function entrarNoPainel(request, env, opcoes = {}) {
   if (!env.GITHUB_TOKEN || !env.ACCESS_EQUIPE || !env.ACCESS_AUD) {
     return paginaResposta("error", { message: "Login do painel ainda não configurado." });
   }
-  const pessoa = await quemEsta(request, env, opcoes);
+  const { pessoa, acesso } = await acessoDoPedido(request, env, opcoes);
   if (!pessoa) {
     return paginaResposta("error", { message: "Entre com o seu e-mail na tela de acesso e tente de novo." });
   }
+  if (!acesso) return paginaResposta("error", { message: semPapel(env) });
   return paginaResposta("success", { token: CHAVE_DO_PAINEL, provider: "github" });
 }
 

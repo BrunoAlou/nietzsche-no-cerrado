@@ -3,10 +3,12 @@
  * e acrescenta duas coisas que um site estático não faz sozinho:
  *  1. subdomínio por membro (rotas.js)
  *  2. login do painel /admin por e-mail, via Cloudflare Access (auth.js, acesso.js, github.js)
+ *  3. níveis de permissão no painel: administrador, editor e membro (papeis.js, painel.js)
  */
 import { resolverRota } from "./rotas.js";
 import { entrarNoPainel } from "./auth.js";
 import { repassarAoGithub } from "./github.js";
+import { servirConfig, servirPainel } from "./painel.js";
 
 /** Cabeçalhos de segurança em toda resposta do site. */
 export function comCabecalhos(resposta, caminho) {
@@ -37,6 +39,8 @@ async function atender(request, env) {
 
   if (rota.tipo === "auth") return entrarNoPainel(request, env);
   if (rota.tipo === "github") return repassarAoGithub(request, env);
+  if (rota.tipo === "config") return servirConfig(request, env);
+  if (rota.tipo === "painel") return servirPainel(request, env, rota.caminho);
   if (rota.tipo === "redirecionar") return Response.redirect(rota.url, rota.status);
 
   const url = new URL(request.url);
