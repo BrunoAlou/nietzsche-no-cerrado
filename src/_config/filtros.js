@@ -379,3 +379,18 @@ export function localeOg(codigo, idiomas = {}) {
 export function urlNoIdioma(paginas = [], chave, codigo, idiomas = {}, reserva = "/") {
   return versoesDe(paginas, chave, idiomas).find((v) => v.codigo === codigo)?.url ?? reserva;
 }
+
+/**
+ * Quem fala nas conferências de uma edição do Colóquio (sessões com `destaque: true`),
+ * sem repetir nomes, no formato Person do schema.org. Vazio se não houver.
+ */
+export function conferencistas(programacao = []) {
+  const nomes = [];
+  for (const dia of programacao || []) {
+    for (const s of dia?.sessoes || []) {
+      const nome = String(s?.autor || "").trim();
+      if (s?.destaque && nome && !nomes.includes(nome)) nomes.push(nome);
+    }
+  }
+  return nomes.map((name) => ({ "@type": "Person", name }));
+}

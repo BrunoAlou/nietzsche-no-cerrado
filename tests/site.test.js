@@ -120,6 +120,20 @@ test("cada página indexável tem título, descrição, canonical e JSON-LD vál
   }
 });
 
+test("eventos têm offers e performer para o Google", () => {
+  const eventos = (html) => jsonLdDe(html)["@graph"].filter((n) => n["@type"] === "Event");
+  const coloquio = eventos(ler("coloquio/v-2026/index.html"));
+  const agenda = eventos(ler("eventos/index.html"));
+  assert.ok(coloquio.length > 0);
+  for (const ev of [...coloquio, ...agenda]) {
+    assert.equal(ev.offers?.price, 0, ev.name);
+    assert.equal(ev.offers?.priceCurrency, "BRL", ev.name);
+    assert.ok(ev.performer, ev.name);
+  }
+  const nomes = [].concat(coloquio[0].performer).map((p) => p.name);
+  assert.ok(nomes.some((n) => n.includes("André Luis Muniz Garcia")));
+});
+
 test("404 não é indexada", () => {
   const html = ler("404.html");
   assert.match(html, /<meta name="robots" content="noindex/);
