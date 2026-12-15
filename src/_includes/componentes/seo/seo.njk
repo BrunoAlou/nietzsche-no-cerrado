@@ -16,6 +16,8 @@
 {%- set texto_proprio = page.rawInput | resumo(300) if page.inputPath.endsWith(".md") else "" -%}
 {%- set urlsRedes = site.redes | urlsDasRedes -%}
 {%- set grupo_id = site.url ~ "/#grupo" -%}
+{#- Para eventos: o grupo como responsável quando não há palestrante, e a entrada gratuita como "offers". -#}
+{%- set grupo_curto = { "@type": "Organization", "@id": grupo_id, "name": site.nome, "url": site.url ~ "/" } -%}
 
 {%- if eh_home -%}
   {%- set titulo_seo = site.titulo_home or site.nome -%}
@@ -129,6 +131,8 @@
     "location": { "@type": "Place", "name": local, "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" } },
     "image": (cartaz | urlCanonica(site)) if cartaz,
     "organizer": { "@id": grupo_id },
+    "performer": (programacao | conferencistas) if (programacao | conferencistas | length) else grupo_curto,
+    "offers": { "@type": "Offer", "price": 0, "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": canonica },
     "inLanguage": idioma_atual,
     "isAccessibleForFree": true
   }) -%}
@@ -159,7 +163,8 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode" if online else "https://schema.org/OfflineEventAttendanceMode",
       "location": { "@type": "VirtualLocation", "url": link or url } if online else { "@type": "Place", "name": local, "address": "Goiânia, GO, Brasil" },
-      "performer": { "@type": "Person", "name": palestrante } if palestrante,
+      "performer": { "@type": "Person", "name": palestrante } if palestrante else grupo_curto,
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": url },
       "image": (imagem | urlCanonica(site)) if imagem,
       "organizer": { "@id": grupo_id },
       "isAccessibleForFree": true,
