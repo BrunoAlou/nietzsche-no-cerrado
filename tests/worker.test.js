@@ -88,3 +88,19 @@ test("resolverRota: a antiga Agenda leva para Eventos", () => {
   }
   assert.equal(resolverRota(`https://${D}/agenda/velho/`, D).tipo, "assets");
 });
+
+test("http vira https com 301, menos no computador local", () => {
+  const d = "nietzschenocerrado.com";
+  assert.deepEqual(resolverRota("http://nietzschenocerrado.com/coloquio/?a=1", d), {
+    tipo: "redirecionar",
+    url: "https://nietzschenocerrado.com/coloquio/?a=1",
+    status: 301,
+  });
+  // /agenda/ em http vai direto para o https, e só depois para /eventos/
+  assert.equal(resolverRota("http://nietzschenocerrado.com/agenda/", d).url, "https://nietzschenocerrado.com/agenda/");
+  assert.equal(resolverRota("https://nietzschenocerrado.com/agenda/", d).url, "https://nietzschenocerrado.com/eventos/");
+  assert.equal(resolverRota("http://ricardo.nietzschenocerrado.com/", d).url, "https://ricardo.nietzschenocerrado.com/");
+  assert.equal(resolverRota("http://localhost:8787/coloquio/", d).tipo, "assets");
+  assert.equal(resolverRota("http://127.0.0.1:8787/", d).tipo, "assets");
+  assert.equal(resolverRota("https://nietzschenocerrado.com/coloquio/", d).tipo, "assets");
+});
