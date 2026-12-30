@@ -23,6 +23,11 @@ export function slugDoSubdominio(host, dominio) {
   return sub;
 }
 
+/** Endereços do próprio computador, onde não há https. */
+function ehLocal(host) {
+  return host === "localhost" || host.endsWith(".localhost") || host === "127.0.0.1" || host === "[::1]" || host === "::1";
+}
+
 /**
  * Decide o que fazer com uma requisição.
  * Retorna { tipo: "assets", caminho } | { tipo: "redirecionar", url, status } | { tipo: "auth" | "github" | "config" }
@@ -31,6 +36,12 @@ export function slugDoSubdominio(host, dominio) {
 export function resolverRota(urlTexto, dominio, opcoes = {}) {
   const url = new URL(urlTexto);
   const h = url.hostname.toLowerCase();
+
+  // Endereço com http -> https, para o Google não achar duas versões de cada página.
+  // Fica de fora o computador local (npm run dev / wrangler dev), que só roda em http.
+  if (url.protocol === "http:" && !ehLocal(h)) {
+    return { tipo: "redirecionar", url: `https://${url.host}${url.pathname}${url.search}`, status: 301 };
+  }
 
   if (url.pathname === "/api/auth") return { tipo: "auth" };
   if (url.pathname === "/api/github" || url.pathname.startsWith("/api/github/")) return { tipo: "github" };

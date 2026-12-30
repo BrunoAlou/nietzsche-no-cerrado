@@ -82,7 +82,7 @@ O que depende da Cloudflare e para de funcionar fora dela:
 | Painel /admin (login por e-mail e ponte com o GitHub) | Não funciona. Edição passa a ser pelo GitHub, ou é preciso outro servidor para a ponte. |
 | Níveis de permissão (administrador, editor, membro) | Não funciona (é parte do painel). |
 | Subdomínio por membro | Não funciona; os perfis continuam em `/membros/<nome>/`. |
-| Redirecionamento de `/agenda/` para `/eventos/` e de `www` | Precisa ser refeito no servidor novo. |
+| Redirecionamento de `/agenda/` para `/eventos/`, de `www` e de `http` para `https` | Precisa ser refeito no servidor novo. |
 | Cabeçalhos de segurança | Precisam ser refeitos no servidor novo. |
 | Medição de acesso | Continua funcionando (é um script na página). |
 | Calendário `.ics`, mapa do site, busca e filtros | Continuam funcionando. |
